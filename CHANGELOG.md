@@ -54,14 +54,18 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
 
 ### Dependencies
 
-- N14 `cargo update` within semver, held to what passes the supply-chain gates unchanged: only `wasip2`
-  1.0.1 -> 1.0.4 and `wit-bindgen` 0.46.0 -> 0.57.1 (wasm-only, not built for the shipped targets). Everything else
-  stays pinned at the 1.4.0 lock: about 75 newer versions (including `zstd` 0.14.5 / `zstd-safe` 8.4.0 /
-  `zstd-sys` 2.2.0 with libzstd 1.6.0) have no imported `cargo vet` audit; `env_logger` 0.11.12 and the newer
-  `reqsign-*` would duplicate `jiff`/`asyncband` for `cargo deny`; newer `zerocopy` adds executable scripts outside
-  the deny bypass; `bumpalo` 3.20.4 and `utf8_iter` 1.1.0 (+ new `utf_types`) raise the geiger baseline. Tested
-  anyway on the full update: unit tests and `cargo audit` clean, `zstd_in`, `codec_decode` and `gzip_in` fuzzed
-  180 s each against libzstd 1.6.0 without findings.
+- N14: full `cargo update` within semver (owner decision 2026-11-30 after the partial L5-006 refresh), e.g.
+  `zstd` 0.14.5 / `zstd-safe` 8.4.0 / `zstd-sys` 2.2.0 (libzstd 1.6.0), `clap` 4.6.10, `hyper` 1.13, `bytes` 1.12.2,
+  `flate2` 1.1.11, `zerocopy` 0.8.66, `icu_*` 2.4, `jiff` 0.2.46, `proptest` 1.12 (`rand` 0.10, test only); the fuzz
+  crate's lock follows. Lock pins to keep one `jiff` and one `asyncband` (opendal-core 0.59.5 still uses jiff 0.2 /
+  asyncband 0.7): `env_logger` 0.11.11, `reqsign-core` 3.3.2, `reqsign-aws-core` 3.2.0, `reqsign-aws-v4` 3.3.1,
+  `reqsign-file-read-tokio` 3.0.7; lift them when opendal moves. Supply chain: 66 versions without an imported
+  audit got `cargo vet` exemptions noted "1.5 (N14) ... not audited here" (55 replace the old version's exemption,
+  11 new); the `deny.toml` zerocopy bypass moves to 0.8.66 (same `cargo.sh` and `ci/*.sh` maintainer scripts; the
+  build script only runs `rustc --version`); geiger baseline 35120 -> 35237 used unsafe (crates with unsafe still
+  138) and the build-time inventory re-baselined after reviewing the 8 changed build scripts and 3 proc-macros
+  (docs/SUPPLY-CHAIN.md). `zstd_in`, `gzip_in` and `codec_decode` fuzzed against libzstd 1.6.0
+  (120 s each with debug assertions) without findings.
 
 ### Docs
 

@@ -45,9 +45,9 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.ahash]]
-version = "0.8.12"
+version = "0.8.15"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.12); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.aho-corasick]]
 version = "1.1.5"
@@ -80,9 +80,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.anyhow]]
-version = "1.0.104"
+version = "1.0.105"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.0.104); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.arc-swap]]
 version = "1.9.5"
@@ -90,9 +90,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.async-compression]]
-version = "0.4.51"
+version = "0.4.54"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.51); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.asyncband]]
 version = "0.7.4"
@@ -149,9 +149,9 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.bytes]]
-version = "1.12.1"
+version = "1.12.2"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.12.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.bytesize]]
 version = "2.7.0"
@@ -164,9 +164,9 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.cc]]
-version = "1.10.0"
+version = "1.12.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.10.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.cfg-if]]
 version = "1.0.5"
@@ -179,24 +179,24 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.clap]]
-version = "4.6.7"
+version = "4.6.10"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 4.6.7); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.clap_builder]]
-version = "4.6.7"
+version = "4.6.10"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 4.6.7); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.clap_derive]]
-version = "4.6.7"
+version = "4.6.9"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 4.6.7); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.clap_lex]]
-version = "1.1.1"
+version = "1.1.2"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.cmov]]
 version = "0.5.4"
@@ -214,9 +214,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.compression-codecs]]
-version = "0.4.46"
+version = "0.4.49"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.46); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.compression-core]]
 version = "0.4.34"
@@ -239,14 +239,14 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.const-random]]
-version = "0.1.18"
+version = "0.1.20"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.18); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.const-random-macro]]
-version = "0.1.16"
+version = "0.1.18"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.16); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.core-foundation]]
 version = "0.10.1"
@@ -264,9 +264,9 @@ criteria = "safe-to-deploy"
 notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.crc32fast]]
-version = "1.5.3"
+version = "1.5.6"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.5.3); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.crypto-common]]
 version = "0.1.7"
@@ -339,9 +339,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.env_filter]]
-version = "2.0.0"
+version = "2.1.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.0.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.env_logger]]
 version = "0.11.11"
@@ -352,6 +352,11 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "1.0.3"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.errno]]
+version = "0.3.15"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.3.14); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.fastrand]]
 version = "2.5.0"
@@ -369,14 +374,14 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.find-msvc-tools]]
-version = "0.1.15"
+version = "0.1.16"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.15); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.flate2]]
-version = "1.1.10"
+version = "1.1.11"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.10); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.form_urlencoded]]
 version = "1.2.3"
@@ -448,6 +453,11 @@ version = "0.14.5"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.hashbrown]]
+version = "0.17.2"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.14.5/0.17.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
 [[exemptions.hex]]
 version = "0.4.3"
 criteria = "safe-to-deploy"
@@ -484,9 +494,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.hyper]]
-version = "1.12.0"
+version = "1.13.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.12.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.hyper-rustls]]
 version = "0.27.10"
@@ -497,6 +507,46 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.1.21"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.icu_collections]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.icu_locale_core]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.icu_normalizer]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.icu_normalizer_data]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.icu_properties]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.2); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.icu_properties_data]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.2); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.icu_provider]]
+version = "2.4.0"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.idna_adapter]]
+version = "1.2.2"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.2.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.indexmap]]
 version = "2.14.2"
@@ -514,9 +564,9 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.ipnet]]
-version = "2.12.2"
+version = "2.12.3"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.12.2); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.is_terminal_polyfill]]
 version = "1.70.2"
@@ -524,29 +574,29 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.itoa]]
-version = "1.0.18"
+version = "1.0.19"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.0.18); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff]]
-version = "0.2.38"
+version = "0.2.46"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.38); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-core]]
-version = "0.1.1"
+version = "0.1.8"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-static]]
-version = "0.2.38"
+version = "0.2.46"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.38); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-tzdb]]
-version = "0.1.9"
+version = "0.1.10"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.9); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-tzdb-platform]]
 version = "0.1.3"
@@ -579,9 +629,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.js-sys]]
-version = "0.3.106"
+version = "0.3.107"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.3.106); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.libc]]
 version = "0.2.191"
@@ -614,9 +664,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.log]]
-version = "0.4.34"
+version = "0.4.35"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.34); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.md-5]]
 version = "0.11.0"
@@ -639,9 +689,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.mio]]
-version = "1.2.4"
+version = "1.2.5"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.2.4); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.munge]]
 version = "0.4.7"
@@ -743,9 +793,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.openssh-sftp-protocol]]
-version = "0.26.0"
+version = "0.26.1"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.26.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.openssh-sftp-protocol-error]]
 version = "0.1.1"
@@ -783,19 +833,19 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.pin-project]]
-version = "1.1.13"
+version = "1.2.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.13); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.pin-project-internal]]
-version = "1.1.13"
+version = "1.2.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.13); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.pin-project-lite]]
-version = "0.2.17"
+version = "0.2.18"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.17); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.pkcs5]]
 version = "0.8.1"
@@ -833,8 +883,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.proptest]]
-version = "1.11.0"
+version = "1.12.0"
 criteria = "safe-to-run"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.11.0); not audited here; covered by cargo test, cargo audit, proptests; replace with an imported audit when one exists"
 
 [[exemptions.ptr_meta]]
 version = "0.3.2"
@@ -872,16 +923,18 @@ criteria = "safe-to-run"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.rand]]
-version = "0.9.5"
+version = "0.10.4"
 criteria = "safe-to-run"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.8/0.9.5); not audited here; covered by cargo test, cargo audit, proptests; replace with an imported audit when one exists"
 
 [[exemptions.rand_chacha]]
 version = "0.9.0"
 criteria = "safe-to-run"
 
 [[exemptions.rand_xorshift]]
-version = "0.4.0"
+version = "0.5.0"
 criteria = "safe-to-run"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.0); not audited here; covered by cargo test, cargo audit, proptests; replace with an imported audit when one exists"
 
 [[exemptions.redox_syscall]]
 version = "0.5.18"
@@ -899,19 +952,19 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.regex]]
-version = "1.13.1"
+version = "1.13.2"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.13.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.regex-automata]]
-version = "0.4.18"
+version = "0.4.19"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.18); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.regex-syntax]]
-version = "0.8.11"
+version = "0.8.12"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.11); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.rend]]
 version = "0.5.4"
@@ -934,9 +987,9 @@ criteria = "safe-to-deploy"
 notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.reqsign-file-read-tokio]]
-version = "3.0.6"
+version = "3.0.7"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 3.0.6); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.reqwest]]
 version = "0.13.5"
@@ -984,9 +1037,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.rustls-pki-types]]
-version = "1.15.1"
+version = "1.16.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.15.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.rustls-platform-verifier]]
 version = "0.7.1"
@@ -1079,9 +1132,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.sha2]]
-version = "0.11.0"
+version = "0.11.3"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.11.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.shell-escape]]
 version = "0.1.5"
@@ -1109,9 +1162,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.smallvec]]
-version = "1.16.4"
+version = "1.16.6"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.16.4); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.socket2]]
 version = "0.6.5"
@@ -1164,9 +1217,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.syn]]
-version = "3.0.9"
+version = "3.0.10"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.0.119/3.0.9); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.synstructure]]
 version = "0.14.0"
@@ -1313,9 +1366,9 @@ criteria = "safe-to-deploy"
 notes = "1.3.1 (L-834) 2026-11-25: patch bump from 2.5.8 (url: RUSTSEC-2026-0592 fix); same publisher (Manishearth), whom mozilla's imported audits trust; delta not audited here"
 
 [[exemptions.uuid]]
-version = "1.26.1"
+version = "1.29.3"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.26.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.vec-strings]]
 version = "0.4.8"
@@ -1328,9 +1381,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.walkdir]]
-version = "2.5.0"
+version = "2.5.1"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.5.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.want]]
 version = "0.3.2"
@@ -1343,29 +1396,29 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.wasm-bindgen]]
-version = "0.2.129"
+version = "0.2.130"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.129); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.wasm-bindgen-futures]]
-version = "0.4.79"
+version = "0.4.80"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.79); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.wasm-bindgen-macro]]
-version = "0.2.129"
+version = "0.2.130"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.129); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.wasm-bindgen-macro-support]]
-version = "0.2.129"
+version = "0.2.130"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.129); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.wasm-bindgen-shared]]
-version = "0.2.129"
+version = "0.2.130"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.129); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.wasm-streams]]
 version = "0.5.0"
@@ -1373,9 +1426,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.web-sys]]
-version = "0.3.106"
+version = "0.3.107"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.3.106); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.webpki-root-certs]]
 version = "1.0.12"
@@ -1468,14 +1521,14 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.zerocopy]]
-version = "0.8.63"
+version = "0.8.66"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.63); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.zerocopy-derive]]
-version = "0.8.63"
+version = "0.8.66"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.63); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.zerofrom]]
 version = "0.1.8"
@@ -1486,6 +1539,11 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.1.8"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.zeroize]]
+version = "1.9.2"
+criteria = "safe-to-deploy"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.9.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.zerotrie]]
 version = "0.2.5"
@@ -1503,9 +1561,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.zlib-rs]]
-version = "0.6.8"
+version = "0.6.9"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.6.8); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.zmij]]
 version = "1.0.23"
@@ -1513,16 +1571,16 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.zstd]]
-version = "0.14.3"
+version = "0.14.5"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.14.3); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.zstd-safe]]
-version = "8.2.0"
+version = "8.4.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 8.2.0); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.zstd-sys]]
-version = "2.1.2+zstd.1.5.7"
+version = "2.2.0+zstd.1.6.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.1.2+zstd.1.5.7); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"

@@ -523,3 +523,31 @@ and ctutils 0.4.8; `deny.toml` and cargo audit have no advisory ignores. What ea
 - Build-time inventory and geiger baselines updated. Used unsafe rose 27264 -> 35383 in total
   (crc-fast SIMD 2991, parking_lot, triomphe, thin-vec, spin, rustix features, ...). The geiger
   baseline was produced with cargo-geiger on Rust 1.91.1, not nightly.
+
+## 1.5 lock refresh (N14)
+
+`cargo update` within semver on `release/1.5` (owner decision 2026-11-30). What each gate needed:
+
+- `cargo vet`: 66 new versions have no imported audit. Each has an exemption at its exact version with the note
+  "1.5 (N14) 2026-11-30: semver lock refresh ... not audited here; covered by cargo test, cargo audit[, fuzzed];
+  replace with an imported audit when one exists" (55 replace the exemption of the version they superseded, 11 are
+  crates that imports covered before: `errno`, `hashbrown` 0.17, the `icu_*` 2.4 set, `idna_adapter`, `zeroize`).
+  No audits were written in `audits.toml`.
+- `cargo deny`: `env_logger` 0.11.12 and `reqsign-*` 3.4/3.5 moved to `jiff` 1.0 and `asyncband` 0.8 while
+  opendal-core 0.59.5 stays on `jiff` 0.2 / `asyncband` 0.7. Instead of allowing both, the lock pins `env_logger`
+  0.11.11, `reqsign-core` 3.3.2, `reqsign-aws-core` 3.2.0, `reqsign-aws-v4` 3.3.1 and `reqsign-file-read-tokio`
+  3.0.7 (the newest that keep one version). The zerocopy script bypass moves 0.8.63 -> 0.8.66 after checking the
+  package: the same nine executables (`cargo.sh`, `ci/check_*.sh`, `ci/release_crate_version.sh`, upstream CI
+  helpers; 0.8.66 only adds `--offline` and a prebuilt `cargo-zerocopy` path) and a build script that runs only
+  `rustc --version`.
+- geiger: used unsafe 35120 -> 35237 (crates with unsafe 138 -> 138). Rises: zstd-safe 460 -> 590, zerocopy
+  605 -> 669, utf8_iter 10 -> 47 plus the new utf_types (43), bytes 849 -> 881, uuid 23 -> 43, zlib-rs
+  2932 -> 2948, zeroize 28 -> 41, icu_collections 30 -> 38, bumpalo 543 -> 550, icu_provider 40 -> 45, anyhow,
+  itoa, rustls-pki-types (+3, +3, +1). All upstream; none in this crate.
+- Build-time inventory: re-baselined after reading the diffs of the changed build scripts (ahash, anyhow,
+  crc32fast, icu_normalizer_data, icu_properties_data, zerocopy, zstd-safe, zstd-sys: cfg probes and C flags, no
+  new processes, network or writes outside OUT_DIR) and proc-macros (clap_derive, const-random-macro,
+  pin-project-internal: code generation only).
+- Native-code check unchanged (zstd-sys 2.2.0 bundles libzstd 1.6.0 under the existing L-213 entry); `cargo audit`
+  clean.
+

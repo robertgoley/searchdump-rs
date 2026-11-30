@@ -121,7 +121,8 @@ allow-build-scripts = [
 #  - untrusted: maintainer shell scripts under mk/;
 #  - ring: perlasm generators; the crates.io package carries pregenerated
 #    assembly and build.rs only runs perl when building from a git checkout;
-#  - zerocopy: maintainer CI scripts;
+#  - zerocopy: maintainer CI scripts (0.8.66, 1.5 N14: the same cargo.sh + 8 ci/*.sh as 0.8.63;
+#    build.rs only runs `rustc --version`);
 #  - tikv-jemalloc-sys (optional feature `jemalloc` only, L-802a): unlike the
 #    others, its build.rs DOES run jemalloc's autoconf `configure` script and
 #    `make` (with sh); the namespace/mangle .sh helpers run during that build and
@@ -130,7 +131,7 @@ allow-build-scripts = [
 bypass = [
     { crate = "untrusted@0.9.0", allow-globs = ["mk/*"] },
     { crate = "ring@0.17.14", allow-globs = ["crypto/**/*.pl"] },
-    { crate = "zerocopy@0.8.63", allow-globs = ["cargo.sh", "ci/*.sh"] },
+    { crate = "zerocopy@0.8.66", allow-globs = ["cargo.sh", "ci/*.sh"] },
     { crate = "tikv-jemalloc-sys@0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8", allow-globs = ["configure/configure", "jemalloc/autogen.sh", "jemalloc/bin/*.in", "jemalloc/build-aux/*", "jemalloc/include/jemalloc/*.sh", "jemalloc/include/jemalloc/internal/*.sh", "jemalloc/scripts/**", "jemalloc/src/ticker.py", "jemalloc/test/**"] },
 ]
 
