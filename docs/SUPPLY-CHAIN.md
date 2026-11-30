@@ -466,7 +466,7 @@ publishers** (was 220 / 142).
 
 **Refresh 2026-11-30 (1.5, L5-012).** Regenerated locally (`cargo supply-chain` 0.3.8) after N14: **328 crates, 179
 distinct publishers** (was 331 / 186). `publishers.py diff` exit 0: no owner change on any existing crate.
-- **New crates (9).** From N14: utf_types (hsivonen, already a publisher via utf8_iter/encoding crates), core_detect
+- **New crates (9).** From N14: utf_types (hsivonen, already a publisher via utf8_iter and idna_adapter), core_detect
   (thomcc, new publisher). From 1.4 L4-004 (pkcs8 0.11 encrypted keys; the baseline was not refreshed then): aead,
   aes-gcm, cpubits, ctr, ghash, polyval, universal-hash (RustCrypto teams, newpavlov, tarcieri; new team
   `github:rustcrypto:aeads`).
