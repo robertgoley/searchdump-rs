@@ -1,7 +1,7 @@
 ## 3. Parity matrix
 
 Legend:
-* **Status** (branch `rewrite`, after M5; updated 2026-10-28): ✅ done and covered by tests · 🟡 partial · ❌ not done · ➖ N/A or out of scope.
+* **Status** (branch `rewrite`, after M5; updated 2026-11-30 for 1.4: `--pageBytes`, `searchdump-multi` TLS): ✅ done and covered by tests · 🟡 partial · ❌ not done · ➖ N/A or out of scope.
 * Before the rewrite most rows were ❌; see `docs/PLAN.md` §3 for the original assessment.
 * **Ms**: the milestone that delivers it.
 * "Default" is elasticdump's default.
@@ -52,6 +52,7 @@ Legend:
 | `--support-big-int`, `--big-int-fields` | false | ✅ | Raw passthrough is lossless in both directions (§6.2). Accepted as no-ops | M1 |
 | `--parseExtraFields` | '' | ✅ | Extra meta fields copied into the bulk action (§6.6) | M2 |
 | `--sourceOnly` | false | ✅ | Write only the raw `_source` bytes | M2 |
+| rs-only `--pageBytes=SIZE` (1.4, C9 / FEATURES-TODO 1.3-B) | off | ✅ | Extension, not in Node. Caps each dump page by bytes: the first page is sized from the index's average stored document (with `--serverLimits auto`/`min` the smaller of that and the cluster page budget), a later page that is still too big shrinks the next pages (`--searchAfter`/PIT) or restarts a scroll with a smaller first page. Never raises `--limit`. `searchdump-multi` sizes each index with it (manifest `sizing.reason` `page-bytes`) and passes it to data children; load/copy refuse it | 1.4 |
 | rs-only `--slices`, `--workers`, `--bufferSize`, `--searchType`, `--requestTimeout`, `--username/--password` (= `--input-username/--input-password`; D-4 adds `--output-username/--output-password`), `--caFile`, `--insecure` | – | ✅ | Keep as documented extensions. `--caFile` becomes an alias of `--input-ca` | – |
 
 ### 3.3 Data writing (ES output)
@@ -97,6 +98,7 @@ Legend:
 | `--pass` (+ input/output) | null | ✅ | Decrypt an encrypted PKCS#8 key (`pkcs8` crate, `encryption` + `pem`). Legacy `Proc-Type: 4,ENCRYPTED` keys are unsupported: clear error with an `openssl pkcs8 -topk8` hint [uncertain whether users rely on them] | M1 |
 | insecure | via `NODE_TLS_REJECT_UNAUTHORIZED=0` | ✅ | Keep `--insecure`, add `--input-insecure`/`--output-insecure`. Also honour `NODE_TLS_REJECT_UNAUTHORIZED=0`, with a loud warning | M1 |
 | AWS SigV4, socks proxy | – | ➖ | Out of scope. Error | – |
+| `multielasticdump` TLS: `--ca`, `--cert`, `--key`, `--pass`, `--input-ca/-cert/-key/-pass`, `--output-ca/-cert/-key/-pass`, `--insecure`, `NODE_TLS_REJECT_UNAUTHORIZED=0` (`searchdump-multi`, 1.4) | null | ✅ | Extension (Node multielasticdump has no TLS flags of its own). Used for the parent's own requests and passed to each child as `--input-*` (dump) or `--output-*` (load), with `--tlsAuth`; the shared flag wins over the direction flag. The key passphrase reaches children only through `$SEARCHDUMP_INPUT_TLS_PASS` / `$SEARCHDUMP_OUTPUT_TLS_PASS`, never argv | 1.4 |
 
 ### 3.6 Concurrency, throttling, timeouts, retries
 

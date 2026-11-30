@@ -5,6 +5,16 @@ a version with a hyphen (`1.0.0-beta1`) is a pre-release. The release workflow
 (`.github/workflows/release.yml`) uses the section for a version as the release notes of its draft
 GitHub release.
 
+## Unreleased (1.5)
+
+Work in progress on `release/1.5`; not released. Headline under discussion: multi reliability and operability.
+
+### Docs
+
+- `docs/PARITY.md`: rows for `--pageBytes` (§3.2) and the `searchdump-multi` TLS flags (§3.5), both 1.4;
+  "updated" date refreshed. `FEATURES-TODO.md`: 1.3-B marked done in 1.4.0; 1.3-A (`check-limits` subcommand)
+  recorded as not done and still undecided (N15).
+
 ## 1.4.0
 
 Release date: 2026-11-27 (tag `v1.4.0`). Headline: limits and multi polish. User-facing notes:
