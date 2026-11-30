@@ -104,10 +104,6 @@ version = "1.5.1"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
-[[exemptions.autocfg]]
-version = "1.5.1"
-criteria = "safe-to-run"
-
 [[exemptions.awaitable]]
 version = "0.4.1"
 criteria = "safe-to-deploy"
@@ -288,21 +284,6 @@ version = "0.4.8"
 criteria = "safe-to-deploy"
 notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
-[[exemptions.defmt]]
-version = "1.2.0"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
-[[exemptions.defmt-macros]]
-version = "1.2.0"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
-[[exemptions.defmt-parser]]
-version = "1.1.0"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
 [[exemptions.der]]
 version = "0.8.3"
 criteria = "safe-to-deploy"
@@ -363,11 +344,6 @@ version = "2.5.0"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
-[[exemptions.fastrand]]
-version = "2.5.0"
-criteria = "safe-to-run"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
 [[exemptions.faststr]]
 version = "0.2.34"
 criteria = "safe-to-deploy"
@@ -387,31 +363,6 @@ notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.10); 
 version = "1.2.3"
 criteria = "safe-to-deploy"
 notes = "1.3.1 (L-834) 2026-11-25: patch bump from 1.2.2 (covered by an imported audit) with url 2.5.9; same publisher (Manishearth), whom mozilla's imported audits trust; delta not audited here"
-
-[[exemptions.futures]]
-version = "0.3.34"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.futures-channel]]
-version = "0.3.34"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
-[[exemptions.futures-io]]
-version = "0.3.34"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.futures-macro]]
-version = "0.3.34"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.futures-sink]]
-version = "0.3.34"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.futures-task]]
 version = "0.3.34"
@@ -457,11 +408,6 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.17.2"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.14.5/0.17.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
-
-[[exemptions.hex]]
-version = "0.4.3"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.hmac]]
 version = "0.13.0"
@@ -708,15 +654,6 @@ version = "0.5.1"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
-[[exemptions.num-traits]]
-version = "0.2.19"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.num-traits]]
-version = "0.2.19"
-criteria = "safe-to-run"
-
 [[exemptions.once_cell]]
 version = "1.21.4"
 criteria = "safe-to-deploy"
@@ -867,11 +804,6 @@ version = "1.15.0"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.portable-atomic-util]]
-version = "0.2.8"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
 [[exemptions.potential_utf]]
 version = "0.1.6"
 criteria = "safe-to-deploy"
@@ -903,11 +835,6 @@ criteria = "safe-to-deploy"
 notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.r-efi]]
-version = "5.3.0"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
-[[exemptions.r-efi]]
 version = "6.0.0"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
@@ -926,10 +853,6 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.10.4"
 criteria = "safe-to-run"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.8/0.9.5); not audited here; covered by cargo test, cargo audit, proptests; replace with an imported audit when one exists"
-
-[[exemptions.rand_chacha]]
-version = "0.9.0"
-criteria = "safe-to-run"
 
 [[exemptions.rand_xorshift]]
 version = "0.5.0"
@@ -1015,11 +938,6 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.21.3"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
-[[exemptions.rustc_version]]
-version = "0.4.1"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.rustix]]
 version = "1.1.6"
@@ -1336,10 +1254,6 @@ version = "1.20.1"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.unarray]]
-version = "0.1.4"
-criteria = "safe-to-run"
-
 [[exemptions.unicode-ident]]
 version = "1.0.27"
 criteria = "safe-to-deploy"
@@ -1384,11 +1298,6 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "2.5.1"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.5.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
-
-[[exemptions.want]]
-version = "0.3.2"
-criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.wasi]]
 version = "0.11.1+wasi-snapshot-preview1"

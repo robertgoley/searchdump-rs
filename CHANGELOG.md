@@ -67,6 +67,12 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   (docs/SUPPLY-CHAIN.md). `zstd_in`, `gzip_in` and `codec_decode` fuzzed against libzstd 1.6.0
   (120 s each with debug assertions) without findings.
 
+- `cargo vet prune` after N14: 16 exemptions dropped, none added. 5 are for versions that left the graph
+  (defmt, defmt-macros, defmt-parser, r-efi 5.3.0, rand_chacha 0.9.0); 11 are now covered by imported
+  bytecode-alliance/mozilla audits (futures, futures-channel/-io/-macro/-sink 0.3.34, hex, num-traits,
+  portable-atomic-util, rustc_version, unarray, want). `imports.lock` keeps only the audits in use (20 added
+  for those 11, 90 unused entries removed). No audits written; `cargo vet --locked` passes.
+
 ### Docs
 
 - `docs/PARITY.md`: rows for `--pageBytes` (§3.2) and the `searchdump-multi` TLS flags (§3.5), both 1.4;
