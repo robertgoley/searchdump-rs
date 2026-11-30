@@ -67,7 +67,8 @@ Each case has a dump and a restore (cluster-to-cluster copy is a single run). Sh
 wrap each `searchdump` run in `rerun_on_4` (`_common.sh`): on exit 4 they run the step again `RERUNS` times (default 1)
 after `RERUN_DELAY` seconds (default 30). `very-large-index-dump.yaml` does the same with a
 Kubernetes `podFailurePolicy` (retry only exit 4). `searchdump-multi` keeps its own codes (0 all
-done, 1 an item failed or nothing matched, 2 usage, 130 interrupted); rerun it with `--resume`.
+done, 1 an item failed or nothing matched, 2 usage, 130 / 143 / 129 interrupted by SIGINT / SIGTERM /
+SIGHUP; before 1.5 only SIGINT was handled); rerun it with `--resume`.
 
 ## Safe simple (recommended)
 

@@ -49,10 +49,11 @@ impl Tally {
         )
     }
 
-    /// 130 after Ctrl-C (even with failures), else 1 with failures, else 0.
-    pub(crate) fn exit_code(&self, cancelled: bool) -> i32 {
-        if cancelled {
-            return 130;
+    /// 128 + the signal after SIGINT / SIGTERM / SIGHUP (130 / 143 / 129, even with failures),
+    /// else 1 with failures, else 0.
+    pub(crate) fn exit_code(&self, signal: Option<i32>) -> i32 {
+        if let Some(sig) = signal {
+            return crate::signals::exit_status(sig);
         }
         if self.failed.is_empty() { 0 } else { 1 }
     }
@@ -83,8 +84,10 @@ mod tests {
     #[test]
     fn exit_codes_and_summary_line() {
         let mut t = Tally::default();
-        assert_eq!(t.exit_code(false), 0);
-        assert_eq!(t.exit_code(true), 130);
+        assert_eq!(t.exit_code(None), 0);
+        assert_eq!(t.exit_code(Some(2)), 130);
+        assert_eq!(t.exit_code(Some(15)), 143);
+        assert_eq!(t.exit_code(Some(1)), 129);
         t.ok = 2;
         t.skipped = 1;
         assert_eq!(
@@ -92,8 +95,9 @@ mod tests {
             "\n2 done, 1 skipped, 0 failed in 1s"
         );
         t.failed = vec!["a".into(), "b".into()];
-        assert_eq!(t.exit_code(false), 1);
-        assert_eq!(t.exit_code(true), 130, "130 wins over failures");
+        assert_eq!(t.exit_code(None), 1);
+        assert_eq!(t.exit_code(Some(2)), 130, "130 wins over failures");
+        assert_eq!(t.exit_code(Some(15)), 143, "143 wins over failures");
         assert_eq!(
             t.summary_line(Duration::from_secs(3)),
             "\n2 done, 1 skipped, 2 failed in 3s: a, b"

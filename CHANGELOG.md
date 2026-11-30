@@ -9,6 +9,16 @@ GitHub release.
 
 Work in progress on `release/1.5`; not released. Headline under discussion: multi reliability and operability.
 
+### Changed
+
+- `searchdump-multi` handles SIGTERM and SIGHUP as it handles Ctrl-C (N01): no new step starts, every running
+  child's process group gets SIGTERM, then SIGKILL after 5 seconds, the manifest and `LOGDIR/children.json` record
+  the stopped steps, and it exits 128 + the signal (130 SIGINT, 143 SIGTERM, 129 SIGHUP). Before, SIGTERM or SIGHUP
+  killed the parent at once and left its children running, and as PID 1 in a container it ignored SIGTERM
+  (`docker stop` waited out its timeout, then SIGKILLed). Children are now signalled by process group (before,
+  only the child itself), so what a child starts stops too. A second signal force-quits: the running children's
+  process groups get SIGKILL and the parent exits at once, as `searchdump` does.
+
 ### Docs
 
 - `docs/PARITY.md`: rows for `--pageBytes` (§3.2) and the `searchdump-multi` TLS flags (§3.5), both 1.4;

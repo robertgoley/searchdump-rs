@@ -5736,3 +5736,249 @@ async fn l4_s00_multi_ctrl_c_exits_130() {
     assert_eq!(o.status.code(), Some(130), "{err}");
     assert!(err.contains("interrupted: stopping running steps"), "{err}");
 }
+
+/// N01 (1.5): one `searchdump-multi` dump of index `a` whose "searchdump" child runs `body`
+/// (`{pidfile}` replaced by a file it may write a pid to), signalled with `signals` once the
+/// child step runs (each after `gap`). `pid1`: the parent runs as PID 1 of a new PID namespace
+/// (`unshare -rpf`), as in a container. Returns the output, the temp dir and the pid file.
+#[cfg(target_os = "linux")]
+async fn n01_signalled_run(
+    body: &str,
+    signals: &'static [&'static str],
+    gap: std::time::Duration,
+    pid1: bool,
+) -> (Output, tempfile::TempDir, std::path::PathBuf) {
+    use std::os::unix::fs::PermissionsExt;
+    use support::router_mock::{Reply, Route, RouterMock};
+    let m = RouterMock::builder()
+        .route(Route::exact("GET", "/").reply(Reply::ok(L2_INFO)))
+        .route(
+            Route::prefix("GET", "/_cat/indices")
+                .reply(Reply::ok(r#"[{"index":"a","status":"open"}]"#)),
+        )
+        .route(Route::prefix("GET", "/_cat/aliases").reply(Reply::ok("[]")))
+        .route(Route::prefix("GET", "/_data_stream").reply(Reply::ok(r#"{"data_streams":[]}"#)))
+        .fallback(Reply::ok("{}"))
+        .start()
+        .await;
+    let d = tempfile::tempdir().unwrap();
+    let pidfile = d.path().join("grandchild.pid");
+    let child = d.path().join("child.sh");
+    std::fs::write(
+        &child,
+        format!(
+            "#!/bin/sh\n{}\n",
+            body.replace("{pidfile}", &pidfile.display().to_string())
+        ),
+    )
+    .unwrap();
+    std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let logs = d.path().join("logs");
+    let url = m.url();
+    let (dp, l2) = (d.path().to_path_buf(), logs.clone());
+    let o = tokio::task::spawn_blocking(move || {
+        let multi = multi_cmd();
+        let mut c = if pid1 {
+            let mut c = Command::new("unshare");
+            c.args(["-rpf", "--mount-proc"]).arg(multi.get_program());
+            for (k, v) in multi.get_envs() {
+                match v {
+                    Some(v) => c.env(k, v),
+                    None => c.env_remove(k),
+                };
+            }
+            c
+        } else {
+            multi
+        };
+        let p = c
+            .args(["--direction", "dump", "--input", &url])
+            .args([
+                "--output",
+                dp.join("out").to_str().unwrap(),
+                "--types",
+                "data",
+            ])
+            .args([
+                "--serverLimits",
+                "off",
+                "--elasticdumpBin",
+                child.to_str().unwrap(),
+            ])
+            .args(["--logDir", l2.to_str().unwrap()])
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        // under unshare -f, the parent is unshare's only child
+        let target = if pid1 {
+            let t0 = std::time::Instant::now();
+            loop {
+                let found = std::fs::read_dir("/proc").unwrap().flatten().find_map(|e| {
+                    let st = std::fs::read_to_string(e.path().join("stat")).ok()?;
+                    let ppid = st.rsplit(')').next()?.split_whitespace().nth(1)?;
+                    (ppid == p.id().to_string())
+                        .then(|| e.file_name().to_string_lossy().into_owned())
+                });
+                if let Some(f) = found {
+                    break f;
+                }
+                assert!(
+                    t0.elapsed() < std::time::Duration::from_secs(10),
+                    "no PID 1 under unshare"
+                );
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+        } else {
+            p.id().to_string()
+        };
+        // wait until the child step started (its log file exists)
+        let t0 = std::time::Instant::now();
+        while t0.elapsed() < std::time::Duration::from_secs(20) {
+            if std::fs::read_dir(&l2)
+                .map(|r| r.count() > 0)
+                .unwrap_or(false)
+            {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        for (i, s) in signals.iter().enumerate() {
+            if i > 0 {
+                std::thread::sleep(gap);
+            }
+            let _ = Command::new("kill")
+                .args([&format!("-{s}"), &target])
+                .status();
+        }
+        let t1 = std::time::Instant::now();
+        let o = p.wait_with_output().unwrap();
+        assert!(
+            t1.elapsed() < std::time::Duration::from_secs(15),
+            "stopped within the grace time"
+        );
+        o
+    })
+    .await
+    .unwrap();
+    (o, d, pidfile)
+}
+
+/// N01: true once `pid` has exited (gone, or a zombie not reaped yet).
+#[cfg(target_os = "linux")]
+fn n01_gone(pid: &str) -> bool {
+    for _ in 0..40 {
+        match std::fs::read_to_string(format!("/proc/{pid}/stat")) {
+            Err(_) => return true,
+            Ok(st)
+                if st
+                    .rsplit(')')
+                    .next()
+                    .is_some_and(|r| r.trim_start().starts_with('Z')) =>
+            {
+                return true;
+            }
+            Ok(_) => std::thread::sleep(std::time::Duration::from_millis(50)),
+        }
+    }
+    false
+}
+
+/// N01: SIGTERM and SIGHUP stop the run as SIGINT does: the child's whole process group gets
+/// SIGTERM (a process the child started stops too), the manifest and `children.json` record the
+/// interrupted step, and the exit status is 128 + the signal (143 / 129).
+#[cfg(target_os = "linux")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn l5_n01_multi_sigterm_and_sighup_stop_the_run() {
+    for (sig, code) in [("TERM", 143), ("HUP", 129)] {
+        let signals: &'static [&'static str] = if sig == "TERM" { &["TERM"] } else { &["HUP"] };
+        let (o, d, pidfile) = n01_signalled_run(
+            "sleep 30 &\necho $! > {pidfile}\nwait",
+            signals,
+            std::time::Duration::ZERO,
+            false,
+        )
+        .await;
+        let err = stderr(&o);
+        assert_eq!(o.status.code(), Some(code), "SIG{sig}: {err}");
+        assert!(err.contains("interrupted: stopping running steps"), "{err}");
+        assert!(err.contains(&format!("(SIG{sig} received")), "{err}");
+        let grandchild = std::fs::read_to_string(&pidfile).unwrap();
+        assert!(
+            n01_gone(grandchild.trim()),
+            "SIG{sig}: the child's own child {} still runs",
+            grandchild.trim()
+        );
+        let manifest: serde_json::Value = serde_json::from_slice(
+            &std::fs::read(d.path().join("out/multielasticdump.json")).unwrap(),
+        )
+        .unwrap();
+        assert_eq!(manifest["indices"]["a"]["status"], "failed", "{manifest}");
+        assert!(
+            manifest["indices"]["a"]["error"]
+                .as_str()
+                .unwrap()
+                .contains("interrupted"),
+            "{manifest}"
+        );
+        let runs: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(d.path().join("logs/children.json")).unwrap())
+                .unwrap();
+        assert!(
+            runs.to_string().contains(r#""status":"interrupted""#),
+            "{runs}"
+        );
+    }
+}
+
+/// N01: a second signal force-quits without waiting out the grace time: the children still
+/// running (here one that ignores SIGTERM) are SIGKILLed with their process group.
+#[cfg(target_os = "linux")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn l5_n01_multi_second_signal_force_quits() {
+    let t0 = std::time::Instant::now();
+    let (o, _d, pidfile) = n01_signalled_run(
+        "trap '' TERM\n(trap '' TERM; exec sleep 30) &\necho $! > {pidfile}\nwait",
+        &["TERM", "TERM"],
+        std::time::Duration::from_millis(500),
+        false,
+    )
+    .await;
+    let err = stderr(&o);
+    assert_eq!(o.status.code(), Some(143), "{err}");
+    assert!(err.contains("force-quit by SIGTERM"), "{err}");
+    assert!(
+        t0.elapsed() < std::time::Duration::from_secs(14),
+        "did not wait out the 5s grace: {:?}",
+        t0.elapsed()
+    );
+    let grandchild = std::fs::read_to_string(&pidfile).unwrap();
+    assert!(
+        n01_gone(grandchild.trim()),
+        "{} still runs",
+        grandchild.trim()
+    );
+}
+
+/// N01: as PID 1 (a container's init, which ignores every signal it has no handler for),
+/// SIGTERM still stops the run with 143. Skipped where unprivileged PID namespaces are off.
+#[cfg(target_os = "linux")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn l5_n01_multi_sigterm_as_pid_1() {
+    let ok = Command::new("unshare")
+        .args(["-rpf", "--mount-proc", "true"])
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .is_ok_and(|s| s.success());
+    if !ok {
+        eprintln!("skipped: unshare -rpf (an unprivileged PID namespace) is not available here");
+        return;
+    }
+    let (o, _d, _) =
+        n01_signalled_run("exec sleep 30", &["TERM"], std::time::Duration::ZERO, true).await;
+    let err = stderr(&o);
+    assert_eq!(o.status.code(), Some(143), "{err}");
+    assert!(err.contains("(SIGTERM received"), "{err}");
+}

@@ -2,6 +2,8 @@
 
 use crate::child::ChildStats;
 use crate::child::child_stats;
+use crate::signals::LiveGroups;
+use crate::signals::kill_group;
 use crate::storage::chrono_stamp;
 use anyhow::{Context, Result, anyhow, bail};
 use serde::{Deserialize, Serialize};
@@ -14,7 +16,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 use tokio_util::sync::CancellationToken;
 
-/// 1.1-8: how long a child gets after SIGTERM (on Ctrl-C) before it is killed.
+/// 1.1-8: how long a child gets after SIGTERM (on SIGINT / SIGTERM / SIGHUP) before it is killed.
 pub(crate) const CHILD_GRACE: Duration = Duration::from_secs(5);
 
 pub(crate) struct Runner {
@@ -31,6 +33,8 @@ pub(crate) struct Runner {
     /// 1.1-8: cancelled on Ctrl-C together with `cancelled`; running children are stopped
     /// (SIGTERM, then SIGKILL after `grace`).
     pub(crate) cancel: CancellationToken,
+    /// N01: the process groups of the running children, SIGKILLed on a force-quit.
+    pub(crate) live: LiveGroups,
     pub(crate) grace: Duration,
     /// 1.1-7: data runs get `--statsFile` (the binary is searchdump, see [`takes_stats_file`](crate::child::takes_stats_file)).
     pub(crate) stats: bool,
@@ -187,6 +191,8 @@ impl Runner {
                 .with_context(|| format!("could not start {} (child {id})", self.bin.display()))?
         };
         let pid = child.id();
+        // N01: known to a force-quit until this step returns
+        let _live = pid.map(|p| LiveGroup::add(&self.live, p));
         eprintln!(
             "child {id} start: {index} {label} (pid {}, log {})",
             pid.map(|p| p.to_string()).unwrap_or_else(|| "?".into()),
@@ -257,6 +263,10 @@ impl Runner {
 
 /// 1.1-8: stop a running child: SIGTERM (searchdump then finishes its in-flight requests and
 /// exits), SIGKILL when it is still running after `grace`. Says what happened.
+///
+/// N01: on unix the child leads its own process group (`process_group(0)`), so a signal sent to
+/// the parent's group never reaches it; both signals go to the child's whole group, so whatever
+/// it started stops too.
 pub(crate) async fn stop_child(child: &mut tokio::process::Child, grace: Duration) -> String {
     if let Ok(Some(status)) = child.try_wait() {
         return format!("it had already exited, {status}");
@@ -268,6 +278,10 @@ pub(crate) async fn stop_child(child: &mut tokio::process::Child, grace: Duratio
         Ok(Ok(status)) => format!("SIGTERM, {status}"),
         Ok(Err(e)) => format!("SIGTERM, then waiting failed: {e}"),
         Err(_) => {
+            if let Some(pid) = child.id() {
+                kill_group("KILL", pid).await;
+            }
+            // the leader itself, also where there are no process groups
             let _ = child.start_kill();
             match child.wait().await {
                 Ok(status) => format!("SIGKILL after {grace:?} without exiting, {status}"),
@@ -277,22 +291,36 @@ pub(crate) async fn stop_child(child: &mut tokio::process::Child, grace: Duratio
     }
 }
 
-/// SIGTERM to `pid` through `kill(1)`: this binary forbids unsafe code, so no `libc::kill`.
-/// Elsewhere there is no SIGTERM; the child is killed once the grace period ends.
+/// SIGTERM to the process group `pid` leads (N01), through `kill(1)`: this binary forbids unsafe
+/// code, so no `libc::kill`. Elsewhere there is no SIGTERM; the child is killed once the grace
+/// period ends.
 pub(crate) async fn send_term(pid: u32) {
-    #[cfg(unix)]
-    {
-        let _ = tokio::process::Command::new("kill")
-            .arg("-TERM")
-            .arg(pid.to_string())
-            .stdin(Stdio::null())
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status()
-            .await;
+    kill_group("TERM", pid).await;
+}
+
+/// N01: a running child's process group in [`Runner::live`] until dropped.
+struct LiveGroup {
+    live: LiveGroups,
+    pid: u32,
+}
+
+impl LiveGroup {
+    fn add(live: &LiveGroups, pid: u32) -> Self {
+        live.lock().unwrap_or_else(|e| e.into_inner()).insert(pid);
+        LiveGroup {
+            live: live.clone(),
+            pid,
+        }
     }
-    #[cfg(not(unix))]
-    let _ = pid;
+}
+
+impl Drop for LiveGroup {
+    fn drop(&mut self) {
+        self.live
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .remove(&self.pid);
+    }
 }
 
 pub(crate) fn tail(path: &Path, n: usize) -> String {
@@ -332,9 +360,92 @@ mod tests {
             data_flags: vec![],
             cancelled: Arc::new(AtomicBool::new(false)),
             cancel: CancellationToken::new(),
+            live: Default::default(),
             grace,
             stats: false,
             server_limits: false,
+        }
+    }
+
+    /// N01: true once `pid` has exited (gone, or a zombie waiting for its new parent).
+    #[cfg(target_os = "linux")]
+    async fn gone(pid: &str) -> bool {
+        for _ in 0..40 {
+            match fs::read_to_string(format!("/proc/{pid}/stat")) {
+                Err(_) => return true,
+                Ok(st)
+                    if st
+                        .rsplit(')')
+                        .next()
+                        .is_some_and(|r| r.trim_start().starts_with('Z')) =>
+                {
+                    return true;
+                }
+                Ok(_) => tokio::time::sleep(Duration::from_millis(50)).await,
+            }
+        }
+        false
+    }
+
+    /// N01: the child's whole process group is signalled, so what it started stops too: on
+    /// SIGTERM, and on the SIGKILL after the grace time when everything ignores SIGTERM.
+    #[cfg(target_os = "linux")]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn cancel_signals_the_childs_process_group() {
+        let d = tempfile::tempdir().unwrap();
+        for (n, (body, grace, how)) in [
+            ("sleep 30 &\necho $! > {pidfile}\nwait", 5_000, "SIGTERM"),
+            (
+                "trap '' TERM\n(trap '' TERM; exec sleep 30) &\necho $! > {pidfile}\nwait",
+                300,
+                "SIGKILL",
+            ),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let pidfile = d.path().join(format!("grandchild-{n}.pid"));
+            let body = body.replace("{pidfile}", &pidfile.display().to_string());
+            let r = Arc::new(script_runner(d.path(), &body, Duration::from_millis(grace)));
+            let task = {
+                let r = r.clone();
+                tokio::spawn(async move { r.run("idx", "data", "in", "out", &[]).await })
+            };
+            let mut grandchild = String::new();
+            for _ in 0..50 {
+                tokio::time::sleep(Duration::from_millis(50)).await;
+                grandchild = fs::read_to_string(&pidfile)
+                    .unwrap_or_default()
+                    .trim()
+                    .to_string();
+                if !grandchild.is_empty() {
+                    break;
+                }
+            }
+            assert!(
+                !grandchild.is_empty(),
+                "{how}: the script never started its grandchild"
+            );
+            assert_eq!(
+                r.live.lock().unwrap().len(),
+                1,
+                "{how}: the running child's group is known"
+            );
+            r.cancel.cancel();
+            let err = tokio::time::timeout(Duration::from_secs(8), task)
+                .await
+                .expect("stopped")
+                .unwrap()
+                .unwrap_err();
+            assert!(format!("{err:#}").contains(how), "{how}: {err:#}");
+            assert!(
+                gone(&grandchild).await,
+                "{how}: grandchild {grandchild} still runs"
+            );
+            assert!(
+                r.live.lock().unwrap().is_empty(),
+                "{how}: no group left once it returned"
+            );
         }
     }
 

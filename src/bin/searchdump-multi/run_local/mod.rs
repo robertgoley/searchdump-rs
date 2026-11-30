@@ -22,6 +22,8 @@ pub(crate) async fn run_local(args: Args) -> Result<i32> {
     let log_dir = setup::log_dir(&args);
     let (side, tls) = setup::cluster_tls(&args)?;
     let interrupt = setup::Interrupt::install();
+    // N01: until the run returns, a first signal cancels it (stop, report, save) instead of quitting
+    let _active = interrupt.activate();
     let runner = setup::build_runner(&args, &tls, side, &log_dir, &interrupt)?;
     let ctx = Arc::new(Ctx::new(args, tls, types, sel, runner));
     let started = Instant::now();
@@ -59,5 +61,5 @@ pub(crate) async fn run_local(args: Args) -> Result<i32> {
         }
     }
     println!("{}", tally.summary_line(started.elapsed()));
-    Ok(tally.exit_code(interrupt.cancelled()))
+    Ok(tally.exit_code(interrupt.received()))
 }

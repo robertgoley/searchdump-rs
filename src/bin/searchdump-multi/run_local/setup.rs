@@ -24,9 +24,7 @@ use crate::types::node_type_flags;
 use crate::types::resolve_types;
 use anyhow::{Result, bail};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
-use tokio_util::sync::CancellationToken;
+use std::sync::Mutex;
 use url::Url;
 
 /// Usage errors of a local run (exit 2 through `main`), checked before anything else.
@@ -163,41 +161,8 @@ pub(crate) fn cluster_tls(args: &Args) -> Result<(Side, ClusterTls)> {
     Ok((side, tls))
 }
 
-/// 1.1-8: Ctrl-C sets `cancelled` and cancels the token (running children get SIGTERM, then
-/// SIGKILL after the grace time; no new ones start).
-pub(crate) struct Interrupt {
-    pub(crate) cancelled: Arc<AtomicBool>,
-    pub(crate) cancel: CancellationToken,
-}
-
-impl Interrupt {
-    /// Installs the Ctrl-C task. It runs before the binary probes, as it always has.
-    pub(crate) fn install() -> Self {
-        let interrupt = Interrupt {
-            cancelled: Arc::new(AtomicBool::new(false)),
-            cancel: CancellationToken::new(),
-        };
-        {
-            let c = interrupt.cancelled.clone();
-            let token = interrupt.cancel.clone();
-            tokio::spawn(async move {
-                if tokio::signal::ctrl_c().await.is_ok() {
-                    eprintln!(
-                        "interrupted: stopping running steps (SIGTERM, SIGKILL after {}s), starting no new ones",
-                        CHILD_GRACE.as_secs()
-                    );
-                    c.store(true, Ordering::SeqCst);
-                    token.cancel();
-                }
-            });
-        }
-        interrupt
-    }
-
-    pub(crate) fn cancelled(&self) -> bool {
-        self.cancelled.load(Ordering::SeqCst)
-    }
-}
+/// 1.1-8, N01: SIGINT, SIGTERM or SIGHUP cancels the run; see [`crate::signals`].
+pub(crate) use crate::signals::Interrupt;
 
 /// The child runner: TLS/auth flags, default data flags, the searchdump binary and what it accepts.
 pub(crate) fn build_runner(
@@ -246,6 +211,7 @@ pub(crate) fn build_runner(
         data_flags,
         cancelled: interrupt.cancelled.clone(),
         cancel: interrupt.cancel.clone(),
+        live: interrupt.live.clone(),
         grace: CHILD_GRACE,
         stats,
         server_limits,

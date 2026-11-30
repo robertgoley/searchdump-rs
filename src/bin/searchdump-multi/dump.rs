@@ -321,6 +321,7 @@ mod tests {
             data_flags,
             cancelled: Arc::new(AtomicBool::new(false)),
             cancel: CancellationToken::new(),
+            live: Default::default(),
             grace: CHILD_GRACE,
             stats: server_limits,
             server_limits,

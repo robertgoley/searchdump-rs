@@ -37,7 +37,7 @@
 //! * [`child`]: probing, running and counting child `searchdump` processes (L4-002 ids).
 //! * [`ctx`]: the shared run context; [`dump`], [`load`]: one index or the cluster-wide types.
 //! * [`storage`]: remote storage URLs around [`run_local`], which orchestrates a local run
-//!   (set-up, dump or load plan, dry run, report).
+//!   (set-up, dump or load plan, dry run, report); [`signals`]: SIGINT / SIGTERM / SIGHUP (N01, 1.5).
 #![forbid(unsafe_code)]
 #![warn(unreachable_pub)]
 
@@ -58,6 +58,7 @@ mod manifest;
 mod planner;
 mod run_local;
 mod selection;
+mod signals;
 mod sizing;
 mod storage;
 mod tls;
