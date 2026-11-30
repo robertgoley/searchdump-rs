@@ -980,13 +980,25 @@ Each direction resolves its basic-auth username and password on its own (L-645).
    names the sources it replaced (never their values).
 2. `--input-username`/`--input-password` (aliases `--username`/`--password`) and
    `--output-username`/`--output-password`; each flag overrides one field and they never apply to the other
-   direction.
+   direction. Since 1.5 the password can come from a file or stdin instead, out of `ps` and shell history, at the
+   same rank: `--input-password-file FILE` (alias `--password-file`) / `--output-password-file FILE`, and
+   `--input-password-stdin` (alias `--password-stdin`) / `--output-password-stdin`
+   (`printf '%s' "$PW" | searchdump ... --output-password-stdin`). The value is one line without its trailing
+   CR/LF; an empty or multi-line value is a usage error (exit 2), and a world-readable file is warned about. Rules
+   (usage error otherwise): one password source per direction (the plain flag, its `-file` or its `-stdin` form);
+   at most one `-stdin` flag; not with `--input=$` (stdin carries the data then); and stdin must be piped: there
+   is no interactive prompt, so a terminal on stdin is refused rather than echoing the password.
 3. `user:password@` in the `--input`/`--output` URL (percent-decoded).
 4. `SEARCHDUMP_{INPUT,OUTPUT}_{USERNAME,PASSWORD}` (when its `_USERNAME` is set), used only when 2 and 3 together
    do not give both a username and a password; a flag still wins over them.
 
 `searchdump-multi` uses the same order for its own cluster requests (the auth file over URL userinfo over env) and
-passes `--httpAuthFile` on to every child run.
+passes `--httpAuthFile` on to every child run (it has no password flags; use `--httpAuthFile` or the environment).
+
+**Process hardening** (1.5): at start-up both binaries set `RLIMIT_CORE=0` (no core file that could hold
+credentials) and, on Linux, `PR_SET_DUMPABLE=0` (other processes of the same user cannot ptrace them or read their
+memory or environment through `/proc`). Best effort: a failure is a warning. Password and `--httpAuthFile` read
+buffers are wiped (zeroized) once parsed; the parsed credential itself stays in memory for the run, as it must.
 
 **Client-key passphrase** (1.4), highest first: `--pass`, `--input-pass`/`--output-pass`, `$SEARCHDUMP_TLS_PASS`
 (both directions), `$SEARCHDUMP_INPUT_TLS_PASS`/`$SEARCHDUMP_OUTPUT_TLS_PASS` (the deprecated `ELASTICDUMP_*` names

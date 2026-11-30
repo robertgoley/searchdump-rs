@@ -16,6 +16,16 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   (`LOGDIR/INDEX.STEP.retryN.log`) and `children.json` entry (`"retry": N`). With N > 0 the run exits 4 instead of 1
   when every failed item failed only on a child that still exited 4. Without the flag nothing changes.
 
+- `--input-password-file FILE` (alias `--password-file`), `--output-password-file FILE`, `--input-password-stdin`
+  (alias `--password-stdin`) and `--output-password-stdin` for `searchdump` (N13): the basic-auth password from a
+  file or a pipe, out of `ps` and shell history, at the rank of `--input-password`/`--output-password`. One
+  line (trailing CR/LF removed); one source per direction, one stdin flag, not with `--input=$`, and a terminal
+  on stdin is refused (no prompt); each a usage error (exit 2). World-readable password files are warned about.
+- Process hardening for `searchdump` and `searchdump-multi` (N13): `RLIMIT_CORE=0` and, on Linux,
+  `PR_SET_DUMPABLE=0` at start-up (best effort, a warning on failure), through `rustix`'s safe API (the crate
+  keeps `#![forbid(unsafe_code)]`). Password and `--httpAuthFile` buffers are zeroized once parsed (`zeroize`).
+  Both crates were already in the dependency graph.
+
 ### Changed
 
 - `searchdump-multi` handles SIGTERM and SIGHUP as it handles Ctrl-C (N01): no new step starts, every running

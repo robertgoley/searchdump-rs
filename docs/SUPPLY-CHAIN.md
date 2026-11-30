@@ -97,6 +97,8 @@ Every non-default feature enabled in `Cargo.toml` is listed below with its reaso
 | serde_json | `preserve_order`, `arbitrary_precision` | byte-faithful `_source` (key order, big integers and decimals unchanged) |
 | flate2 | `zlib-rs` (no default) | pure-Rust deflate; no `libz-sys` (banned) |
 | zstd | no default features | no legacy/zdict builder; the `zstd-sys` C code is on the native allow-list |
+| rustix (unix) | `std`, `process` (no default) | N13 (1.5): `RLIMIT_CORE=0` and `PR_SET_DUMPABLE=0` at start-up through a safe API, so the crate keeps `#![forbid(unsafe_code)]`; already in the graph through `tempfile`/`openssh`; the `process` feature raised rustix's used-unsafe count in `supply-chain/geiger-baseline.json` from 935 to 1353 (total 34702 -> 35120; inside rustix, none in this crate) |
+| zeroize | `alloc` (no default) | N13 (1.5): wipe password-file, stdin and `--httpAuthFile` buffers once parsed; already in the graph through `der`/`rustls` |
 | regex | `std`, `unicode-perl`, `unicode-case` (no default) | template/rename patterns with `\w`/`\d` and `(?i)`; the rest of the Unicode tables and the perf features are off |
 | tikv-jemallocator (optional) | default | jemalloc as the global allocator; only with the crate feature `jemalloc` (off by default; L-802a) |
 | mimalloc (glibc Linux: always; elsewhere optional) | no default features | mimalloc (bundled C, reports v3.3.2 at run time) as the global allocator: the default on `*-linux-gnu` since L-808b (opt out with the feature `system-allocator`); on other targets only with the feature `mimalloc` |

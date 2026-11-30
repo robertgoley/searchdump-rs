@@ -65,6 +65,10 @@ mod tls;
 mod types;
 
 fn main() {
+    // N13: no core dumps, not dumpable; children (searchdump) do the same for themselves
+    for w in searchdump_rs::harden::harden_process() {
+        eprintln!("searchdump-multi: warning: {w}");
+    }
     let args = Args::parse();
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()

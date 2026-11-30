@@ -396,8 +396,11 @@ pub fn parse(raw: &str, dir: Direction, index_override: Option<&str>) -> Result<
 /// Parse an `--httpAuthFile` (INI with `user=` and `password=`). Warns when
 /// every user on the machine can read it.
 pub fn read_auth_file(path: &str) -> Result<(String, String)> {
-    let text = std::fs::read_to_string(path)
-        .with_context(|| format!("Failed to read --httpAuthFile '{path}'"))?;
+    // N13: the file's text is wiped once parsed
+    let text = zeroize::Zeroizing::new(
+        std::fs::read_to_string(path)
+            .with_context(|| format!("Failed to read --httpAuthFile '{path}'"))?,
+    );
     #[cfg(unix)]
     if let Ok(meta) = std::fs::metadata(path) {
         use std::os::unix::fs::PermissionsExt;

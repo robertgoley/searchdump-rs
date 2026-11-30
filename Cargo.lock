@@ -2403,6 +2403,7 @@ dependencies = [
  "regex",
  "reqwest",
  "rust-ini",
+ "rustix",
  "rustls",
  "rustls-native-certs",
  "semver",
@@ -2416,6 +2417,7 @@ dependencies = [
  "url",
  "uuid",
  "webpki-roots",
+ "zeroize",
  "zstd",
 ]
 

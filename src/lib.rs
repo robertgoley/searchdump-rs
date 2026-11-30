@@ -7,11 +7,13 @@ pub mod endpoint;
 pub mod envnames;
 #[cfg(any(feature = "fuzz", test))]
 pub mod fuzz_api;
+pub mod harden;
 pub mod http;
 pub mod limits;
 pub mod memplan;
 pub mod meta;
 pub mod output;
+pub mod password_input;
 pub mod pipeline;
 pub mod remote;
 pub mod rename;
@@ -1693,9 +1695,15 @@ pub async fn run() -> Result<()> {
     let (argv, oos_warnings) = cli::prescan_out_of_scope(argv).map_err(usage)?;
     // 1.2: flags the user gave (clap cannot tell a default from a given value)
     let argv_flags = limits::Explicit::from_args(&argv);
-    let cli = Cli::parse_from(argv);
+    let mut cli = Cli::parse_from(argv);
+    // N13: before any credential is read
+    let hardening = harden::harden_process();
+    password_input::load(&mut cli)?;
     register_early_secrets(&cli);
     init_logging(&cli);
+    for w in hardening.iter().chain(&password_input::take_warnings()) {
+        log::warn!("{w}");
+    }
     memplan::set(cli.buffer_size, cli.slices, cli.concurrency, cli.limit);
     if let Some(limit) = open_file_limit() {
         // connections (one per concurrent request or slice, input and output side) plus
@@ -1779,7 +1787,6 @@ pub async fn run() -> Result<()> {
     let gate = config::request_gate(&cli);
     let window = DocWindow::new(cli.offset, cli.size);
 
-    let mut cli = cli;
     if server_limits(&mut cli, &argv_flags, &input, &output).await? == SizingOutcome::Stop {
         return Ok(());
     }

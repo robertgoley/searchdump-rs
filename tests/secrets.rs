@@ -331,6 +331,13 @@ async fn credential_flags_pick_their_endpoint_and_never_leak() {
     let crlf = dir.path().join("crlf.ini");
     std::fs::write(&crlf, "user=file-u\r\npassword=FAKE-file-pw-4\r\n").unwrap();
     let crlf = crlf.to_str().unwrap().to_string();
+    // N13: password files (one line, LF or CRLF)
+    let pw_in = dir.path().join("in.pw");
+    std::fs::write(&pw_in, "FAKE-pwfile-in-7\n").unwrap();
+    let pw_in = pw_in.to_str().unwrap().to_string();
+    let pw_out = dir.path().join("out.pw");
+    std::fs::write(&pw_out, "FAKE-pwfile-out-8\r\n").unwrap();
+    let pw_out = pw_out.to_str().unwrap().to_string();
     let data = data.to_str().unwrap().to_string();
     let out_file = dir.path().join("o.json").to_str().unwrap().to_string();
     let hostile_in = "FAKE-in-pw: @%#/?é 1";
@@ -401,6 +408,49 @@ async fn credential_flags_pick_their_endpoint_and_never_leak() {
             ]),
             vec![],
             Some("file-u:FAKE-file-pw-4".into()),
+        ),
+        (
+            "N13: input password file beats URL",
+            true,
+            s(&[
+                "--input-username",
+                "flag-u",
+                "--input-password-file",
+                &pw_in,
+            ]),
+            vec![],
+            Some("flag-u:FAKE-pwfile-in-7".into()),
+        ),
+        (
+            "N13: --password-file aliases the input, keeps the URL username",
+            true,
+            s(&["--password-file", &pw_in]),
+            vec![],
+            Some("url-u:FAKE-pwfile-in-7".into()),
+        ),
+        (
+            "N13: CRLF output password file beats env, without the CR",
+            false,
+            s(&["--output-password-file", &pw_out, "--noUrlCreds"]),
+            vec![
+                ("SEARCHDUMP_OUTPUT_USERNAME", "env-u".into()),
+                ("SEARCHDUMP_OUTPUT_PASSWORD", "FAKE-env-pw-5".into()),
+            ],
+            Some("env-u:FAKE-pwfile-out-8".into()),
+        ),
+        (
+            "L-645b: auth file beats the output password file",
+            false,
+            s(&["--httpAuthFile", &crlf, "--output-password-file", &pw_out]),
+            vec![],
+            Some("file-u:FAKE-file-pw-4".into()),
+        ),
+        (
+            "N13: --input-password-file never reaches the output",
+            false,
+            s(&["--input-password-file", &pw_in, "--noUrlCreds"]),
+            vec![],
+            None,
         ),
         (
             "URL beats env without an auth file",
@@ -506,6 +556,8 @@ async fn credential_flags_pick_their_endpoint_and_never_leak() {
                 "FAKE-file-pw-4".into(),
                 "FAKE-env-pw-5".into(),
                 "FAKE-in-only-6".into(),
+                "FAKE-pwfile-in-7".into(),
+                "FAKE-pwfile-out-8".into(),
                 "FAKE-url-pw-9".into(),
                 "FAKE".into(),
             ];
@@ -655,4 +707,143 @@ async fn tls_passphrase_from_env_never_leaks() {
         assert!(!err.contains(pp) && !out.contains(pp), "{err}");
     }
     std::fs::remove_dir_all(&d).ok();
+}
+
+/// N13 (1.5): `--output-password-stdin` / `--input-password-stdin` read a piped password (never
+/// shown), and the stdin and file flags refuse ambiguous combinations with a usage error (2).
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn password_from_stdin_and_its_usage_errors() {
+    use base64::Engine;
+    use std::io::Write;
+    use support::router_mock::{Recorded, Reply, RouterMock};
+    let m = RouterMock::builder()
+        .handler(|_r: Recorded| async { Reply::json(401, r#"{"status":401}"#.to_string()) })
+        .start()
+        .await;
+    let dir = tempfile::tempdir().unwrap();
+    let data = dir.path().join("in.json");
+    std::fs::write(&data, "{\"_index\":\"i\",\"_id\":\"1\",\"_source\":{}}\n").unwrap();
+    let data = data.to_str().unwrap().to_string();
+    let target = format!("{}/idx", m.url().replacen("://", "://url-u@", 1));
+    let piped = |args: Vec<String>, stdin: &'static str| {
+        tokio::task::spawn_blocking(move || {
+            let mut p = bin()
+                .args(args)
+                .stdin(std::process::Stdio::piped())
+                .stdout(std::process::Stdio::piped())
+                .stderr(std::process::Stdio::piped())
+                .spawn()
+                .unwrap();
+            // the run may refuse before reading stdin
+            let _ = p.stdin.take().unwrap().write_all(stdin.as_bytes());
+            p.wait_with_output().unwrap()
+        })
+    };
+    let o = piped(
+        vec![
+            "--input".into(),
+            data.clone(),
+            "--output".into(),
+            target.clone(),
+            "--output-password-stdin".into(),
+            "--noImplicitRetry".into(),
+            "--debug".into(),
+        ],
+        "FAKE-stdin-pw-10\n",
+    )
+    .await
+    .unwrap();
+    let err = stderr(&o);
+    let auth = m.requests()[0].header("authorization").map(str::to_string);
+    let b64 = base64::engine::general_purpose::STANDARD.encode("url-u:FAKE-stdin-pw-10");
+    assert_eq!(auth, Some(format!("Basic {b64}")), "{err}");
+    for c in ["FAKE", b64.as_str()] {
+        assert!(!err.contains(c), "{c} in stderr:\n{err}");
+        assert!(!String::from_utf8_lossy(&o.stdout).contains(c));
+    }
+    let pw = dir.path().join("p.pw");
+    std::fs::write(&pw, "FAKE-pw-11\n").unwrap();
+    let pw = pw.to_str().unwrap().to_string();
+    let empty = dir.path().join("empty.pw");
+    std::fs::write(&empty, "\n").unwrap();
+    let empty = empty.to_str().unwrap().to_string();
+    let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<String>>();
+    for (args, why) in [
+        (
+            s(&[
+                "--input",
+                "$",
+                "--output",
+                &target,
+                "--output-password-stdin",
+            ]),
+            "which --input=$ reads the data from",
+        ),
+        (
+            s(&[
+                "--input",
+                &data,
+                "--output",
+                &target,
+                "--password-stdin",
+                "--output-password-stdin",
+            ]),
+            "cannot be used with",
+        ),
+        (
+            s(&[
+                "--input",
+                &data,
+                "--output",
+                &target,
+                "--output-password",
+                "FAKE-x",
+                "--output-password-file",
+                &pw,
+            ]),
+            "cannot be used with",
+        ),
+        (
+            s(&[
+                "--input",
+                &data,
+                "--output",
+                &target,
+                "--output-password",
+                "FAKE-x",
+                "--output-password-stdin",
+            ]),
+            "cannot be used with",
+        ),
+        (
+            s(&[
+                "--input",
+                &data,
+                "--output",
+                &target,
+                "--output-password-file",
+                &empty,
+            ]),
+            "the password is empty",
+        ),
+        (
+            s(&[
+                "--input",
+                &data,
+                "--output",
+                &target,
+                "--output-password-stdin",
+            ]),
+            "more than one line",
+        ),
+    ] {
+        let o = piped(args.clone(), "FAKE-a\nFAKE-b\n").await.unwrap();
+        let err = stderr(&o);
+        assert_eq!(o.status.code(), Some(2), "{args:?}: {err}");
+        assert!(err.contains(why), "{args:?}: {err}");
+        assert!(
+            !err.contains("FAKE-pw-11") && !err.contains("FAKE-a"),
+            "{err}"
+        );
+    }
 }

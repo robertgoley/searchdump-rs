@@ -563,6 +563,14 @@ pub struct Cli {
     #[arg(long = "input-password", alias = "password")]
     pub input_password: Option<String>,
 
+    /// As --input-password, read from FILE (one line; keeps it out of `ps`); alias --password-file
+    #[arg(long = "input-password-file", alias = "password-file", value_name = "FILE", conflicts_with_all = ["input_password", "input_password_stdin"])]
+    pub input_password_file: Option<String>,
+
+    /// As --input-password, read from stdin when piped (not a terminal; not with --input=$); alias --password-stdin
+    #[arg(long = "input-password-stdin", alias = "password-stdin", conflicts_with_all = ["input_password", "output_password_stdin"])]
+    pub input_password_stdin: bool,
+
     /// Basic-auth username for the output (overrides the URL and env; --httpAuthFile wins over it)
     #[arg(long = "output-username")]
     pub output_username: Option<String>,
@@ -570,6 +578,14 @@ pub struct Cli {
     /// Basic-auth password for the output (overrides the URL and env; --httpAuthFile wins over it)
     #[arg(long = "output-password")]
     pub output_password: Option<String>,
+
+    /// As --output-password, read from FILE (one line; keeps it out of `ps`)
+    #[arg(long = "output-password-file", value_name = "FILE", conflicts_with_all = ["output_password", "output_password_stdin"])]
+    pub output_password_file: Option<String>,
+
+    /// As --output-password, read from stdin when piped (not a terminal; not with --input=$)
+    #[arg(long = "output-password-stdin", conflicts_with = "output_password")]
+    pub output_password_stdin: bool,
 
     /// Accepted for compatibility (certificate flags always apply)
     #[arg(long = "tlsAuth", num_args = 0..=1, default_missing_value = "true", value_parser = parse_bool)]

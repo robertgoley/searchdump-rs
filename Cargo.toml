@@ -29,6 +29,8 @@ name = "searchdump"
 path = "src/main.rs"
 
 [dependencies]
+# N13 (1.5): wipe password and auth-file buffers once read. Already in the tree (der, rustls).
+zeroize = { version = "1.9", default-features = false, features = ["alloc"] }
 tokio = { version = "1", features = [
     "rt-multi-thread",
     "macros",
@@ -102,6 +104,11 @@ opendal = { version = "=0.59.5", default-features = false, features = ["http-tra
 
 [target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
 mimalloc = { version = "0.1", default-features = false }
+
+# N13 (1.5): process hardening at start-up (RLIMIT_CORE=0, PR_SET_DUMPABLE=0) through rustix's safe
+# API, so this crate keeps #![forbid(unsafe_code)]. Already in the tree (tempfile, openssh).
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", default-features = false, features = ["std", "process"] }
 
 [dev-dependencies]
 # Test clients get the same ring provider (tests call `support::tls::install_ring()` or build

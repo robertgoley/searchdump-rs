@@ -1,5 +1,5 @@
 {
- "total_used_unsafe": 34702,
+ "total_used_unsafe": 35120,
  "crates_with_unsafe": 138,
  "searchdump_rs_forbids_unsafe": true,
  "per_crate": {
@@ -171,7 +171,7 @@
   "reqwest": 2,
   "ring": 448,
   "rust-ini": 0,
-  "rustix": 935,
+  "rustix": 1353,
   "rustls": 0,
   "rustls-native-certs": 0,
   "rustls-pki-types": 1,
