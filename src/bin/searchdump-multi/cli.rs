@@ -286,6 +286,14 @@ pub(crate) struct Args {
     /// searchdump run reported), instead of using that count
     #[arg(long = "verifyCounts")]
     pub(crate) verify_counts: bool,
+    /// Rerun a child searchdump that exits 4 (transient) up to N times
+    ///
+    /// Exit 4 is a transient failure a rerun is safe from (network, HTTP 429/5xx after its own
+    /// retries, a lost scroll context). Reruns wait 5s, 10s, 20s ... (at most 60s) and log to
+    /// LOGDIR/INDEX.STEP.retryN.log. With N > 0 the run exits 4 when every failure was a child
+    /// that still exited 4.
+    #[arg(long = "retryChildren", value_name = "N", default_value_t = 0, value_parser = clap::value_parser!(u32).range(0..=10))]
+    pub(crate) retry_children: u32,
     /// Where each child run's output is logged (default: a new temp directory)
     #[arg(long = "logDir")]
     pub(crate) log_dir: Option<PathBuf>,

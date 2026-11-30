@@ -9,6 +9,13 @@ GitHub release.
 
 Work in progress on `release/1.5`; not released. Headline under discussion: multi reliability and operability.
 
+### Added
+
+- `searchdump-multi --retryChildren N` (N06; default 0, at most 10, opt-in): a child `searchdump` that exits 4
+  (transient, rerun-safe) runs again up to N times, after 5s, 10s, 20s ... (at most 60s); each rerun has its own log
+  (`LOGDIR/INDEX.STEP.retryN.log`) and `children.json` entry (`"retry": N`). With N > 0 the run exits 4 instead of 1
+  when every failed item failed only on a child that still exited 4. Without the flag nothing changes.
+
 ### Changed
 
 - `searchdump-multi` handles SIGTERM and SIGHUP as it handles Ctrl-C (N01): no new step starts, every running

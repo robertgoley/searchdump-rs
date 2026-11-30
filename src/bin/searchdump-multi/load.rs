@@ -59,7 +59,7 @@ pub(crate) async fn load_cluster(ctx: &Ctx, cluster: &Cluster) -> Vec<(String, O
             name,
             match r {
                 Ok(_) => Outcome::Done(format!("from {}", file.display())),
-                Err(e) => Outcome::Failed(format!("{e:#}")),
+                Err(e) => Outcome::failed(&e),
             },
         ));
     }
@@ -218,7 +218,7 @@ pub(crate) async fn load_one(ctx: &Ctx, cluster: &Cluster, f: &Found) -> Outcome
     match res {
         Ok(Some(s)) => Outcome::Done(s),
         Ok(None) => Outcome::Skipped(format!("{target} already exists")),
-        Err(e) => Outcome::Failed(format!("{e:#}")),
+        Err(e) => Outcome::failed(&e),
     }
 }
 

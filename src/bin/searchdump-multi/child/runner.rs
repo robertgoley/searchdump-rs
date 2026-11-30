@@ -19,6 +19,44 @@ use tokio_util::sync::CancellationToken;
 /// 1.1-8: how long a child gets after SIGTERM (on SIGINT / SIGTERM / SIGHUP) before it is killed.
 pub(crate) const CHILD_GRACE: Duration = Duration::from_secs(5);
 
+/// N06: the wait before the first `--retryChildren` rerun; it doubles for each further one.
+pub(crate) const CHILD_RETRY_DELAY: Duration = Duration::from_secs(5);
+/// N06: the longest wait before a rerun.
+pub(crate) const CHILD_RETRY_DELAY_MAX: Duration = Duration::from_secs(60);
+
+/// N06: `searchdump`'s exit status for a transient failure a rerun is safe from
+/// (`searchdump_rs::is_transient`).
+pub(crate) const TRANSIENT_EXIT: i32 = 4;
+
+/// N06: a child that ran and exited non-zero. The message is the one shown since 1.1; the exit
+/// code stays readable through any context added on the way up ([`is_transient_child_failure`]).
+#[derive(Debug)]
+pub(crate) struct ChildFailed {
+    pub(crate) code: Option<i32>,
+    msg: String,
+}
+
+impl std::fmt::Display for ChildFailed {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.msg)
+    }
+}
+
+impl std::error::Error for ChildFailed {}
+
+/// N06: the error is a child `searchdump` that exited 4 (transient, rerun-safe).
+pub(crate) fn is_transient_child_failure(e: &anyhow::Error) -> bool {
+    e.downcast_ref::<ChildFailed>()
+        .is_some_and(|f| f.code == Some(TRANSIENT_EXIT))
+}
+
+/// N06: the wait before rerun `attempt` (1, 2, ...): `base`, doubled for each further rerun, at
+/// most [`CHILD_RETRY_DELAY_MAX`].
+pub(crate) fn retry_delay(base: Duration, attempt: u32) -> Duration {
+    base.saturating_mul(1u32 << attempt.saturating_sub(1).min(16))
+        .min(CHILD_RETRY_DELAY_MAX)
+}
+
 pub(crate) struct Runner {
     pub(crate) bin: PathBuf,
     /// L4-001: environment set for every child (the key passphrase; never on argv).
@@ -36,6 +74,10 @@ pub(crate) struct Runner {
     /// N01: the process groups of the running children, SIGKILLed on a force-quit.
     pub(crate) live: LiveGroups,
     pub(crate) grace: Duration,
+    /// N06: `--retryChildren`: how often a child that exits 4 is run again (0: never).
+    pub(crate) retry_children: u32,
+    /// N06: the wait before the first rerun ([`retry_delay`]).
+    pub(crate) retry_delay: Duration,
     /// 1.1-7: data runs get `--statsFile` (the binary is searchdump, see [`takes_stats_file`](crate::child::takes_stats_file)).
     pub(crate) stats: bool,
     /// 1.2: data runs get `--serverLimits=off` (the child is searchdump 1.2+; the parent sized
@@ -65,6 +107,9 @@ pub(crate) struct ChildRun {
     pub(crate) status: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) exit: Option<String>,
+    /// N06: which `--retryChildren` rerun of the step this is (absent: the first run).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) retry: Option<u32>,
     /// The target index the child wrote and its uuid at the end (restores, from its stats).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub(crate) target_index: Option<serde_json::Value>,
@@ -135,6 +180,9 @@ impl Runner {
     /// future is dropped is killed (`kill_on_drop`).
     ///
     /// 1.1-7: returns the counts the child reported ([`child_stats`]).
+    ///
+    /// N06: a child that exits 4 (transient, rerun-safe) runs again up to `retry_children` times,
+    /// after [`retry_delay`]; each rerun logs to LOGDIR/INDEX.LABEL.retryN.log.
     pub(crate) async fn run_as(
         &self,
         index: &str,
@@ -144,14 +192,57 @@ impl Runner {
         output: &str,
         extra: &[String],
     ) -> Result<ChildStats> {
+        let mut attempt = 0;
+        loop {
+            let res = self
+                .run_once(index, kind, label, input, output, extra, attempt)
+                .await;
+            let e = match res {
+                Err(e) if attempt < self.retry_children && is_transient_child_failure(&e) => e,
+                other => return other,
+            };
+            attempt += 1;
+            let wait = retry_delay(self.retry_delay, attempt);
+            eprintln!(
+                "retry {attempt}/{}: {index} {label} exited {TRANSIENT_EXIT} (transient, safe to rerun); running it again in {}s",
+                self.retry_children,
+                wait.as_secs_f64()
+            );
+            tokio::select! {
+                _ = tokio::time::sleep(wait) => {}
+                _ = self.cancel.cancelled() => {
+                    return Err(e.context(format!("interrupted before retry {attempt}")));
+                }
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    async fn run_once(
+        &self,
+        index: &str,
+        kind: &str,
+        label: &str,
+        input: &str,
+        output: &str,
+        extra: &[String],
+        attempt: u32,
+    ) -> Result<ChildStats> {
         if self.cancelled.load(Ordering::SeqCst) || self.cancel.is_cancelled() {
             bail!("interrupted");
         }
-        let log_path = self.log_dir.join(format!("{index}.{label}.log"));
+        let file_label = if attempt > 0 {
+            format!("{label}.retry{attempt}")
+        } else {
+            label.to_string()
+        };
+        let log_path = self.log_dir.join(format!("{index}.{file_label}.log"));
         let log = fs::File::create(&log_path)
             .with_context(|| format!("create {}", log_path.display()))?;
-        let stats_path = (self.stats && kind == "data")
-            .then(|| self.log_dir.join(format!("{index}.{label}.stats.json")));
+        let stats_path = (self.stats && kind == "data").then(|| {
+            self.log_dir
+                .join(format!("{index}.{file_label}.stats.json"))
+        });
         if let Some(p) = &stats_path {
             // never read the counts of an earlier run
             let _ = fs::remove_file(p);
@@ -209,6 +300,7 @@ impl Runner {
                 pid,
                 started: chrono_stamp(),
                 status: "running".into(),
+                retry: (attempt > 0).then_some(attempt),
                 ..Default::default()
             });
         let end = |status: &str, exit: String| {
@@ -250,11 +342,15 @@ impl Runner {
         };
         if !status.success() {
             end("failed", status.to_string());
-            bail!(
-                "searchdump --type={kind} failed ({status}, child {id}); last lines of {}:\n{}",
-                log_path.display(),
-                tail(&log_path, 15)
-            );
+            return Err(ChildFailed {
+                code: status.code(),
+                msg: format!(
+                    "searchdump --type={kind} failed ({status}, child {id}); last lines of {}:\n{}",
+                    log_path.display(),
+                    tail(&log_path, 15)
+                ),
+            }
+            .into());
         }
         end("ok", status.to_string());
         Ok(child_stats(stats_path.as_deref(), &log_path))
@@ -362,9 +458,126 @@ mod tests {
             cancel: CancellationToken::new(),
             live: Default::default(),
             grace,
+            retry_children: 0,
+            retry_delay: Duration::from_millis(50),
             stats: false,
             server_limits: false,
         }
+    }
+
+    /// N06: a script that exits 4 on its first `fails` runs, then 0 (counting in `dir/count`).
+    #[cfg(unix)]
+    fn flaky(dir: &Path, fails: u32) -> String {
+        let c = dir.join("count");
+        let _ = fs::remove_file(&c);
+        format!(
+            "n=$(cat {c} 2>/dev/null || echo 0)\necho $((n+1)) > {c}\n[ \"$n\" -ge {fails} ] || exit 4\nexit 0",
+            c = c.display()
+        )
+    }
+
+    /// N06: --retryChildren reruns a child that exits 4, and only that.
+    #[cfg(unix)]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn retry_children_reruns_only_transient_exits() {
+        let d = tempfile::tempdir().unwrap();
+        let grace = Duration::from_secs(1);
+        // two transient failures, then success: three runs, each with its own log
+        let mut r = script_runner(d.path(), &flaky(d.path(), 2), grace);
+        r.retry_children = 2;
+        r.run("idx", "data", "in", "out", &[]).await.unwrap();
+        let runs = r.runs.lock().unwrap().clone();
+        assert_eq!(
+            runs.iter()
+                .map(|r| (r.retry, r.status.as_str()))
+                .collect::<Vec<_>>(),
+            [(None, "failed"), (Some(1), "failed"), (Some(2), "ok")]
+        );
+        for f in ["idx.data.log", "idx.data.retry1.log", "idx.data.retry2.log"] {
+            assert!(d.path().join(f).exists(), "{f}");
+        }
+        // still exit 4 after the last rerun: a transient failure
+        let mut r = script_runner(d.path(), &flaky(d.path(), 5), grace);
+        r.retry_children = 1;
+        let e = r.run("idx", "data", "in", "out", &[]).await.unwrap_err();
+        assert!(is_transient_child_failure(&e), "{e:#}");
+        assert!(format!("{e:#}").contains("exit status: 4"), "{e:#}");
+        assert_eq!(r.runs.lock().unwrap().len(), 2);
+        // default 0: no rerun, but the failure is still known to be transient
+        let r = script_runner(d.path(), &flaky(d.path(), 5), grace);
+        let e = r.run("idx", "data", "in", "out", &[]).await.unwrap_err();
+        assert!(is_transient_child_failure(&e), "{e:#}");
+        assert_eq!(r.runs.lock().unwrap().len(), 1);
+        // any other exit status is never rerun
+        let mut r = script_runner(d.path(), "exit 1", grace);
+        r.retry_children = 3;
+        let e = r.run("idx", "data", "in", "out", &[]).await.unwrap_err();
+        assert!(!is_transient_child_failure(&e), "{e:#}");
+        assert_eq!(r.runs.lock().unwrap().len(), 1);
+    }
+
+    /// N06: a signal during the wait before a rerun stops at once, starting nothing new.
+    #[cfg(unix)]
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn retry_wait_is_cancelled_by_a_signal() {
+        let d = tempfile::tempdir().unwrap();
+        let mut r = script_runner(d.path(), "exit 4", Duration::from_secs(1));
+        r.retry_children = 3;
+        r.retry_delay = Duration::from_secs(20);
+        let r = Arc::new(r);
+        let task = {
+            let r = r.clone();
+            tokio::spawn(async move { r.run("idx", "data", "in", "out", &[]).await })
+        };
+        tokio::time::sleep(Duration::from_millis(500)).await;
+        r.cancel.cancel();
+        let e = tokio::time::timeout(Duration::from_secs(3), task)
+            .await
+            .expect("not waiting out the retry delay")
+            .unwrap()
+            .unwrap_err();
+        assert!(
+            format!("{e:#}").contains("interrupted before retry 1"),
+            "{e:#}"
+        );
+        assert_eq!(r.runs.lock().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn retry_delays_double_up_to_a_minute() {
+        let s = |n| retry_delay(CHILD_RETRY_DELAY, n).as_secs();
+        assert_eq!(
+            [s(1), s(2), s(3), s(4), s(5), s(10)],
+            [5, 10, 20, 40, 60, 60]
+        );
+        assert_eq!(
+            retry_delay(CHILD_RETRY_DELAY, u32::MAX),
+            CHILD_RETRY_DELAY_MAX
+        );
+    }
+
+    #[test]
+    fn transient_only_for_a_child_exit_4_through_any_context() {
+        let failed = |code| {
+            anyhow::Error::new(ChildFailed {
+                code,
+                msg: "searchdump --type=data failed".into(),
+            })
+        };
+        assert!(is_transient_child_failure(&failed(Some(4))));
+        assert!(is_transient_child_failure(
+            &failed(Some(4)).context("part 1 (a.part-1.json)")
+        ));
+        assert_eq!(
+            format!("{}", failed(Some(4))),
+            "searchdump --type=data failed"
+        );
+        assert!(!is_transient_child_failure(&failed(Some(1))));
+        assert!(
+            !is_transient_child_failure(&failed(None)),
+            "killed by a signal"
+        );
+        assert!(!is_transient_child_failure(&anyhow!("exit status: 4")));
     }
 
     /// N01: true once `pid` has exited (gone, or a zombie waiting for its new parent).

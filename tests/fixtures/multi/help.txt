@@ -240,6 +240,16 @@ Options:
           Count the records of every data file by reading it back (and check the count the
           searchdump run reported), instead of using that count
 
+      --retryChildren <N>
+          Rerun a child searchdump that exits 4 (transient) up to N times
+          
+          Exit 4 is a transient failure a rerun is safe from (network, HTTP 429/5xx after its own
+          retries, a lost scroll context). Reruns wait 5s, 10s, 20s ... (at most 60s) and log to
+          LOGDIR/INDEX.STEP.retryN.log. With N > 0 the run exits 4 when every failure was a child
+          that still exited 4.
+          
+          [default: 0]
+
       --logDir <LOG_DIR>
           Where each child run's output is logged (default: a new temp directory)
 

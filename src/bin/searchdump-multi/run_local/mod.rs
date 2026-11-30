@@ -61,5 +61,5 @@ pub(crate) async fn run_local(args: Args) -> Result<i32> {
         }
     }
     println!("{}", tally.summary_line(started.elapsed()));
-    Ok(tally.exit_code(interrupt.received()))
+    Ok(tally.exit_code(interrupt.received(), ctx.args.retry_children > 0))
 }

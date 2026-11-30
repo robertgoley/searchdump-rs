@@ -213,6 +213,8 @@ pub(crate) fn build_runner(
         cancel: interrupt.cancel.clone(),
         live: interrupt.live.clone(),
         grace: CHILD_GRACE,
+        retry_children: args.retry_children,
+        retry_delay: crate::child::CHILD_RETRY_DELAY,
         stats,
         server_limits,
     })

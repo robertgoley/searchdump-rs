@@ -99,6 +99,8 @@ Options:
       --verifyCounts
           Count the records of every data file by reading it back (and check the count the
           searchdump run reported), instead of using that count
+      --retryChildren <N>
+          Rerun a child searchdump that exits 4 (transient) up to N times [default: 0]
       --logDir <LOG_DIR>
           Where each child run's output is logged (default: a new temp directory)
       --noDefaultDataFlags

@@ -194,7 +194,7 @@ pub(crate) async fn dump_one(
         Err(e) => {
             entry.status = "failed".into();
             entry.error = Some(format!("{e:#}"));
-            Outcome::Failed(format!("{e:#}"))
+            Outcome::failed(&e)
         }
     };
     entry.children = ctx.runner.refs_for(index);
@@ -236,7 +236,7 @@ pub(crate) async fn dump_cluster(
             name,
             match res {
                 Ok(_) => Outcome::Done(file.display().to_string()),
-                Err(e) => Outcome::Failed(format!("{e:#}")),
+                Err(e) => Outcome::failed(&e),
             },
         ));
         let mut m = manifest.lock().unwrap();
@@ -323,6 +323,8 @@ mod tests {
             cancel: CancellationToken::new(),
             live: Default::default(),
             grace: CHILD_GRACE,
+            retry_children: 0,
+            retry_delay: crate::child::CHILD_RETRY_DELAY,
             stats: server_limits,
             server_limits,
         };

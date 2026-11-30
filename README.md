@@ -594,7 +594,13 @@ searchdump-multi --direction=load --input=/data/logs --output=https://dst:9200 -
   child's log and stats.
 - Per-run logs go to `--logDir` (default a temp dir; one log per data part); a failure prints the last lines.
   `--dryRun` lists what would run. Exit status: 0 all done, 1 any item failed or nothing matched, 2 usage error,
-  130 / 143 / 129 interrupted (SIGINT / SIGTERM / SIGHUP).
+  4 (only with `--retryChildren`) every failure was a child that still exited 4, 130 / 143 / 129 interrupted
+  (SIGINT / SIGTERM / SIGHUP).
+- `--retryChildren N` (since 1.5, default 0, at most 10): a child `searchdump` that exits 4 (a transient failure a
+  rerun is safe from: network, HTTP 429/5xx after its own retries, a lost scroll context) runs again, up to N times,
+  after 5s, 10s, 20s ... (at most 60s). Each rerun logs to `LOGDIR/INDEX.STEP.retryN.log` and is a separate entry
+  (with `"retry": N`) in `LOGDIR/children.json`. When every failed item failed only that way, the run exits 4, so a
+  wrapper can tell "rerun later" (4, then `--resume`) from "fix something" (1).
 - Ctrl-C (SIGINT to `searchdump-multi`; since 1.1), and since 1.5 also SIGTERM and SIGHUP (`docker stop`, `kubectl
   delete pod`, a closed terminal, also when `searchdump-multi` is PID 1 in a container): no new step starts, and
   every running child `searchdump` gets SIGTERM (a restore then finishes its in-flight bulk requests and prints where

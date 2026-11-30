@@ -18,6 +18,21 @@ pub(crate) enum Outcome {
     Done(String),
     Skipped(String),
     Failed(String),
+    /// N06: failed only because a child `searchdump` exited 4 (transient, rerun-safe), after
+    /// any `--retryChildren` reruns.
+    Transient(String),
+}
+
+impl Outcome {
+    /// A failure, [`Outcome::Transient`] when the error is a child that exited 4.
+    pub(crate) fn failed(e: &anyhow::Error) -> Self {
+        let msg = format!("{e:#}");
+        if crate::child::is_transient_child_failure(e) {
+            Outcome::Transient(msg)
+        } else {
+            Outcome::Failed(msg)
+        }
+    }
 }
 
 pub(crate) struct Ctx {

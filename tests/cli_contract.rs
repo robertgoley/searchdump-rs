@@ -5982,3 +5982,87 @@ async fn l5_n01_multi_sigterm_as_pid_1() {
     assert_eq!(o.status.code(), Some(143), "{err}");
     assert!(err.contains("(SIGTERM received"), "{err}");
 }
+
+/// N06 (1.5): `--retryChildren N` reruns a child that exits 4 (each rerun after 5s); a run whose
+/// every failure is such a child exits 4. Without the flag nothing changes: no rerun, exit 1.
+#[cfg(unix)]
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn l5_n06_multi_retry_children() {
+    use std::os::unix::fs::PermissionsExt;
+    use support::router_mock::{Reply, Route, RouterMock};
+    let m = RouterMock::builder()
+        .route(Route::exact("GET", "/").reply(Reply::ok(L2_INFO)))
+        .route(
+            Route::prefix("GET", "/_cat/indices")
+                .reply(Reply::ok(r#"[{"index":"a","status":"open"}]"#)),
+        )
+        .route(Route::prefix("GET", "/_cat/aliases").reply(Reply::ok("[]")))
+        .route(Route::prefix("GET", "/_data_stream").reply(Reply::ok(r#"{"data_streams":[]}"#)))
+        .fallback(Reply::ok("{}"))
+        .start()
+        .await;
+    let url = m.url();
+    // (failing runs before success, --retryChildren, exit status, runs in children.json)
+    for (fails, retry, code, runs) in [(1, None, 1, 1), (1, Some("1"), 0, 2), (5, Some("1"), 4, 2)]
+    {
+        let d = tempfile::tempdir().unwrap();
+        let count = d.path().join("count");
+        let child = d.path().join("flaky-child.sh");
+        std::fs::write(
+            &child,
+            format!(
+                "#!/bin/sh\nn=$(cat {c} 2>/dev/null || echo 0)\necho $((n+1)) > {c}\n[ \"$n\" -ge {fails} ] || exit 4\nexit 0\n",
+                c = count.display()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&child, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let logs = d.path().join("logs");
+        let mut c = multi_cmd();
+        c.args(["--direction", "dump", "--input", &url])
+            .args([
+                "--output",
+                d.path().join("out").to_str().unwrap(),
+                "--types",
+                "data",
+            ])
+            .args([
+                "--serverLimits",
+                "off",
+                "--elasticdumpBin",
+                child.to_str().unwrap(),
+            ])
+            .args(["--logDir", logs.to_str().unwrap()]);
+        if let Some(n) = retry {
+            c.args(["--retryChildren", n]);
+        }
+        let o = tokio::task::spawn_blocking(move || c.output().unwrap())
+            .await
+            .unwrap();
+        let err = stderr(&o);
+        let case = format!("fails={fails} retry={retry:?}");
+        assert_eq!(o.status.code(), Some(code), "{case}: {err}");
+        assert_eq!(
+            err.contains("retry 1/1: a data exited 4"),
+            retry.is_some(),
+            "{case}: {err}"
+        );
+        let report: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(logs.join("children.json")).unwrap()).unwrap();
+        assert_eq!(report.as_array().unwrap().len(), runs, "{case}: {report}");
+        assert_eq!(logs.join("a.data.retry1.log").exists(), runs == 2, "{case}");
+    }
+    // N is bounded
+    let o = multi_cmd()
+        .args([
+            "--input",
+            "http://127.0.0.1:1",
+            "--output",
+            "/tmp/x",
+            "--retryChildren",
+            "11",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(o.status.code(), Some(2), "{}", stderr(&o));
+}
