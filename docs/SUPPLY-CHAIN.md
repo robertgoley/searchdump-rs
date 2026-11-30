@@ -239,7 +239,10 @@ Authorization header, show as `""...`. Pathnames are printed in full regardless.
 Output goes to `${TRACE_LOG_DIR:-$IT_DIR/trace}/`: `trace-summary.log` with
 `RUN`/`TRACE case=... diff=N OK|FAIL`/`TRACE_DONE` lines, `observed.tsv` (every rewritten
 entry per case), and `<case>/{strace.*,stdout,stderr,check.log}`. The runner needs host
-`strace` (6.13 here). Tracing an own child process needs no extra privilege. Nightly
+`strace` (6.13 here) and passwordless `sudo`: since N13 (1.5) the binary sets
+`PR_SET_DUMPABLE=0`, and an unprivileged tracer can then no longer read its syscall arguments, so
+strace runs as root and starts the binary as the invoking user (`strace -u`); `TRACE_SUDO=0`
+traces unprivileged (only useful for a binary without that hardening). Nightly
 (`nightly.yml`, job `trace`) runs the self-test, then the full matrix.
 
 ## Reproducible builds (SUP-010, L-704)

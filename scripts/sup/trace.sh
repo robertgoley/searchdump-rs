@@ -27,8 +27,13 @@
 #
 # `-s 0`: strace prints pathnames in full regardless of -s, but socket buffers (request bytes,
 # which may carry an Authorization header) as `""...`, so traces hold no payload.
-# Needs strace on PATH (host strace 6.13, results/local/tools.json; ptrace of an own child
-# needs no extra privilege). EDRS_BIN overrides the binary (default: cargo build --release).
+# Needs strace on PATH (host strace 6.13, results/local/tools.json). Since N13 (1.5) the binary
+# marks itself non-dumpable (PR_SET_DUMPABLE=0) at start-up; an unprivileged tracer can then no
+# longer read its syscall arguments (paths and sockaddrs show as raw pointers and the checks fail),
+# so strace runs as root (`sudo -n`) and starts the binary as the invoking user (`strace -u`):
+# the binary keeps its hardening and its uid. TRACE_SUDO=0 (or no passwordless sudo) traces
+# unprivileged, which only works for a binary without the N13 hardening.
+# EDRS_BIN overrides the binary (default: cargo build --release).
 # Logs and traces: ${TRACE_LOG_DIR:-$IT_DIR/trace}/ (trace-summary.log, observed.tsv,
 # <case>/strace.*). Containers carry searchdump-it=1 and are removed by down.sh.
 set -euo pipefail
@@ -48,6 +53,15 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 command -v strace >/dev/null || { echo "trace: strace not found" >&2; exit 2; }
+# N13: root tracer, binary as the invoking user (see the header)
+STRACE_PRE=()
+STRACE_USER=()
+if [[ "${TRACE_SUDO:-1}" != 0 && $(id -u) != 0 ]] && sudo -n true 2>/dev/null; then
+  STRACE_PRE=(sudo -n)
+  STRACE_USER=(-u "$(id -un)")
+elif [[ $(id -u) != 0 ]]; then
+  echo "trace: WARNING: tracing unprivileged; a PR_SET_DUMPABLE=0 binary's syscall arguments will not decode" >&2
+fi
 IT_DIR="${IT_DIR:-${XDG_RUNTIME_DIR:-$HOME/.cache}/searchdump-it}"
 export IT_DIR
 OUT="${TRACE_LOG_DIR:-$IT_DIR/trace}"
@@ -79,9 +93,12 @@ run_case() {
   local name="$1" want="$2"; shift 2
   local dir="$OUT/$name" rc=0
   mkdir -p "$dir"
-  (cd "$WORK" && env -i PATH=/usr/bin:/bin HOME="$TRACEHOME" LANG=C.UTF-8 \
-     strace -ff -y -s 0 -e trace=%file,%network,%process -o "$dir/strace" \
+  # `env -i` runs before strace (under sudo), so the traced process sees only this environment
+  (cd "$WORK" && "${STRACE_PRE[@]}" env -i PATH=/usr/bin:/bin HOME="$TRACEHOME" LANG=C.UTF-8 \
+     strace "${STRACE_USER[@]}" -ff -y -s 0 -e trace=%file,%network,%process -o "$dir/strace" \
      "${TRACE_PREFIX_CMD[@]}" "$BIN" "$@" <"${TRACE_IN:-/dev/null}" >"${TRACE_STDOUT:-$dir/stdout}" 2>"$dir/stderr") || rc=$?
+  # strace -o files written by the root tracer: hand them back to the invoking user
+  if [[ ${#STRACE_PRE[@]} -gt 0 ]]; then sudo -n chown -R "$(id -u):$(id -g)" "$dir"; fi
   if [[ "$want" == any || "$rc" == "$want" || ( "$want" == nonzero && "$rc" != 0 ) ]]; then
     note "RUN case=$name rc=$rc want=$want OK"
   else

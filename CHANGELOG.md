@@ -78,6 +78,10 @@ you rely on it. See [Disclaimer](README.md#disclaimer).
 - `searchdump-multi` runner unit tests: the fake child scripts are written by a short-lived `sh`, so a child forked
   by a parallel test can no longer hold a write fd to them and make the spawn fail with "Text file busy" (ETXTBSY;
   the N01/N06 tests doubled the concurrent spawns and the race showed up in the local gate).
+- SUP-002 trace runner (`scripts/sup/trace.sh`, used by the nightly `trace` job and the release behaviour diff
+  SUP-016): strace now runs as root (`sudo -n`) and starts the binary as the invoking user (`strace -u`). The N13
+  `PR_SET_DUMPABLE=0` hardening stops an unprivileged tracer from reading syscall arguments, which turned every path
+  and connect target into a raw pointer and failed the first v1.5.0 release-build; the binaries keep the hardening.
 
 ### Dependencies
 
