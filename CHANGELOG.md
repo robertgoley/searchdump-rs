@@ -52,6 +52,10 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   (below the input, at least 1, fits the cap), `bulk_bytes` floors, cap and worker monotonicity, data-file names
   round trip in both namings, meta files never taken for data, `--retryChildren` back-off bounds.
 
+- `searchdump-multi` runner unit tests: the fake child scripts are written by a short-lived `sh`, so a child forked
+  by a parallel test can no longer hold a write fd to them and make the spawn fail with "Text file busy" (ETXTBSY;
+  the N01/N06 tests doubled the concurrent spawns and the race showed up in the local gate).
+
 ### Dependencies
 
 - N14: full `cargo update` within semver (owner decision 2026-11-30 after the partial L5-006 refresh), e.g.

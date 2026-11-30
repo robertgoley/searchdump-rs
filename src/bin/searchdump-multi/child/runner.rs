@@ -438,8 +438,18 @@ mod tests {
         static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
         let n = N.fetch_add(1, Ordering::Relaxed);
         let bin = dir.join(format!("fake-searchdump-{n}.sh"));
-        fs::write(&bin, format!("#!/bin/sh\n{body}\n")).unwrap();
-        fs::set_permissions(&bin, fs::Permissions::from_mode(0o755)).unwrap();
+        // Written by a short-lived sh, not by this process: a write fd held here would be inherited
+        // by a child another test forks at the same moment, and exec'ing the script then fails with
+        // ETXTBSY ("Text file busy", rust-lang/rust#114554) until that child has exec'd.
+        let ok = std::process::Command::new("/bin/sh")
+            .args(["-c", r#"printf '%s\n' "$1" > "$0" && chmod 755 "$0""#])
+            .arg(&bin)
+            .arg(format!("#!/bin/sh\n{body}"))
+            .status()
+            .unwrap()
+            .success();
+        assert!(ok, "could not write {}", bin.display());
+        debug_assert!(fs::metadata(&bin).unwrap().permissions().mode() & 0o111 != 0);
         Runner {
             runs: Mutex::new(vec![]),
             child_env: vec![],
