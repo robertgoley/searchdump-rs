@@ -44,17 +44,17 @@ CONTAINER ?= $(shell command -v podman >/dev/null 2>&1 && echo podman || echo do
 BUILDER_IMAGE ?= dhi.io/rust
 BUILDER_TAG   ?= 1.99.1-debian13-dev@sha256:6d78c1696e4745d1e006193ddef94d354094c890a284fa8ad6b954a8777eb63d
 BASE_IMAGE    ?= dhi.io/debian-base
-BASE_TAG      ?= trixie-debian13-dev@sha256:120051dda16c2611454d2c54a0959f23f80c32493d0e528a5d1348bca82dfbc8
+BASE_TAG      ?= trixie-debian13-dev@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258
 # Docker Hardened Images, Debian 13 / glibc builder -> static glibc runtime (no shell; default before L-810c)
 DHI_STATIC_BUILDER_IMAGE ?= dhi.io/rust
 DHI_STATIC_BUILDER_TAG   ?= 1.99.1-debian13-dev@sha256:6d78c1696e4745d1e006193ddef94d354094c890a284fa8ad6b954a8777eb63d
 DHI_STATIC_BASE_IMAGE    ?= dhi.io/static
-DHI_STATIC_BASE_TAG      ?= 20250419-glibc-debian13@sha256:133e7708dab3dc8c84080758eb1b99ef63795ff39a8588d038db4d3c2abacfba
+DHI_STATIC_BASE_TAG      ?= 20250419-glibc-debian13@sha256:6bb8c68c03c10c1685f2aa349a01fec1d50c566b6feb1431f2dbefdde971f172
 # Docker Hardened Images, Alpine/musl (the default before L-808b; 0 CVEs at L-808b)
 DHI_ALPINE_BUILDER_IMAGE ?= dhi.io/rust
 DHI_ALPINE_BUILDER_TAG   ?= 1.99.0-alpine3.23-dev@sha256:2d4387114840f672c75a8cec9414a300e07b285798382c76a466eafec4686b6e
 DHI_ALPINE_BASE_IMAGE    ?= dhi.io/alpine-base
-DHI_ALPINE_BASE_TAG      ?= 3.24-alpine3.24-dev@sha256:ab3130d401f94092d65c15d38566fbffdba1b4fe0f766968003535cdddf6d2e0
+DHI_ALPINE_BASE_TAG      ?= 3.24-alpine3.24-dev@sha256:277e0dea34591ee4bda601ccd82feaa835d83e8b88d1359bf5e9bdaf91ef94d8
 # Public fallback, not default (same Debian release, so the same glibc)
 PUBLIC_BUILDER_IMAGE ?= docker.io/library/rust
 PUBLIC_BUILDER_TAG   ?= 1.99-trixie@sha256:8a4e90c7946b74626488b1446f712c0fe0ed1a596cbd3d871684bc9c5433ae07

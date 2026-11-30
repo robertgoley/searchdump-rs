@@ -29,7 +29,7 @@
 ARG BUILDER_IMAGE=dhi.io/rust
 ARG BUILDER_TAG=1.99.1-debian13-dev@sha256:6d78c1696e4745d1e006193ddef94d354094c890a284fa8ad6b954a8777eb63d
 ARG BASE_IMAGE=dhi.io/debian-base
-ARG BASE_TAG=trixie-debian13-dev@sha256:120051dda16c2611454d2c54a0959f23f80c32493d0e528a5d1348bca82dfbc8
+ARG BASE_TAG=trixie-debian13-dev@sha256:c0157ccf600227f3f7dd2e58136f4b924f32292773284d13496913ca43fd3258
 
 # ----------------------------------------------------------------- builder
 FROM ${BUILDER_IMAGE}:${BUILDER_TAG} AS builder
