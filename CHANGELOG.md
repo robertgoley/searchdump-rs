@@ -52,6 +52,17 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   (below the input, at least 1, fits the cap), `bulk_bytes` floors, cap and worker monotonicity, data-file names
   round trip in both namings, meta files never taken for data, `--retryChildren` back-off bounds.
 
+### Dependencies
+
+- N14 `cargo update` within semver, held to what passes the supply-chain gates unchanged: only `wasip2`
+  1.0.1 -> 1.0.4 and `wit-bindgen` 0.46.0 -> 0.57.1 (wasm-only, not built for the shipped targets). Everything else
+  stays pinned at the 1.4.0 lock: about 75 newer versions (including `zstd` 0.14.5 / `zstd-safe` 8.4.0 /
+  `zstd-sys` 2.2.0 with libzstd 1.6.0) have no imported `cargo vet` audit; `env_logger` 0.11.12 and the newer
+  `reqsign-*` would duplicate `jiff`/`asyncband` for `cargo deny`; newer `zerocopy` adds executable scripts outside
+  the deny bypass; `bumpalo` 3.20.4 and `utf8_iter` 1.1.0 (+ new `utf_types`) raise the geiger baseline. Tested
+  anyway on the full update: unit tests and `cargo audit` clean, `zstd_in`, `codec_decode` and `gzip_in` fuzzed
+  180 s each against libzstd 1.6.0 without findings.
+
 ### Docs
 
 - `docs/PARITY.md`: rows for `--pageBytes` (§3.2) and the `searchdump-multi` TLS flags (§3.5), both 1.4;
