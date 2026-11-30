@@ -417,6 +417,28 @@ async fn l4_003_page_bytes_caps_dump_pages() {
     }
     c.bulk_raw(nd).await;
     c.ok("POST", &format!("{index}/_flush"), None).await;
+    // searchdump sizes the first page from `_stats/docs,store` primaries (limits::avg_doc_bytes);
+    // right after the flush a secured cluster can still report a store size of 0, and then there is
+    // no sizing line (CI flake on opensearch-secure, 1.5). Wait until the stats see the documents.
+    let stats_path = format!("{index}/_stats/docs,store?filter_path=_all.primaries");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(30);
+    loop {
+        let v = c.ok("GET", &stats_path, None).await;
+        let docs = v
+            .pointer("/_all/primaries/docs/count")
+            .and_then(|n| n.as_u64());
+        let bytes = v
+            .pointer("/_all/primaries/store/size_in_bytes")
+            .and_then(|n| n.as_u64());
+        if docs == Some(120) && bytes.is_some_and(|b| b > 0) {
+            break;
+        }
+        assert!(
+            std::time::Instant::now() < deadline,
+            "index stats never reported the 120 documents with a non-zero store size within 30 s: {v}"
+        );
+        tokio::time::sleep(std::time::Duration::from_millis(250)).await;
+    }
     let cap: u64 = 48 * 1024;
     for (label, extra) in [
         ("scroll-auto", vec![]),
