@@ -85,3 +85,24 @@ Result L-512: the six INJ-015 targets (`bulk_encode_doc` = fuzz_encode_doc, `fil
 `url_segments`, `renamer_new_index` = fuzz_rename_output, `meta_names`) ran 300 s each with their oracles and no
 open crash; 2 findings fixed (F-512-1, F-512-2) with regression samples in `fuzz_api` tests and a unit test in
 `http::client`. Nightly 1 h/target campaigns are B.
+
+## N09 (1.5): searchdump-multi's untrusted inputs, nightly job
+
+Three targets compile searchdump-multi's own format sources (`src/bin/searchdump-multi/formats.rs`,
+`manifest.rs`, `child/stats.rs`, through `fuzz_targets/multi_shim.rs`; a binary crate cannot be a
+dependency). Box runs 2026-11-30 (America/New_York), seeded by `scripts/fuzz/seed.py`:
+
+| Target | Run | Execs | Coverage | Result |
+|---|---|---|---|---|
+| multi_manifest (`multielasticdump.json`: parse, save/load round trip, data names in it) | 120 s | 4,127,917 | 3424 | ok |
+| multi_data_file_name (`parse_data_file`, `rs_named`: index non-empty, codec suffix) | 120 s | 13,131,755 | 202 | ok |
+| multi_child_stats (`--statsFile` JSON, `Total Writes:` log tail, `docs_read`) | 120 s | 3,445,965 | 1387 | ok without debug assertions |
+| multi_child_stats, `-a` (debug assertions) | 30 s | - | - | F-N09-1: `ChildStats::docs_read` overflowed (`written` = u64::MAX plus `failed`) on a hostile stats file; wrapped silently in release builds. Fixed: saturating add, unit test `docs_read_saturates_on_hostile_counts` |
+| all three after the fix, `-a` (debug assertions) | 60 s each | 1,282,151 / 5,210,711 / 2,016,812 | 1455 / 212 / 3477 | ok |
+
+N14 check (libzstd 1.6.0 through zstd-sys 2.2.0; the update is not committed: cargo vet, deny and geiger need an owner decision):
+`zstd_in` 180 s 242,553 execs cov 437, `codec_decode` 180 s 6,200,535 execs cov 2106, `gzip_in`
+180 s 458,416 execs cov 1155: all ok.
+
+Nightly: `.github/workflows/nightly.yml` job `fuzz` runs every target for 25 s with debug
+assertions (`FUZZ_DEBUG_ASSERTIONS=1 scripts/fuzz/smoke.sh`) on a corpus cached between nights.

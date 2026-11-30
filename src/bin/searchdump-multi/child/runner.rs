@@ -115,13 +115,7 @@ pub(crate) struct ChildRun {
     pub(crate) target_index: Option<serde_json::Value>,
 }
 
-/// L4-002: what the manifest keeps per index: each step's child id.
-#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
-pub(crate) struct ChildRef {
-    pub(crate) step: String,
-    pub(crate) id: String,
-    pub(crate) status: String,
-}
+pub(crate) use crate::formats::ChildRef;
 
 /// L4-002: the `target_index` of a child's `--statsFile`, if any.
 pub(crate) fn stats_target_index(stats_file: Option<&Path>) -> Option<serde_json::Value> {
@@ -541,6 +535,21 @@ mod tests {
             "{e:#}"
         );
         assert_eq!(r.runs.lock().unwrap().len(), 1);
+    }
+
+    proptest::proptest! {
+        #![proptest_config(proptest::prelude::ProptestConfig { cases: 2_000, ..Default::default() })]
+
+        /// N09: the wait before a rerun never shrinks from one rerun to the next and stays
+        /// within [base, 60s] (for a base up to 60s), with no overflow for any attempt.
+        #[test]
+        fn retry_delay_is_monotonic_and_bounded(base_ms in 0u64..120_000, attempt in 1u32..u32::MAX) {
+            let base = Duration::from_millis(base_ms);
+            let d = retry_delay(base, attempt);
+            proptest::prop_assert!(d <= CHILD_RETRY_DELAY_MAX.max(base.min(CHILD_RETRY_DELAY_MAX)));
+            proptest::prop_assert!(d >= base.min(CHILD_RETRY_DELAY_MAX));
+            proptest::prop_assert!(retry_delay(base, attempt.saturating_add(1)) >= d);
+        }
     }
 
     #[test]

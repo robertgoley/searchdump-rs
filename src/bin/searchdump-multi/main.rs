@@ -53,6 +53,7 @@ mod discover;
 mod dump;
 mod files;
 mod flags;
+mod formats;
 mod load;
 mod manifest;
 mod planner;

@@ -3,7 +3,6 @@
 use crate::tls::Secret;
 use crate::tls::parse_secret;
 use clap::{Parser, ValueEnum};
-use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
@@ -15,57 +14,8 @@ pub(crate) enum Direction {
     Copy,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub(crate) enum Layout {
-    /// DIR/INDEX.* (oslogs.py layout)
-    Flat,
-    /// DIR/INDEX/INDEX.*
-    Index,
-    /// DIR/GROUP/INDEX.*, GROUP from the `group` named capture of --match (or its first group)
-    Group,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub(crate) enum Compression {
-    Gzip,
-    Zstd1,
-    Zstd3,
-    None,
-}
-
-impl Compression {
-    pub(crate) fn suffix(self) -> &'static str {
-        match self {
-            Compression::Gzip => "json.gz",
-            Compression::Zstd1 | Compression::Zstd3 => "json.zst",
-            Compression::None => "json",
-        }
-    }
-    pub(crate) fn flags(self) -> &'static [&'static str] {
-        match self {
-            Compression::Gzip => &["--fsCompress"],
-            Compression::Zstd1 => &["--compressionType=zstd", "--compressionLevel=1"],
-            Compression::Zstd3 => &["--compressionType=zstd", "--compressionLevel=3"],
-            Compression::None => &[],
-        }
-    }
-    /// The codec of an existing data file, from its name.
-    // only the tests call it (a crate-root `pub` item was exempt from dead_code)
-    #[allow(dead_code)]
-    pub(crate) fn of_file(name: &str) -> Option<Compression> {
-        if name.ends_with(".data.json.gz") {
-            Some(Compression::Gzip)
-        } else if name.ends_with(".data.json.zst") {
-            Some(Compression::Zstd3)
-        } else if name.ends_with(".data.json") {
-            Some(Compression::None)
-        } else {
-            None
-        }
-    }
-}
+// N09: the on-disk format enums live in `formats.rs` (also compiled by the fuzz targets).
+pub(crate) use crate::formats::{Compression, Layout};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, ValueEnum)]
 pub(crate) enum Lifecycle {

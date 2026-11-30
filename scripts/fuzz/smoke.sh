@@ -10,6 +10,8 @@
 #
 # Needs nightly + a C++ compiler for libfuzzer-sys (CXX=...; this box has no g++, so the L-505
 # runs used an unpacked g++-14 via CXX/LIBRARY_PATH). Corpus growth is capped at -max_len=65536.
+# FUZZ_DEBUG_ASSERTIONS=1 (N09; the nightly job sets it) builds with debug assertions, so integer
+# overflow panics instead of wrapping (F-N09-1 was found that way).
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 secs="${FUZZ_SECS:-60}"
@@ -19,7 +21,7 @@ targets=("$@")
 fail=0
 for t in "${targets[@]}"; do
   log=$(mktemp)
-  CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-2}" cargo +nightly fuzz run -O --target "${FUZZ_TARGET_TRIPLE:-x86_64-unknown-linux-gnu}" "$t" "fuzz/corpus/$t" -- \
+  CARGO_BUILD_JOBS="${CARGO_BUILD_JOBS:-2}" cargo +nightly fuzz run -O ${FUZZ_DEBUG_ASSERTIONS:+-a} --target "${FUZZ_TARGET_TRIPLE:-x86_64-unknown-linux-gnu}" "$t" "fuzz/corpus/$t" -- \
     -max_total_time="$secs" -rss_limit_mb=1024 -max_len=65536 -print_final_stats=1 > "$log" 2>&1
   rc=$?
   execs=$(grep -m1 -o 'stat::number_of_executed_units: *[0-9]*' "$log" | grep -o '[0-9]*$')

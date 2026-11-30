@@ -28,7 +28,8 @@ impl ChildStats {
     /// Documents the child read from its input: written plus failed (a load compares this with
     /// the target's `_count`, so documents the child skipped still show as a mismatch).
     pub(crate) fn docs_read(&self) -> Option<u64> {
-        self.written.map(|w| w + self.failed)
+        // N09 F-N09-1: a child's stats file is not trusted; `written` near u64::MAX overflowed
+        self.written.map(|w| w.saturating_add(self.failed))
     }
 }
 
@@ -101,6 +102,14 @@ pub(crate) fn child_stats(stats_file: Option<&Path>, log: &Path) -> ChildStats {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// N09 F-N09-1 (found by the multi_child_stats fuzz target with debug assertions).
+    #[test]
+    fn docs_read_saturates_on_hostile_counts() {
+        let s = parse_stats_file(r#"{"complete":true,"written":18446744073709551615,"failed":1}"#)
+            .unwrap();
+        assert_eq!(s.docs_read(), Some(u64::MAX));
+    }
 
     /// 1.1-7: counts from `--statsFile` (searchdump's format), the log line (searchdump and Node
     /// formats), and nothing (the caller then reads the data file).

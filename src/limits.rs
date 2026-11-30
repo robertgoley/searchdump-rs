@@ -1277,4 +1277,101 @@ mod tests {
         assert_eq!(es_bytes("2048"), Some(2048));
         assert_eq!(es_bytes("lots"), None);
     }
+
+    /// N09 (1.5): property tests for the sizing rules (PROPTEST_CASES overrides the 2000 cases).
+    mod props {
+        use super::super::*;
+        use proptest::prelude::*;
+
+        fn cases() -> u32 {
+            std::env::var("PROPTEST_CASES")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(2_000)
+        }
+
+        proptest! {
+            #![proptest_config(ProptestConfig { cases: cases(), ..ProptestConfig::default() })]
+
+            /// page_docs is in [1, max_page] and never shrinks when the page budget grows.
+            #[test]
+            fn page_docs_is_bounded_and_monotonic_in_the_budget(
+                page_bytes in 0u64..(1 << 40),
+                more in 0u64..(1 << 40),
+                avg in proptest::option::of(0u64..(1 << 26)),
+                max_page in 0u64..100_000,
+            ) {
+                let a = page_docs(page_bytes, avg, max_page);
+                let b = page_docs(page_bytes + more, avg, max_page);
+                prop_assert!(a >= 1 && a <= max_page.max(1), "{a}");
+                prop_assert!(a <= b, "{a} > {b}");
+            }
+
+            /// Bigger documents never give more documents per page.
+            #[test]
+            fn page_docs_never_grows_with_the_document_size(
+                page_bytes in 0u64..(1 << 40),
+                avg in 1u64..(1 << 26),
+                bigger in 0u64..(1 << 26),
+                max_page in 1u64..100_000,
+            ) {
+                prop_assert!(
+                    page_docs(page_bytes, Some(avg + bigger), max_page)
+                        <= page_docs(page_bytes, Some(avg), max_page)
+                );
+            }
+
+            /// --pageBytes shrink: None exactly when the page fits (or is one document);
+            /// otherwise at least 1, always below the input, and the smaller page fits the cap
+            /// at the same bytes per document unless it is down to one document.
+            #[test]
+            fn page_bytes_shrink_is_smaller_positive_and_fits(
+                size in 0u64..10_000_000,
+                len in 0u64..u64::MAX,
+                cap in 0u64..(1 << 40),
+            ) {
+                match page_bytes_shrink(size, len, cap) {
+                    None => prop_assert!(size <= 1 || cap == 0 || len <= cap),
+                    Some(n) => {
+                        prop_assert!(size > 1 && cap > 0 && len > cap);
+                        prop_assert!(n >= 1 && n < size, "{n} of {size}");
+                        prop_assert!(
+                            n == 1 || (n as u128) * (len as u128) <= (size as u128) * (cap as u128),
+                            "{n} docs x {len}/{size} bytes > cap {cap}"
+                        );
+                    }
+                }
+            }
+
+            /// Bulk size: never below 256 KiB; never above the request cap unless the floor
+            /// says so; with the 1.3 floor never below 1 MiB unless the per-worker budget is
+            /// smaller; and more workers never get bigger bulks.
+            #[test]
+            fn bulk_bytes_floors_cap_and_worker_monotonicity(
+                total in 0u64..(1 << 36),
+                cap in 0u64..(1 << 31),
+                workers in 0u64..512,
+                more in 0u64..512,
+                no_floor in any::<bool>(),
+            ) {
+                let exp = Experiment::parse(if no_floor { "nofloor" } else { "" });
+                let b = Budget {
+                    page_bytes: 1 << 20,
+                    inflight_bytes: 1 << 20,
+                    bulk_total_bytes: total,
+                    bulk_cap_bytes: cap,
+                    search_pool: None,
+                };
+                let v = bulk_bytes_with(&b, workers, exp);
+                let per = total / workers.max(1);
+                prop_assert!(v >= BULK_MIN_1_2, "{v}");
+                prop_assert!(v <= cap.max(BULK_FLOOR_BYTES).max(BULK_MIN_1_2), "{v} cap {cap}");
+                if !no_floor {
+                    prop_assert!(v >= BULK_FLOOR_BYTES.min(per), "{v} per {per}");
+                }
+                let w = workers.max(1);
+                prop_assert!(bulk_bytes_with(&b, w + more, exp) <= bulk_bytes_with(&b, w, exp));
+            }
+        }
+    }
 }

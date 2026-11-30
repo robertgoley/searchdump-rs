@@ -36,6 +36,22 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   only the child itself), so what a child starts stops too. A second signal force-quits: the running children's
   process groups get SIGKILL and the parent exits at once, as `searchdump` does.
 
+### Fixed
+
+- `searchdump-multi`: a child's stats file with a huge `written` count overflowed the read count
+  (`written + failed`, wrapping in release builds); it now saturates (N09 F-N09-1, found by fuzzing).
+
+### Testing
+
+- N09: three cargo-fuzz targets for `searchdump-multi`'s untrusted inputs (`multi_manifest`,
+  `multi_data_file_name`, `multi_child_stats`), which compile the binary's own format sources (now in
+  `src/bin/searchdump-multi/formats.rs`, re-exported where they were; no behaviour change). The fuzz crate is
+  edition 2024 and its lock is refreshed. A nightly `fuzz` job (nightly.yml, not ci.yml) runs every target for
+  25 s with debug assertions on a cached corpus (`scripts/fuzz/seed.py --add`; `scripts/fuzz/smoke.sh`
+  honours `FUZZ_DEBUG_ASSERTIONS=1`). Property tests: `page_docs` bounds and monotonicity (2), `page_bytes_shrink`
+  (below the input, at least 1, fits the cap), `bulk_bytes` floors, cap and worker monotonicity, data-file names
+  round trip in both namings, meta files never taken for data, `--retryChildren` back-off bounds.
+
 ### Docs
 
 - `docs/PARITY.md`: rows for `--pageBytes` (§3.2) and the `searchdump-multi` TLS flags (§3.5), both 1.4;

@@ -2,8 +2,10 @@
 """Seed fuzz/corpus/<target>/ from the golden recordings and Node fixtures (TST-API-084).
 
     scripts/fuzz/seed.py            # (re)creates fuzz/corpus/*; the corpus is not committed
+    scripts/fuzz/seed.py --add      # N09: adds the seeds to an existing corpus (the nightly
+                                    # job's cached one) without removing anything
 """
-import hashlib, json, pathlib, shutil
+import hashlib, json, pathlib, shutil, sys
 
 root = pathlib.Path(__file__).resolve().parents[2]
 corpus = root / "fuzz" / "corpus"
@@ -11,7 +13,8 @@ seeds = {t: [] for t in [
     "json_split", "codec_decode", "bulk_encode_doc", "extract_batch", "bulk_handle_response",
     "parse_size", "endpoint_parse", "ilm_to_ism_convert", "renamer_new_index", "ini_auth_file",
     "zstd_in", "gzip_in", "sonic_vs_serde",
-    "file_to_bulk", "url_segments", "meta_names", "secret_redaction"]}
+    "file_to_bulk", "url_segments", "meta_names", "secret_redaction",
+    "multi_manifest", "multi_data_file_name", "multi_child_stats"]}
 
 for meta in (root / "tests" / "golden").glob("*/*/meta.toml"):
     case = meta.parent
@@ -85,10 +88,36 @@ seeds["file_to_bulk"] += [b"\n".join(seeds["bulk_encode_doc"][i:i + 5]) for i in
 seeds["url_segments"] += [b"logs\x00_search", b"a b\x00%2e\x00..", "é\x00😀".encode(), b"lo\ngs\x00_mapping"]
 seeds["meta_names"] += [b"logs-2024", b".kibana", b"_all", "ǅ".encode(), b"a:b", b"x" * 256]
 
-shutil.rmtree(corpus, ignore_errors=True)
+# N09 (1.5): searchdump-multi's untrusted inputs
+manifest = {"tool": "searchdump-multi", "version": "1.4.0", "source": "https://h:9200", "layout": "index",
+            "compression": "zstd3", "cluster": {"policy": {"file": "policy.json", "status": "done"}},
+            "indices": {"logs-1": {"dir": "logs-1", "types": ["settings", "mapping", "data"],
+                                   "data_parts": ["logs-1.data.split-0.json.zst", "logs-1.data.split-1.json.zst"],
+                                   "records": 12, "source_count": 12, "status": "done",
+                                   "sizing": {"page": 5000, "why": "default"},
+                                   "children": [{"step": "data", "id": "0b9e", "status": "ok"}]},
+                        "a": {"dir": "", "kind": "datastream", "types": ["data"], "data_file": "a.json.gz",
+                              "status": "failed", "error": "searchdump --type=data failed (exit status: 4)"}},
+            "server_limits": {"mode": "auto", "budget": {"page_bytes": 1048576}}}
+seeds["multi_manifest"] += [json.dumps(manifest).encode(), json.dumps(manifest, indent=2).encode(),
+                            b'{"tool":"x","version":"1","indices":{}}', b'{"indices":{"i":{"dir":"","types":[],"status":""}}}',
+                            b'{"tool":"x","version":"1","indices":{},"layout":"group","compression":"gzip","node_compat":true}']
+seeds["multi_data_file_name"] += [n.encode() for n in [
+    "logs.data.json", "logs.data.json.gz", "logs.data.json.zst", "logs.data.split-3.json.zst",
+    "logs.split-12.json.gz", "logs.json", "logs.settings.json", "logs.mapping.json.gz", "multielasticdump.json",
+    ".data.json", "a.split-.json", "a.split-007.json", "x.index.json", "é.data.json"]]
+seeds["multi_child_stats"] += [
+    b'{"complete":true,"written":10,"failed":2,"target_index":{"name":"a","uuid":"u"}}',
+    b'{"complete":false,"written":1}', b'{"complete":true,"written":18446744073709551615,"failed":1}',
+    b"x\nTotal Writes: 12\nFailed Writes: 3\n", b"Mon, 01 Jan 2024 | Total Writes: 7\n",
+    b"Total Writes: 99999999999999999999999\n", b"Failed Writes: 1\nTotal Writes: 2\n"]
+
+add = "--add" in sys.argv[1:]
+if not add:
+    shutil.rmtree(corpus, ignore_errors=True)
 for t, items in seeds.items():
     d = corpus / t
-    d.mkdir(parents=True)
+    d.mkdir(parents=True, exist_ok=True)
     for item in items:
         (d / hashlib.sha1(item).hexdigest()).write_bytes(item)
     print(f"{t}: {len(list(d.iterdir()))} seeds")

@@ -2,14 +2,25 @@
 name = "searchdump-rs-fuzz"
 version = "0.0.0"
 publish = false
-edition = "2021"
+edition = "2024"
 
 [package.metadata]
 cargo-fuzz = true
 
+[package.metadata.cargo-machete]
+# Used by the searchdump-multi sources the multi_* targets include via #[path] (see
+# fuzz_targets/multi_shim.rs); machete only scans files under fuzz/.
+ignored = ["anyhow", "clap", "serde"]
+
 [dependencies]
 libfuzzer-sys = "0.4"
 searchdump-rs = { path = "..", default-features = false, features = ["fuzz"] }
+# N09 (1.5): the multi_* targets compile searchdump-multi's own format sources (a binary crate
+# cannot be a dependency); these are the crates those files use.
+anyhow = "1"
+clap = { version = "4", default-features = false, features = ["std", "derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
 # Not part of the main workspace (nightly + sanitizer builds only).
 [workspace]
@@ -133,6 +144,27 @@ bench = false
 [[bin]]
 name = "secret_redaction"
 path = "fuzz_targets/secret_redaction.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "multi_manifest"
+path = "fuzz_targets/multi_manifest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "multi_data_file_name"
+path = "fuzz_targets/multi_data_file_name.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "multi_child_stats"
+path = "fuzz_targets/multi_child_stats.rs"
 test = false
 doc = false
 bench = false

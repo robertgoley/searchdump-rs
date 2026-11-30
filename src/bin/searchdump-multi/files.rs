@@ -50,59 +50,8 @@ pub(crate) fn item_file_for(
     }
 }
 
-/// Name suffixes of the non-data files of an index, in either naming (`.index` is Node's
-/// `--type=index` file).
-pub(crate) const META_SUFFIXES: &[&str] = &[
-    "settings",
-    "analyzer",
-    "mapping",
-    "alias",
-    "template",
-    "index",
-    "datastream",
-];
-
-/// What a data-file name says: the index, the codec, and the part number of a split dump.
-/// searchdump names: `INDEX.data.json[.gz|.zst]`, `INDEX.data.split-N.json[...]`;
-/// Node names: `INDEX.json[.gz]`, `INDEX.split-N.json[.gz]`.
-pub(crate) fn parse_data_file(name: &str) -> Option<(String, Compression, Option<u64>)> {
-    if name == MANIFEST {
-        return None;
-    }
-    let (stem, c) = if let Some(s) = name.strip_suffix(".json.gz") {
-        (s, Compression::Gzip)
-    } else if let Some(s) = name.strip_suffix(".json.zst") {
-        (s, Compression::Zstd3)
-    } else if let Some(s) = name.strip_suffix(".json") {
-        (s, Compression::None)
-    } else {
-        return None;
-    };
-    if let Some(index) = stem.strip_suffix(".data") {
-        return (!index.is_empty()).then(|| (index.to_string(), c, None));
-    }
-    if let Some((head, n)) = stem.rsplit_once(".split-") {
-        if !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()) {
-            let head = head.strip_suffix(".data").unwrap_or(head);
-            let part: u64 = n.parse().ok()?;
-            return (!head.is_empty()).then(|| (head.to_string(), c, Some(part)));
-        }
-        return None;
-    }
-    if stem.is_empty()
-        || META_SUFFIXES
-            .iter()
-            .any(|k| stem.ends_with(&format!(".{k}")))
-    {
-        return None;
-    }
-    Some((stem.to_string(), c, None))
-}
-
-/// Whether a data-file name is in searchdump naming (`.data.` before the extension).
-pub(crate) fn rs_named(name: &str) -> bool {
-    name.contains(".data.json") || name.contains(".data.split-")
-}
+// N09: data-file names are parsed in `formats.rs` (also compiled by the fuzz targets).
+pub(crate) use crate::formats::{parse_data_file, rs_named};
 
 /// An index's non-data file in either form (`INDEX.KIND.json`, then `.json.gz`), if it is
 /// there and not empty; the flag says it is gzipped.
