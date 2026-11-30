@@ -5,9 +5,20 @@ a version with a hyphen (`1.0.0-beta1`) is a pre-release. The release workflow
 (`.github/workflows/release.yml`) uses the section for a version as the release notes of its draft
 GitHub release.
 
-## Unreleased (1.5)
+## 1.5.0
 
-Work in progress on `release/1.5`; not released. Headline under discussion: multi reliability and operability.
+Release date: 2026-11-30 (tag `v1.5.0`). Headline: multi reliability and operability. User-facing notes:
+[`project/release/RELEASE-NOTES-1.5.0.md`](project/release/RELEASE-NOTES-1.5.0.md).
+
+### Disclaimer
+
+searchdump-rs is provided "as is", without warranty of any kind, as stated in the MIT license
+(the same warranty disclaimer as the elasticdump-rs code it derives from; Node elasticdump,
+whose behaviour it follows, has the equivalent disclaimer in Apache-2.0, sections 7 and 8).
+The authors are not liable for any damage from its use, including data loss, corruption,
+downtime or service disruption, in production or elsewhere. Test in a non-production environment
+first, and verify every backup and restore yourself (restore it, compare document counts) before
+you rely on it. See [Disclaimer](README.md#disclaimer).
 
 ### Added
 
@@ -41,6 +52,16 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
 - `searchdump-multi`: a child's stats file with a huge `written` count overflowed the read count
   (`written + failed`, wrapping in release builds); it now saturates (N09 F-N09-1, found by fuzzing).
 
+### Images
+
+- Debian-based images (dhi-debian, public): the dpkg maintainer scripts that `apt-get upgrade` leaves for an upgraded
+  libc (`libc-bin.postinst`, `libc6:<arch>.preinst/.postinst/.postrm`) are deleted like the openssl/passwd ones, so
+  the image keeps its documented executable set (the security image check failed on main after a Debian libc
+  update). The packages stay in the dpkg database for SBOMs and scanners.
+- Base pins refreshed to the newest digests (security base_refresh run 46486465518): `dhi.io/debian-base`
+  `c0157ccf…`, `dhi.io/static` `6bb8c68c…`, `dhi.io/alpine-base` `277e0dea…`; the public bases and the builders were
+  already current.
+
 ### Testing
 
 - N09: three cargo-fuzz targets for `searchdump-multi`'s untrusted inputs (`multi_manifest`,
@@ -52,6 +73,8 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   (below the input, at least 1, fits the cap), `bulk_bytes` floors, cap and worker monotonicity, data-file names
   round trip in both namings, meta files never taken for data, `--retryChildren` back-off bounds.
 
+- The `l4_003_page_bytes_caps_dump_pages` integration test waits until the index stats report the documents and a
+  non-zero store size before dumping (it flaked on the secured OpenSearch CI profile).
 - `searchdump-multi` runner unit tests: the fake child scripts are written by a short-lived `sh`, so a child forked
   by a parallel test can no longer hold a write fd to them and make the spawn fail with "Text file busy" (ETXTBSY;
   the N01/N06 tests doubled the concurrent spawns and the race showed up in the local gate).
