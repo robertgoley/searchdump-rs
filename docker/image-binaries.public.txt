@@ -388,10 +388,6 @@
 /var/lib/dpkg/info/gzip.postinst
 /var/lib/dpkg/info/gzip.preinst
 /var/lib/dpkg/info/init-system-helpers.postinst
-/var/lib/dpkg/info/libc-bin.postinst
-/var/lib/dpkg/info/libc6:amd64.postinst
-/var/lib/dpkg/info/libc6:amd64.postrm
-/var/lib/dpkg/info/libc6:amd64.preinst
 /var/lib/dpkg/info/libgssapi-krb5-2:amd64.postinst
 /var/lib/dpkg/info/libgssapi-krb5-2:amd64.postrm
 /var/lib/dpkg/info/libpam-modules-bin.postinst
