@@ -73,6 +73,10 @@ Work in progress on `release/1.5`; not released. Headline under discussion: mult
   portable-atomic-util, rustc_version, unarray, want). `imports.lock` keeps only the audits in use (20 added
   for those 11, 90 unused entries removed). No audits written; `cargo vet --locked` passes.
 
+- SUP-019 publisher snapshot refreshed (328 crates, 179 publishers; no owner changes): new utf_types (hsivonen) and
+  core_detect (thomcc) from N14, plus the RustCrypto AEAD crates L4-004 brought in; quinn/defmt/wasip2 and others
+  gone (docs/SUPPLY-CHAIN.md).
+
 ### Docs
 
 - `docs/PARITY.md`: rows for `--pageBytes` (§3.2) and the `searchdump-multi` TLS flags (§3.5), both 1.4;

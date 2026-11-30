@@ -464,6 +464,17 @@ publishers** (was 220 / 142).
   - They are covered by cargo-vet exemptions and the native-code / geiger gates like every other crate.
 - **Gone:** fnv, h2; publishers Byron, cramertj, joshtriplett, olix0r, sdroege.
 
+**Refresh 2026-11-30 (1.5, L5-012).** Regenerated locally (`cargo supply-chain` 0.3.8) after N14: **328 crates, 179
+distinct publishers** (was 331 / 186). `publishers.py diff` exit 0: no owner change on any existing crate.
+- **New crates (9).** From N14: utf_types (hsivonen, already a publisher via utf8_iter/encoding crates), core_detect
+  (thomcc, new publisher). From 1.4 L4-004 (pkcs8 0.11 encrypted keys; the baseline was not refreshed then): aead,
+  aes-gcm, cpubits, ctr, ghash, polyval, universal-hash (RustCrypto teams, newpavlov, tarcieri; new team
+  `github:rustcrypto:aeads`).
+- **Gone (12).** quinn, quinn-proto, quinn-udp, lru-slab, rustc-hash, rand_pcg, cfg_aliases (reqwest 0.12 / HTTP/3
+  stack, removed in L4-004), defmt, defmt-macros, defmt-parser, wasip2, wit-bindgen (N14). Publishers no longer in
+  the graph: Ralith, japaric, jonathanpallant, knurling-infra, mxinden, wasmtime-publish, zicklag and the
+  katharostech / knurling-rs teams.
+
 ## Non-hot unsafe trimmed (SUP-023, L-214)
 
 | Item | Decision | Effect |

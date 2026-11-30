@@ -4,9 +4,17 @@
   "adler2": [
    "oyvindln"
   ],
+  "aead": [
+   "github:rustcrypto:traits",
+   "newpavlov"
+  ],
   "aes": [
    "github:rustcrypto:block-ciphers",
    "newpavlov"
+  ],
+  "aes-gcm": [
+   "github:rustcrypto:aeads",
+   "tarcieri"
   ],
   "ahash": [
    "tkaitchuck"
@@ -113,10 +121,6 @@
   "cfg-if": [
    "rust-lang-owner"
   ],
-  "cfg_aliases": [
-   "github:katharostech:crates-io-publishers",
-   "zicklag"
-  ],
   "chacha20": [
    "github:rustcrypto:stream-ciphers",
    "newpavlov"
@@ -194,6 +198,13 @@
    "github:servo:cargo-publish",
    "larsbergstrom"
   ],
+  "core_detect": [
+   "thomcc"
+  ],
+  "cpubits": [
+   "github:rustcrypto:utils",
+   "tarcieri"
+  ],
   "cpufeatures": [
    "github:rustcrypto:utils",
    "tarcieri"
@@ -211,27 +222,13 @@
    "github:rustcrypto:traits",
    "newpavlov"
   ],
+  "ctr": [
+   "github:rustcrypto:stream-ciphers",
+   "newpavlov"
+  ],
   "ctutils": [
    "github:rustcrypto:utils",
    "tarcieri"
-  ],
-  "defmt": [
-   "github:knurling-rs:crate-owners",
-   "japaric",
-   "jonathanpallant",
-   "knurling-infra"
-  ],
-  "defmt-macros": [
-   "github:knurling-rs:crate-owners",
-   "japaric",
-   "jonathanpallant",
-   "knurling-infra"
-  ],
-  "defmt-parser": [
-   "github:knurling-rs:crate-owners",
-   "japaric",
-   "jonathanpallant",
-   "knurling-infra"
   ],
   "der": [
    "github:rustcrypto:formats",
@@ -324,6 +321,10 @@
   "getrandom": [
    "dhardy",
    "github:rust-random:maintainers"
+  ],
+  "ghash": [
+   "github:rustcrypto:macs",
+   "newpavlov"
   ],
   "gloo-timers": [
    "Madoshakalaka",
@@ -498,9 +499,6 @@
   "log": [
    "rust-lang-owner"
   ],
-  "lru-slab": [
-   "Ralith"
-  ],
   "md-5": [
    "github:rustcrypto:hashes",
    "newpavlov"
@@ -663,6 +661,10 @@
   "pkg-config": [
    "rust-lang-owner"
   ],
+  "polyval": [
+   "github:rustcrypto:macs",
+   "tarcieri"
+  ],
   "portable-atomic": [
    "taiki-e"
   ],
@@ -696,19 +698,6 @@
    "dralley",
    "tafia"
   ],
-  "quinn": [
-   "Ralith",
-   "djc"
-  ],
-  "quinn-proto": [
-   "Ralith",
-   "djc"
-  ],
-  "quinn-udp": [
-   "Ralith",
-   "djc",
-   "mxinden"
-  ],
   "quote": [
    "dtolnay"
   ],
@@ -727,10 +716,6 @@
    "github:rust-random:maintainers"
   ],
   "rand_core": [
-   "dhardy",
-   "github:rust-random:maintainers"
-  ],
-  "rand_pcg": [
    "dhardy",
    "github:rust-random:maintainers"
   ],
@@ -789,9 +774,6 @@
   ],
   "rust-ini": [
    "zonyitoo"
-  ],
-  "rustc-hash": [
-   "rust-lang-owner"
   ],
   "rustc_version": [
    "Kimundi",
@@ -1089,6 +1071,11 @@
   "unit-prefix": [
    "decathorpe"
   ],
+  "universal-hash": [
+   "github:rustcrypto:traits",
+   "newpavlov",
+   "tarcieri"
+  ],
   "untrusted": [
    "briansmith"
   ],
@@ -1106,6 +1093,9 @@
    "chrisduerr",
    "github:alacritty:publishers",
    "jwilm"
+  ],
+  "utf_types": [
+   "hsivonen"
   ],
   "uuid": [
    "KodrAus"
@@ -1125,10 +1115,6 @@
   "wasi": [
    "alexcrichton",
    "sunfishcode"
-  ],
-  "wasip2": [
-   "alexcrichton",
-   "wasmtime-publish"
   ],
   "wasm-bindgen": [
    "RReverser",
@@ -1217,9 +1203,6 @@
   ],
   "windows_x86_64_msvc": [
    "kennykerr"
-  ],
-  "wit-bindgen": [
-   "wasmtime-publish"
   ],
   "writeable": [
    "github:unicode-org:icu4x-release",
