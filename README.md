@@ -1,6 +1,7 @@
 # searchdump-rs
 
 [![CI](https://github.com/robertgoley/searchdump-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/robertgoley/searchdump-rs/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/searchdump-rs.svg)](https://crates.io/crates/searchdump-rs)
 [![License: MIT](https://img.shields.io/github/license/robertgoley/searchdump-rs)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/robertgoley/searchdump-rs)](https://github.com/robertgoley/searchdump-rs/releases/latest)
 
@@ -83,8 +84,17 @@ gh attestation verify "searchdump-rs-${VER}-${ARCH}.tar.gz" --repo robertgoley/s
 
 The same URL pattern applies to later releases: `…/releases/download/v<version>/searchdump-rs-<version>-<target>.tar.gz`.
 
-The project is not yet on [crates.io](https://crates.io). Building from source is
-described below.
+### crates.io
+
+```bash
+cargo install searchdump-rs --locked
+# or, to skip compiling and use the GitHub release binary:
+cargo binstall searchdump-rs
+```
+
+`cargo install` compiles from source (Rust 1.91 or newer; a release build needs a few GB of RAM).
+`cargo binstall` downloads the Linux release archive for your architecture. Building from a git
+checkout is described below.
 
 ### Container image
 
