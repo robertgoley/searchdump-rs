@@ -1,5 +1,5 @@
 {
- "total_used_unsafe": 35237,
+ "total_used_unsafe": 35239,
  "crates_with_unsafe": 138,
  "searchdump_rs_forbids_unsafe": true,
  "per_crate": {
@@ -149,7 +149,7 @@
   "percent-encoding": 8,
   "pin-project": 15,
   "pin-project-internal": 0,
-  "pin-project-lite": 13,
+  "pin-project-lite": 15,
   "pkcs5": 0,
   "pkcs8": 0,
   "polyval": 129,

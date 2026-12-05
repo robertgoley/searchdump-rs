@@ -780,9 +780,9 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.13); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.pin-project-lite]]
-version = "0.2.18"
+version = "0.2.19"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.17); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.5.1 2026-12-05: 0.2.18 was yanked 2026-12-02 (cargo deny yanked=deny); patch bump from the 1.5 exemption at 0.2.18; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.pkcs5]]
 version = "0.8.1"

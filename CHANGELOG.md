@@ -5,6 +5,34 @@ a version with a hyphen (`1.0.0-beta1`) is a pre-release. The release workflow
 (`.github/workflows/release.yml`) uses the section for a version as the release notes of its draft
 GitHub release.
 
+## 1.5.1
+
+Release date: 2026-12-05 (tag `v1.5.1`). Patch release for crates.io readiness; no behaviour
+changes in `searchdump` or `searchdump-multi`. User-facing notes:
+[`project/release/RELEASE-NOTES-1.5.1.md`](project/release/RELEASE-NOTES-1.5.1.md).
+
+### Disclaimer
+
+searchdump-rs is provided "as is", without warranty of any kind, as stated in the MIT license
+(the same warranty disclaimer as the elasticdump-rs code it derives from; Node elasticdump,
+whose behaviour it follows, has the equivalent disclaimer in Apache-2.0, sections 7 and 8).
+The authors are not liable for any damage from its use, including data loss, corruption,
+downtime or service disruption, in production or elsewhere. Test in a non-production environment
+first, and verify every backup and restore yourself (restore it, compare document counts) before
+you rely on it. See [Disclaimer](README.md#disclaimer).
+
+### Changed
+
+- Public README for operators (install from the Linux release archives and the published
+  `ghcr.io` image first; the previous long reference is in [`docs/REFERENCE.md`](docs/REFERENCE.md)).
+- crates.io package metadata: authors (Robert Goley and TenYears), keywords, categories, a
+  docs.rs URL, an `include` list so the published crate stays under the crates.io size limit,
+  and cargo-binstall hints. The crate is not published in this commit.
+
+### Security
+
+- `pin-project-lite` 0.2.19; 0.2.18 was yanked on 2026-12-02. No functional changes in searchdump.
+
 ## 1.5.0
 
 Release date: 2026-11-30 (tag `v1.5.0`). Headline: multi reliability and operability. User-facing notes:
