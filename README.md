@@ -64,7 +64,7 @@ elasticdump 6.125.1 for file-format interop ([`TESTING-MATRIX.md`](TESTING-MATRI
 
 ## Install and build
 
-From source (Rust 1.91 or newer; `rust-toolchain.toml` pins 1.91.1, the CI toolchain):
+From source (Rust 1.91 or newer; `rust-toolchain.toml` pins 1.100.1, the CI toolchain):
 
 ```bash
 git clone https://github.com/robertgoley/searchdump-rs.git && cd searchdump-rs

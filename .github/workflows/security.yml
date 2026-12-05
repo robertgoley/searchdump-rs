@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1 }
+        with: { toolchain: 1.100.1 }
       - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21 # v2.90.4
         with: { tool: "cargo-audit@0.22.2,cargo-deny@0.20.2,cargo-cyclonedx@0.5.9" }
       # any vulnerability, or an unmaintained/unsound/yanked warning, fails the job
@@ -248,7 +248,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1 }
+        with: { toolchain: 1.100.1 }
       - run: cargo install --locked --version 0.3.8 cargo-supply-chain
       # no `update`: without the db-dump cache it queries the crates.io API (~2 s/crate, ~8 min)
       - run: cargo supply-chain json > sc.json
@@ -272,7 +272,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master, nightly (installs the tools)
         with: { toolchain: nightly }
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1, components: llvm-tools-preview }
+        with: { toolchain: 1.100.1, components: llvm-tools-preview }
       - run: cargo +nightly install --locked --version 0.9.1 cargo-llvm-cov
       - run: cargo +nightly install --locked --version 0.9.150 cargo-nextest
       - run: cargo +nightly install --locked --version 0.2.1 rustfilt
@@ -288,7 +288,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1 }
+        with: { toolchain: 1.100.1 }
       - run: scripts/sup/build-inventory.py
       - run: scripts/sup/offline-build.sh
 
@@ -301,7 +301,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false, fetch-depth: 0 }
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1 }
+        with: { toolchain: 1.100.1 }
       - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21 # v2.90.4
         with: { tool: "cargo-cyclonedx@0.5.9" }
       - name: SBOM diff and label gate
@@ -326,7 +326,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false, fetch-depth: 0 }
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1 }
+        with: { toolchain: 1.100.1 }
       - name: install gitleaks 8.28.0 (checksum-verified)
         run: |
           V=8.28.0; cd "$RUNNER_TEMP"

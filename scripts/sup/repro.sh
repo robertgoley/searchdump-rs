@@ -37,7 +37,7 @@ cargo vendor --locked --versioned-dirs "$W/vendor" >"$W/vendor-config.toml" 2>"$
 git ls-files -z | tar --null -T - -cf "$W/src.tar"
 
 # build <name> <user> <umask> <tz> <src> <vendor> <cargo-home> <target>
-# rust-toolchain.toml pins 1.91.1 for host builds; with no network, rustup (official rust images) cannot
+# rust-toolchain.toml pins 1.100.1 for host builds; with no network, rustup (official rust images) cannot
 # fetch it, so use the image's default toolchain. Images without rustup (dhi.io/rust) are unaffected. L-810f.
 # shellcheck disable=SC2016  # expanded inside the container, not here
 RTC='if command -v rustup >/dev/null 2>&1; then RUSTUP_TOOLCHAIN=$(rustup toolchain list | sed -n "s/ (.*default.*//p" | head -1); export RUSTUP_TOOLCHAIN; fi;'

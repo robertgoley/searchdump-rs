@@ -28,7 +28,7 @@
 #   PIT_AB         1 adds the 1.1 A/B cases (restore-norefresh, copy-norefresh) [1]
 #   PIT_HOST       perf host id prefix [grokbox]: base -> <prefix>-beta1-timer2,
 #                  commit -> <prefix>-1.1-<shorthash>
-#   PIT_TOOLCHAIN  [1.91.1]   PIT_PROFILE [release]   PIT_JOBS [2]   PIT_NICE [10]
+#   PIT_TOOLCHAIN  [1.100.1]   PIT_PROFILE [release]   PIT_JOBS [2]   PIT_NICE [10]
 #   PIT_REAP_CONMON / PIT_REAP_PASTA  optional pgrep -f patterns of orphaned conmon / pasta
 #                  processes of THIS isolated store to kill before each run (never set them to
 #                  something that matches another driver's processes) [unset: no reaping]
@@ -48,7 +48,7 @@ REPS="${PIT_REPS:-3}"
 NODE_STEPS="${PIT_NODE:-base}"
 AB="${PIT_AB:-1}"
 HOST_PREFIX="${PIT_HOST:-grokbox}"
-TOOLCHAIN="${PIT_TOOLCHAIN:-1.91.1}"
+TOOLCHAIN="${PIT_TOOLCHAIN:-1.100.1}"
 PROFILE="${PIT_PROFILE:-release}"
 JOBS="${PIT_JOBS:-2}"
 NICE="${PIT_NICE:-10}"

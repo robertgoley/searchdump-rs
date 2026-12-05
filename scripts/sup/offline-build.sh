@@ -32,7 +32,7 @@ podman run --rm --network none --name "edl-offline-$$" \
     if getent hosts crates.io >/dev/null 2>&1; then echo "PROBE FAIL: DNS works"; exit 3; fi
     if (exec 3<>/dev/tcp/1.1.1.1/443) 2>/dev/null; then echo "PROBE FAIL: TCP works"; exit 3; fi
     echo "probe: network unreachable (ok)"
-    # rust-toolchain.toml pins 1.91.1 for host builds; inside the sandbox use the default toolchain
+    # rust-toolchain.toml pins 1.100.1 for host builds; inside the sandbox use the default toolchain
     # of the image (rustup would try to download the pinned one and fail with no network). L-810f.
     if command -v rustup >/dev/null 2>&1; then
       RUSTUP_TOOLCHAIN=$(rustup toolchain list | sed -n "s/ (.*default.*//p" | head -1); export RUSTUP_TOOLCHAIN

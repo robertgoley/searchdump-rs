@@ -53,12 +53,12 @@ pub struct U256([u64; 4]);
 impl U256 {
     pub fn add_bytes(&mut self, h: &[u8; 32]) {
         let mut carry = 0u128;
-        for i in 0..4 {
+        for (i, dst) in self.0.iter_mut().enumerate() {
             // h is read big-endian: limb 0 = least significant 8 bytes.
             let start = 32 - 8 * (i + 1);
             let limb = u64::from_be_bytes(h[start..start + 8].try_into().unwrap());
-            let s = self.0[i] as u128 + limb as u128 + carry;
-            self.0[i] = s as u64;
+            let s = *dst as u128 + limb as u128 + carry;
+            *dst = s as u64;
             carry = s >> 64;
         }
     }

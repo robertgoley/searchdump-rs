@@ -91,12 +91,12 @@ jobs:
           persist-credentials: false
           ref: refs/tags/${{ needs.meta.outputs.tag }}
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1, targets: "${{ matrix.target }}" }
+        with: { toolchain: 1.100.1, targets: "${{ matrix.target }}" }
       # zig provides the C cross-compiler for zstd-sys / ring / mimalloc and the glibc version pin.
       # No build cache in release builds (no cache poisoning from other refs).
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with: { version: 0.13.0, use-cache: false }
-      # pinned: 0.21.8 (MSRV 1.85; builds on the 1.91.1 CI toolchain)
+      # pinned: 0.21.8 (MSRV 1.85; builds on the 1.100.1 CI toolchain)
       - run: cargo install cargo-zigbuild --locked --version 0.21.8
       - run: cargo zigbuild --locked --release --target "$ZIGTARGET" --bin searchdump --bin searchdump-multi
         env: { ZIGTARGET: "${{ matrix.zigtarget }}" }
@@ -155,7 +155,7 @@ jobs:
           persist-credentials: false
           ref: refs/tags/${{ needs.meta.outputs.tag }}
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-        with: { toolchain: 1.91.1 }
+        with: { toolchain: 1.100.1 }
       - uses: taiki-e/install-action@4a76afe23f9e08d2d9550fb56e556444e8611d21 # v2.90.4
         with: { tool: "cargo-cyclonedx@0.5.9" }
       - env: { VERSION: "${{ needs.meta.outputs.version }}" }
@@ -193,7 +193,7 @@ jobs:
         with:
           persist-credentials: false
           ref: refs/tags/${{ needs.meta.outputs.tag }}
-      - run: rustup toolchain install 1.91.1 --profile minimal && rustup default 1.91.1
+      - run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
       - run: cargo install --locked --version 0.9.150 cargo-nextest
       # egress.sh runs cargo with CARGO_NET_OFFLINE=true; nextest's `cargo metadata --all-features`
       # needs every optional crate (e.g. lipsum for `load`) in the registry cache first (as nightly.yml)

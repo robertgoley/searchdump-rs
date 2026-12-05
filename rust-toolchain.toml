@@ -1,7 +1,8 @@
-# Minimum and pinned build toolchain (owner decision 2026-11-11, L-809d): rust-version 1.91,
-# the same 1.91.1 as CI. Only the channel is pinned (no components), so offline/minimal
-# installs never need to download extra components. Explicit `cargo +nightly ...` (fuzz,
-# udeps, geiger) still overrides it. Container builds do not copy this file; their builder
-# images (rust 1.99) are newer than the minimum.
+# Minimum rust-version (MSRV) stays 1.91 in Cargo.toml. The pinned build / CI
+# toolchain is 1.100.1 (1.6 pre-step: Cargo CVE fixes). Only the channel is
+# pinned (no components), so offline/minimal installs never need to download
+# extra components. Explicit `cargo +nightly ...` (fuzz, udeps, geiger) still
+# overrides it. Container builds do not copy this file; their builder images
+# (rust 1.99) stay on 1.99 until 1.100.x images exist.
 [toolchain]
-channel = "1.91.1"
+channel = "1.100.1"
