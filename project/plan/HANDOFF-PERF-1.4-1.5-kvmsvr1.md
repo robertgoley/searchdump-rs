@@ -1,12 +1,13 @@
 # Handoff: 1.4.0 and 1.5.0 performance runs on kvmsvr1
 
 Self-contained pickup document for a local agent on **kvmsvr1**. No prior context is required.
-Written 2026-12-04 (America/New_York) from `main` at `933cc9a` after reading the earlier
-kvmsvr1 method and confirming what results are actually in the repo.
+Written 2026-12-04 (America/New_York) from `main` at `933cc9a`, and revised the same evening
+(t123u) so the campaign is **only v1.4.0 and v1.5.0**.
 Owner: Robert Goley. Repo: https://github.com/robertgoley/searchdump-rs.
 
-Robert (2026-12-04, t122u): the 1.4 and 1.5 releases did not get a full performance test on
-kvmsvr1. Run those tests there the same way earlier releases were tested.
+Robert (2026-12-04, t122u / t123u): the 1.4 and 1.5 releases did not get a full performance
+test on kvmsvr1. Write the handoff for just those two releases, in the same style as earlier
+kvmsvr1 runs.
 
 ---
 
@@ -20,17 +21,20 @@ used for Node / 1.0.0 / 1.1.0 / 1.2.0 in November 2026:
 - **Suite B** — low-memory restrained tests (`scripts/load/lowheap.py`), each tool's own defaults.
 - **Suite C** — upstream 2M-doc sliced retrieval on ES 7.17.29.
 
-Compare each new column to **Node** and to a **previous-release kvmsvr1 baseline** from the
-same campaign (see section 3). Commit docs and results only to `main`. Do not change product
-code, and do not move or create tags.
+Compare **1.5.0 to 1.4.0** on this host in this same campaign, and **each release to Node**.
+The November `results/local/relcmp-20261117/` numbers may be cited as historical context only
+and must be labeled as a different campaign (different date, harness, and release set). Do not
+mix them into the headline tables as if they were columns from this run.
+
+Commit docs and results only to `main`. Do not change product code, and do not move or create
+tags.
 
 ---
 
 ## 2. What earlier kvmsvr1 runs actually exist
 
 These are the committed kvmsvr1 performance artifacts, found by searching `origin/main` and
-the release branches (no other `relcmp-*` or `v1.3`/`v1.4`/`v1.5` kvmsvr1 result trees exist
-in the repository):
+the release branches (no `v1.4` or `v1.5` kvmsvr1 result trees exist in the repository):
 
 | When | What | Where | Host notes |
 |---|---|---|---|
@@ -41,25 +45,14 @@ in the repository):
 Protocol for the November full run: [`project/plan/PERF-PLAN-1.0-1.2.md`](PERF-PLAN-1.0-1.2.md).
 The exact driver script that wrote `driver.log` is **not in the repository**; only start/finish
 lines and result directories were committed. Reconstruct the run from section 4 of that plan
-and from the commands in section 7 below.
+and from the commands in section 6 below.
 
-**1.3.0, 1.3.1, 1.4.0 and 1.5.0 have no committed full kvmsvr1 results.** That is confirmed
-against `main`, `release/1.3`, `release/1.4` and `release/1.5`. 1.4 and 1.5 are the releases
-Robert asked to test. 1.3 is a related gap:
+**v1.4.0 and v1.5.0 have no committed full kvmsvr1 results.** That is confirmed against `main`,
+`release/1.4` and `release/1.5`. (1.3.0 / 1.3.1 also have none in the repo; they are out of
+scope for this campaign and are not a prerequisite.)
 
-- The 1.3.0 CHANGELOG and [`project/release/RELEASE-NOTES-1.3.md`](../release/RELEASE-NOTES-1.3.md)
-  say the kvmsvr1 Suite A/B/C runs and the 1.3-G retest would be run **after** tagging, with
-  results going to `results/local/`. No such tree was ever committed.
-- FEATURES-TODO **1.3-G** is still open (deferred to a post-release retest on kvmsvr1:
-  alternating 1.1 / 1.2 / 1.3 plus `scripts/perf/stall_loop.py`).
-- Before looking only at 1.4/1.5, check the kvmsvr1 disk for an unpublished 1.3 result
-  directory. If you find one, commit it first (docs/results only) and use it as the
-  previous-release baseline. If you do not, include **v1.3.1** in this same campaign
-  (section 3) so 1.4.0 has a same-host previous-release column. Do not invent 1.3 numbers
-  from grokbox or from the November 1.2 column alone.
-
-Do not mix grokbox walls, the 1.1 PIT subset, or the published 32-core upstream table with
-these kvmsvr1 numbers.
+Do not mix grokbox walls, the 1.1 PIT subset, the November relcmp columns, or the published
+32-core upstream table into this campaign's result tables.
 
 ---
 
@@ -70,13 +63,8 @@ were checked on 2026-12-04 after `git fetch --tags`:
 
 | Tag | Annotated tag object | Commit | Notes |
 |---|---|---|---|
-| `v1.0.0` | `4f0c698` | `1d0ac2d` | Already a column in relcmp-20261117 |
-| `v1.1.0` | `f5aa90e` | `47a73cc` | Already a column in relcmp-20261117. **Do not move or retag.** |
-| `v1.2.0` | `c513a66` | `5e2ee85` | Already a column in relcmp-20261117. Last committed full kvmsvr1 release column |
-| `v1.3.0` | `43fa150` | `f6f8358` | No committed kvmsvr1 results. Optional extra column (see below) |
-| `v1.3.1` | `1831b64` | `ac8d8c4` | No committed kvmsvr1 results. Security/dependency and image-base patch; **no `src/` changes** versus 1.3.0 (`url` 2.5.9 and related lockfile bumps only) |
 | `v1.4.0` | `328a45e` | `99241a1` | **Required.** Tag was moved to this commit after a base-image rebuild (HANDOFF-1.4). `main` / `release/1.4` later also have docs commit `c485d2b` (L4-033); the product tag is `99241a1` |
-| `v1.5.0` | `518da98` | `9339ca4` | **Required.** Tag was moved here after the first release-build failed the behaviour diff (HANDOFF-1.5). `main` / `release/1.5` are at `933cc9a` (L5-017 docs on top of the tag) |
+| `v1.5.0` | `518da98` | `9339ca4` | **Required.** Tag was moved here after the first release-build failed the behaviour diff (HANDOFF-1.5). `main` / `release/1.5` later also have docs commit `933cc9a` (L5-017); the product tag is `9339ca4` |
 
 `searchdump --version` / `searchdump-multi --version` on the unpacked GNU binaries must print
 `1.4.0` and `1.5.0` respectively. Record SHA-256 of every product binary in the report header.
@@ -84,12 +72,12 @@ were checked on 2026-12-04 after `git fetch --tags`:
 **Columns to run in one campaign**, back to back, same host, same harness:
 
 1. **Node** elasticdump **6.125.1** (pinned baseline).
-2. **Previous-release baseline.** Prefer **v1.3.1** (`ac8d8c4`) if no unpublished 1.3 kvmsvr1
-   results are already on the host. Re-running **v1.2.0** as well is useful continuity with
-   relcmp-20261117, but is not a substitute for a 1.3.1 column if 1.3 was never measured here.
-   v1.3.0 is optional: it has no `src/` diff versus 1.3.1, only dependency/image patches.
-3. **v1.4.0** (`99241a1`).
-4. **v1.5.0** (`9339ca4`).
+2. **v1.4.0** (`99241a1`).
+3. **v1.5.0** (`9339ca4`).
+
+Do not add 1.2.0, 1.3.0 or 1.3.1 as extra columns. If you mention the November
+relcmp-20261117 medians in the write-up, label them clearly as historical context from a
+different campaign.
 
 `edgen` and `edverify` are built once from **this checkout** (`main` at or after this handoff)
 and used for every column. They are not the product under test. Never replace a tagged
@@ -105,11 +93,11 @@ November 1.2 run and must stay on:
   (1.2 and later, detected from `--help`), Suite A single-index **data** cases also pass
   `--serverLimits=off` so the start-up probe is not timed. The result JSON records
   `rs_server_limits_off`. Multi cases already pass `--noDefaultDataFlags`. Mapping/settings
-  and Node / 1.0 / 1.1 (no such flag) are unchanged.
+  and Node (no such flag) are unchanged. Both 1.4.0 and 1.5.0 have `--serverLimits`.
 
 The November 1.2 Suite A sliced-dump rows were taken **before** decision 6 and include the
-probe (~0.2–0.4 s, L3-007). If you re-run 1.2.0 with this harness, say so in the report
-and do not treat a small dump-side improvement as a product change.
+probe (~0.2–0.4 s, L3-007). That is one reason not to drop those walls into this campaign's
+tables as if they were measured the same way.
 
 ---
 
@@ -132,7 +120,7 @@ Need:
 Setup:
 
 1. Clone or fetch https://github.com/robertgoley/searchdump-rs.git. Work on a clean
-   `main` at or after this handoff (`933cc9a` plus this file). `git fetch --tags`.
+   `main` at or after this handoff. `git fetch --tags`.
    A November path of `/work/build/elasticdump-rs-fork` is historical only; use whatever
    checkout you have, and record it.
 2. Isolated podman store and a private `XDG_RUNTIME_DIR`. **Never** use or prune the shared
@@ -155,13 +143,13 @@ Setup:
 5. Install Node elasticdump **6.125.1** from `scripts/perf/node-package-lock.json` with
    `npm ci --ignore-scripts` into a directory **outside** the repo tree. Set `NODE_ED_BIN`
    to that install's `.bin` directory. Confirm `elasticdump --version` is `6.125.1`.
-6. Download the published **x86_64-unknown-linux-gnu** archives for each tag you will
-   measure from https://github.com/robertgoley/searchdump-rs/releases (for example
-   `searchdump-rs-1.4.0-x86_64-unknown-linux-gnu.tar.gz` and
+6. Download the published **x86_64-unknown-linux-gnu** archives for **v1.4.0** and **v1.5.0**
+   from https://github.com/robertgoley/searchdump-rs/releases
+   (`searchdump-rs-1.4.0-x86_64-unknown-linux-gnu.tar.gz` and
    `searchdump-rs-1.5.0-x86_64-unknown-linux-gnu.tar.gz`). Verify `SHA256SUMS` and each
-   `.sha256`. Unpack each tag into its own directory (`BIN13`, `BIN14`, `BIN15`, …) so
-   `PERF_BIN_DIR` can point at `searchdump` and `searchdump-multi` for that version.
-   The November run used published GNU binaries, not `cargo build` of the product.
+   `.sha256`. Unpack each tag into its own directory (`BIN14`, `BIN15`) so `PERF_BIN_DIR`
+   can point at `searchdump` and `searchdump-multi` for that version. The November run used
+   published GNU binaries, not `cargo build` of the product.
 7. Build harness tools once from this checkout:
 
    ```bash
@@ -176,14 +164,16 @@ A `STOP` file in the run state directory must halt between engines (and between 
 modes). Write the partial table from completed engines rather than waiting for all 16.
 
 Smoke gate, before the other 15 engines (PERF-PLAN section 4): **es710-plain** only, Suite A
-and Suite B, every column you intend to keep. If that gate is not a clean Node time plus a
-pass for each release column, stop and fix the harness. Do not start the rest. Suite C is
-not part of the gate; it runs once after the gate passes.
+and Suite B, Node plus 1.4.0 and 1.5.0. If that gate is not a clean Node time plus a pass
+for both release columns, stop and fix the harness. Do not start the rest. Suite C is not
+part of the gate; it runs once after the gate passes.
 
 Time: the November Node+1.0+1.1+1.2 campaign on this host ran from 2026-11-16 03:18 ET to
-2026-11-17 10:40 ET (about 31 hours) including Suite B and C. A 1.3.1+1.4.0+1.5.0 campaign
-with Node is the same shape; budget on the order of a day or more. Suite A was roughly
-25–65 minutes per engine per column then (Node+1.0 together was the long pass).
+2026-11-17 10:40 ET (about 31 hours, 16 engines × 3 Suite A passes, plus B and C). This
+campaign is Node + two release columns (16 engines × 2 Suite A passes: Node+1.4.0 together,
+then 1.5.0 with `--skip-node`), so budget on the order of **two thirds of that**, roughly
+**20 hours**, if nothing stalls. Suite A was roughly 25–65 minutes per engine per column
+then (the Node companion pass is the long one).
 
 ---
 
@@ -228,8 +218,7 @@ under memory pressure.
   `settings-restore`, `multi-dump-p1`, `multi-restore-p1`, `multi-dump-p4`,
   `multi-restore-p4`, `multi-dump-p8`, `multi-restore-p8`, `restore-norefresh`,
   `copy-norefresh`.
-- Rust-only (ratio vs the previous-release Rust column, or vs 1.2.0 / 1.3.1 if that is the
-  left-most Rust column; label the baseline): `dump-zstd`, `restore-zstd`,
+- Rust-only (ratio of 1.5.0 vs 1.4.0, labeled `× vs 1.4.0`): `dump-zstd`, `restore-zstd`,
   `dump-split-zstd`, `restore-split-zstd`, `dump-scroll-s1/s2/s4/s8`,
   `dump-pit-s1/s2/s4/s8`.
 
@@ -254,9 +243,7 @@ Tool invocations:
 | Column | How |
 |---|---|
 | Node 6.125.1 | `multielasticdump` defaults (1.0-sized pages). A Node OOM is a result; restart the node before the next tool |
-| 1.3.1 / 1.4.0 / 1.5.0 (all have `--serverLimits`) | `python3 scripts/load/lowheap.py --engines es710,es861,es819,es912,os13,os2,os3 --mode auto` and `PERF_BIN_DIR` for that release. `auto` is the product default; do not pass `off` |
-| If you also run 1.1.0 | `--mode none` (no `--serverLimits` flag) |
-| If you also run 1.0.0 or a 1.1-10 regression | `--regression` or the 1.0 flags described in PERF-PLAN |
+| 1.4.0 and 1.5.0 (both have `--serverLimits`) | `python3 scripts/load/lowheap.py --engines es710,es861,es819,es912,os13,os2,os3 --mode auto` and `PERF_BIN_DIR` for that release. `auto` is the product default; do not pass `off` |
 
 A dead node is `OOM` or `FAIL`, not a time. If an OpenSearch image will not boot at 384m,
 record `NO_BOOT` and continue. Port 19413. Restart the node after an OOM before the next tool.
@@ -264,55 +251,49 @@ record `NO_BOOT` and continue. Port 19413. Restart the node after an OOM before 
 **Suite C:** `scripts/benchmark/compare-with-elasticdump.sh` on official ES 7.17.29, 2M
 synthetic docs, 2 primary shards, 0 replicas, force-merged to 1 segment, `--limit 10000`,
 heap 4 GB (8 GB only if the first seed hits a circuit breaker; record which). Seed once;
-all columns read that same index. Required rows are in PERF-PLAN section 1 (unsliced
-scroll/PIT, 1-core and 4-core pins, scroll `--slices 2`, PIT `--slices 16`). Sliced rows
-are compared to **unsliced Node** of the same search type and must be labeled
-`sliced vs unsliced Node`. 1 untimed warm-up + mean of 2 measured runs. November's first
-Suite C attempt mis-dispatched `searchdump-rs` to the Node runner; the committed numbers
-are the rerun after that fix. Watch for the same mistake.
+all three columns (Node, 1.4.0, 1.5.0) read that same index. Required rows are in PERF-PLAN
+section 1 (unsliced scroll/PIT, 1-core and 4-core pins, scroll `--slices 2`, PIT
+`--slices 16`). Sliced rows are compared to **unsliced Node** of the same search type and
+must be labeled `sliced vs unsliced Node`. 1 untimed warm-up + mean of 2 measured runs.
+November's first Suite C attempt mis-dispatched `searchdump-rs` to the Node runner; the
+committed numbers are the rerun after that fix. Watch for the same mistake.
 
-The November headline, for orientation only (do not paste into the new report as if they
-were this run): Suite A median versus Node on walls ≥ 0.5 s (400 cases) was
+Historical context only (different campaign, do not paste into this run's tables): the
+November Suite A median versus Node on walls ≥ 0.5 s (400 cases) was
 **1.89× / 2.04× / 2.01×** (1.0 / 1.1 / 1.2). One 1.2 case was slower than Node:
-OpenSearch 3 plain `multi-restore-p8` (7.8 s Node, 17.0 s 1.2) — that is 1.3-G.
+OpenSearch 3 plain `multi-restore-p8` (7.8 s Node, 17.0 s 1.2).
 
 ---
 
 ## 6. Exact commands
 
 Set names and paths for your checkout and binary dirs, then follow this order. One engine
-at a time. Fresh engine each release column. Node and the first Rust column may share one
-engine start (the suite has no node-only switch): run that pass **without** `--skip-node`
-and keep both the Node rows and that Rust column from the same seed. Later columns use
-`--skip-node` and a fresh engine. Say so in the report.
+at a time. Fresh engine each release column. Node and 1.4.0 share one engine start (the
+suite has no node-only switch): run that pass **without** `--skip-node` and keep both the
+Node rows and the 1.4.0 Rust rows from the same seed. 1.5.0 uses `--skip-node` and a fresh
+engine. Say so in the report.
 
 ```bash
 # Environment (adjust paths). Isolated podman store already on PATH / XDG_RUNTIME_DIR.
 export PERF_ENGINE_PORT=19232
 export NODE_ED_BIN=/path/to/node-ed/node_modules/.bin
-# BIN13, BIN14, BIN15 each contain that tag's searchdump + searchdump-multi
+# BIN14 and BIN15 each contain that tag's searchdump + searchdump-multi
 # plus this checkout's edgen and edverify.
 
-# --- Suite A, per engine, example with 1.3.1 as the Node companion column ---
-# 1) Node + 1.3.1 (keep Node rows and the 1.3.1 Rust rows)
-PERF_BIN_DIR=$BIN13 PERF_AB_CASES=1 PERF_HOST_ID=kvmsvr1-relcmp-13 \
+# --- Suite A, per engine ---
+# 1) Node + 1.4.0 (keep Node rows and the 1.4.0 Rust rows)
+PERF_BIN_DIR=$BIN14 PERF_AB_CASES=1 PERF_HOST_ID=kvmsvr1-relcmp-14 \
   bash scripts/perf/run-suite.sh --host-tools --tier L0 --place box --reps 3 \
   --engines "$ENGINE"
 
-# 2) 1.4.0 and 1.5.0, skip Node, same engine id, immediately after
-PERF_BIN_DIR=$BIN14 PERF_AB_CASES=1 PERF_HOST_ID=kvmsvr1-relcmp-14 \
-  bash scripts/perf/run-suite.sh --host-tools --tier L0 --place box --reps 3 \
-  --skip-node --engines "$ENGINE"
+# 2) 1.5.0, skip Node, same engine id, immediately after
 PERF_BIN_DIR=$BIN15 PERF_AB_CASES=1 PERF_HOST_ID=kvmsvr1-relcmp-15 \
   bash scripts/perf/run-suite.sh --host-tools --tier L0 --place box --reps 3 \
   --skip-node --engines "$ENGINE"
 ```
 
-If you also re-run 1.2.0, insert it as an extra `--skip-node` pass (or make 1.2.0 the
-Node companion column and run 1.3.1 with `--skip-node`). Layout under the result tree
-should name the pass directories clearly (`13` / `14` / `15`, or `12` / `14` / `15`);
-do not reuse the November `10` / `11` / `12` letters unless those tags are actually
-what you ran.
+Pass directories under the result tree are `14` (Node + 1.4.0) and `15` (1.5.0). Do not
+reuse the November `10` / `11` / `12` names.
 
 Engine list:
 
@@ -331,11 +312,14 @@ do not commit those.
 ```bash
 # --- Suite B (after Suite A, or after the es710-plain smoke gate) ---
 # Port 19413. One tool at a time. Restart the node after an OOM.
-PERF_BIN_DIR=$BIN13 python3 scripts/load/lowheap.py \
+PERF_BIN_DIR=$BIN14 python3 scripts/load/lowheap.py \
   --engines es710,es861,es819,es912,os13,os2,os3 --mode auto --port 19413
-# Repeat with BIN14 and BIN15. Keep each lowheap.json.
+PERF_BIN_DIR=$BIN15 python3 scripts/load/lowheap.py \
+  --engines es710,es861,es819,es912,os13,os2,os3 --mode auto --port 19413
+# Keep lowheap/1.4.0.json and lowheap/1.5.0.json.
 # Node is a separate driver on the same seeded cells; follow PERF-PLAN section 4
-# and the November lowheap/ layout. A Node OOM does not fail the release columns.
+# and the November lowheap/ layout (lowheap/node.json). A Node OOM does not fail
+# the release columns.
 ```
 
 The November Node Suite B driver is not a committed script (only `lowheap/node.json` and
@@ -348,11 +332,11 @@ driver on the host, say so in the report and record how you invoked Node.
 BENCH_INDEX_NAME=searchdump-relcmp-2m BENCH_DOCS=2000000 \
 BENCH_WARMUP_RUNS=0 BENCH_MEASURED_RUNS=0 BENCH_KEEP_ARTIFACTS=1 \
   bash scripts/benchmark/compare-with-elasticdump.sh \
-  --es-url "$ES717_URL" --rs-bin "$BIN13/searchdump" \
+  --es-url "$ES717_URL" --rs-bin "$BIN14/searchdump" \
   --elasticdump-cmd "$NODE_ED"
 
 # Then Node unsliced scroll and PIT (no pin, then 1-core, then 4-core);
-# then each release on that same index: unsliced, then
+# then 1.4.0 and 1.5.0 on that same index: unsliced, then
 # --rs-slices 2 --search-types scroll, then --rs-slices 16 --search-types pit.
 # Workers match slices. No pin on the sliced rows.
 # PERF-PLAN said the driver must gain BENCH_REUSE_INDEX=1 and BENCH_TOOLS=node|rs
@@ -369,17 +353,18 @@ Keep a `driver.log` with ISO-8601 start/finish lines and exit codes, like
 **`scripts/perf/release-eval.sh`** is a later single-release L0 + optional Node driver
 (`scripts/perf/RELEASE-EVAL.md`). It is **not** what the November kvmsvr1 campaign used,
 it does not run Suite B or C, and `scripts/perf/results/release-eval/` has no committed
-host results. Prefer the PERF-PLAN / `run-suite.sh` flow above so 1.4/1.5 are comparable
-to relcmp-20261117. If you use release-eval for a Suite A smoke, do not pass `--push`,
-and do not open a PR (see section 10).
+host results. Prefer the PERF-PLAN / `run-suite.sh` flow above so 1.4 and 1.5 are measured
+the same way. If you use release-eval for a Suite A smoke, do not pass `--push`, and do
+not open a PR (see section 8).
 
-Report shape: PERF-PLAN section 2 (headline median table, per-engine L0 tables, low-mem
-pass counts and timings, Suite C docs/s · MiB/s · wall × · CPU ×). Header: host, date,
-SHAs, binary hashes, Node version, reps, place, heaps, harness git SHA, `rs_server_limits_off`.
+Report shape: follow PERF-PLAN section 2, but with three columns (Node, 1.4.0, 1.5.0):
+headline median table (1.5 vs 1.4, and each vs Node), per-engine L0 tables, low-mem pass
+counts and timings, Suite C docs/s · MiB/s · wall × · CPU ×. Header: host, date, SHAs,
+binary hashes, Node version, reps, place, heaps, harness git SHA, `rs_server_limits_off`.
 `scripts/perf/relcmp_report.py` can emit a supplementary report, but it is **hardcoded**
 for the November `10` / `11` / `12` (1.0 / 1.1 / 1.2) layout. Do not run it unchanged
-against a 1.3/1.4/1.5 tree. Adapting it on `main` is a harness-only change; product
-code stays frozen.
+against a 1.4/1.5 tree. Adapting it on `main` is a harness-only change; product code stays
+frozen.
 
 Suggested output tree (date = the day the campaign starts):
 
@@ -389,8 +374,11 @@ results/local/relcmp-YYYYMMDD/
   REPORT.md          # per-engine tables, low-mem, Suite C
   REPORT-EXTRA.md    # optional group headlines / outliers
   driver.log
-  suite-a/<engine>/<pass>/{combined.json,summary.md}
-  lowheap/*.json
+  suite-a/<engine>/14/{combined.json,summary.md}   # Node + 1.4.0
+  suite-a/<engine>/15/{combined.json,summary.md}   # 1.5.0 --skip-node
+  lowheap/node.json
+  lowheap/1.4.0.json
+  lowheap/1.5.0.json
   suite-c/           # measured-run TSVs, not the 2M raw corpus
 ```
 
@@ -425,17 +413,11 @@ restores on grokbox had 0 failures (L3-009). Details: [`REVIEW-1.3.md`](REVIEW-1
 If the detector fires again on 1.4/1.5, keep the detector, inspect `deletes.log` and
 child logs, and do not patch product code. Note it in the report.
 
-**1.3-G (OpenSearch 3 plain, 1.2.0 slower than Node on a few cases).** Still open. The
-post-release retest (alternating 1.1 / 1.2 / 1.3 plus `stall_loop.py`) was never
-committed. If Suite A on os3-plain again shows a large multi-restore or settings/mapping
-restore regression versus Node or versus 1.1, keep the traces and, if time allows, run
-the alternating test and `scripts/perf/stall_loop.py` after the main campaign. Do not
-block committing 1.4/1.5 results on that extra test.
-
 **Suite C Node-runner mis-dispatch.** Happened once in November; the committed Suite C
 table is the rerun. Confirm each timed command is the tool you think it is.
 
-**`--serverLimits` probe in old 1.2 Suite A rows.** See section 3.
+**`--serverLimits` probe in old 1.2 Suite A rows.** See section 3. Those November walls
+are historical context only.
 
 **Credentials.** Secure engines use the throwaway passwords from `scripts/it/up.sh`.
 Do not write them into the results tree. All secure timing cells disable certificate
@@ -451,10 +433,10 @@ verification (suite policy); that measures TLS/auth overhead, not PKI.
   branch. No pull requests.
 - One squashed commit (or a small number of results-only commits if you must split a
   mid-run check-in; prefer one when the campaign is complete).
-- Message convention on current `main` is `L5-NNN:` (latest is **L5-017** at `933cc9a`;
-  this handoff is **L5-018**, so the results commit should be the next free number after
-  whatever has landed by then, e.g. `L5-019`). Example:
-  `L5-019: 1.4.0 and 1.5.0 kvmsvr1 Suite A/B/C results (vs Node and 1.3.1)`.
+- Message convention on current `main` is `L5-NNN:` (this revised handoff is **L5-019**,
+  so the results commit should be the next free number after whatever has landed by then,
+  e.g. `L5-020`). Example:
+  `L5-020: 1.4.0 and 1.5.0 kvmsvr1 Suite A/B/C results (1.5 vs 1.4, each vs Node)`.
   The November comparison used a `perf:` subject instead; either is readable, but
   `L5-NNN:` matches current main.
 - `git add` **named paths only** (the `results/local/relcmp-YYYYMMDD/` tree, and a short
@@ -473,20 +455,19 @@ keep them in a separate docs/harness commit, not mixed with a silent product cha
 
 ## 9. Success criteria
 
-- Smoke gate on es710-plain (Suite A and B, every campaign column) is clean before the
+- Smoke gate on es710-plain (Suite A and B, Node + 1.4.0 + 1.5.0) is clean before the
   other 15 engines start.
-- Suite A has a result for all 16 engines and every campaign column (PASS, SKIP, or a
-  documented FAIL/REFUSED). 48/48 exit 0 was the November bar for three Rust columns;
-  the same idea applies (every planned pass `rc=0`, or an explained failure).
-- Suite B has 7 engines × 2 heaps recorded per tool, including OpenSearch cells, with
-  pass/fail/OOM/NO_BOOT explicit.
+- Suite A has a result for all 16 engines and both release columns (PASS, SKIP, or a
+  documented FAIL/REFUSED). That is 32 planned Suite A passes (16 engines × 2). Every
+  planned pass is `rc=0`, or the failure is explained.
+- Suite B has 7 engines × 2 heaps recorded for Node, 1.4.0 and 1.5.0, including OpenSearch
+  cells, with pass/fail/OOM/NO_BOOT explicit.
 - Suite C has the eight required rows (or a documented script limitation) on the same
-  2M index, with the Node-runner dispatch checked.
+  2M index for Node, 1.4.0 and 1.5.0, with the Node-runner dispatch checked.
 - README/REPORT header records host, dates, tag SHAs, binary hashes, Node 6.125.1,
   harness SHA, heaps, reps, and `rs_server_limits_off`.
-- Headline medians versus Node (walls ≥ 0.5 s) and versus the previous-release column;
-  every case more than 25% slower than the previous release (and every case slower than
-  Node) is listed.
+- Headline medians: 1.5.0 versus 1.4.0, and each versus Node (walls ≥ 0.5 s). Every case
+  more than 25% slower than 1.4.0, and every case slower than Node, is listed.
 - Results committed to `main` with a normal push; no product code change; no tags touched.
 
 ---
@@ -494,16 +475,15 @@ keep them in a separate docs/harness commit, not mixed with a silent product cha
 ## 10. What to report back
 
 - Link to the results commit and the README/REPORT.
-- Headline Suite A medians versus Node and versus the previous-release column; pass/fail
-  counts; the list of slowdowns (>25% vs previous, or slower than Node).
+- Headline Suite A medians of 1.5.0 versus 1.4.0, and of each versus Node; pass/fail
+  counts; the list of slowdowns (>25% vs 1.4.0, or slower than Node).
 - Suite B pass counts per tool (n/56) and any OOM/NO_BOOT cells.
 - Suite C docs/s and wall/CPU ratios for unsliced Node, scroll `--slices 2`, and PIT
-  `--slices 16`.
-- Whether 1.3.0/1.3.1 results were found on the host or had to be run in this campaign.
-- Any 1.3-R1 detector hits, 1.3-G-like os3-plain outliers, RAM-guard refusals, leftover
-  servers, or Suite C dispatch issues.
+  `--slices 16`, for both 1.4.0 and 1.5.0.
+- Any 1.3-R1 detector hits, RAM-guard refusals, leftover servers, or Suite C dispatch
+  issues.
 - Anything you could not confirm (missing Node Suite B driver, `BENCH_REUSE_INDEX`
-  flags, unpublished 1.3 trees, and so on).
+  flags, and so on).
 
 ---
 
@@ -534,8 +514,5 @@ keep them in a separate docs/harness commit, not mixed with a silent product cha
   `scripts/benchmark/compare-with-elasticdump.sh` (checked on `main` at `933cc9a`).
   `BENCH_INDEX_NAME` without `BENCH_ALLOW_DELETE=1` does refuse to delete a named
   index; you still need a wrapper to run Node and each release against the same seed.
-- Whether a 1.3 / 1.3.1 kvmsvr1 run was done and left only on the host. The repo has
-  none. This handoff therefore asks you to look on the host and, if nothing is there,
-  to include v1.3.1 in the campaign.
 - kvmsvr1 hardware, podman version and free disk **today** (November recorded 56 cores /
   121 GB RAM).
