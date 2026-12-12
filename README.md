@@ -33,7 +33,7 @@ disclaimer in Apache-2.0, sections 7 and 8). The authors accept no liability for
 damage from its use, including data loss, data corruption, downtime or service
 disruption, in production or anywhere else.
 
-It has been stable and fast in our testing (see [`TESTING-MATRIX.md`](TESTING-MATRIX.md)),
+It has been stable and fast in our testing (see [`TESTING-MATRIX.md`](docs/internal/TESTING-MATRIX.md)),
 but no test suite can cover every cluster version, plugin and storage backend. Before
 you rely on it:
 
@@ -206,7 +206,7 @@ dumps, zstd, directory-to-directory copy, index renaming, ILM → ISM) are in th
 Tested against the following engines, each in a plain and a secured (basic auth +
 TLS) profile, including cluster-to-cluster copies across engines. Minimum supported
 versions are Elasticsearch 7.x and OpenSearch 1.x. See
-[`TESTING-MATRIX.md`](TESTING-MATRIX.md) for the exact images and coverage.
+[`TESTING-MATRIX.md`](docs/internal/TESTING-MATRIX.md) for the exact images and coverage.
 
 | Engine | Versions tested |
 |---|---|
@@ -227,7 +227,7 @@ Checked against Node elasticdump **6.125.1** for CLI and file-format interop
 - **Not supported** (clear error, or a warning that the flag does nothing):
   JavaScript `--transform` and other JS hooks, AWS SigV4 signing, OpenSearch
   Serverless, CSV, SOCKS5, `--delete`. Node's `--s3*` flags warn and do nothing;
-  use `s3://` URLs instead. See [`FEATURES-TODO.md`](FEATURES-TODO.md).
+  use `s3://` URLs instead. See [`FEATURES-TODO.md`](docs/internal/FEATURES-TODO.md).
 - Deliberate differences (safer defaults, stricter errors, integers above 2^53
   kept, gzip and zstd, sliced retrieval) are listed in
   [`NODE-DIFFERENCES.md`](NODE-DIFFERENCES.md) and in the
@@ -306,7 +306,7 @@ contributing guide yet. Please include the searchdump version (`searchdump --ver
 the Elasticsearch or OpenSearch version, and a command line that reproduces the
 problem (redact credentials). The integration-test and load-harness layout is
 described in [`docs/REFERENCE.md`](docs/REFERENCE.md#testing) and
-[`TESTING-MATRIX.md`](TESTING-MATRIX.md).
+[`TESTING-MATRIX.md`](docs/internal/TESTING-MATRIX.md).
 
 ## Security
 

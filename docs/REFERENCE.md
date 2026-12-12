@@ -68,7 +68,7 @@ files; file splitting; write concurrency, throttling and rate limiting; Node-sty
 
 Tested against **OpenSearch 1.3, 2.19 and 3.9** and **Elasticsearch 7.10, 7.17, 8.6, 8.19 and 9.1**, plain and
 secured (basic auth + TLS), across engines (ES ↔ OpenSearch, files and cluster to cluster), and against Node
-elasticdump 6.125.1 for file-format interop ([`TESTING-MATRIX.md`](../TESTING-MATRIX.md)).
+elasticdump 6.125.1 for file-format interop ([`TESTING-MATRIX.md`](internal/TESTING-MATRIX.md)).
 
 ## Install and build
 
@@ -201,7 +201,7 @@ cases, are in [`examples/`](../examples/README.md).
   reads Node-made dump directories.
 - Not supported (clear error instead of silent difference): JavaScript `--transform` and other JS hooks, AWS SigV4
   signing and OpenSearch Serverless, CSV, SOCKS5, `--delete`; Node's `--s3*` flags warn and do nothing (use
-  `s3://` URLs). See [`FEATURES-TODO.md`](../FEATURES-TODO.md).
+  `s3://` URLs). See [`FEATURES-TODO.md`](internal/FEATURES-TODO.md).
 - Deliberate differences (safer defaults, stricter errors, numeric precision above 2^53 kept, gzip/zstd, sliced
   retrieval): [Intentional differences](#intentional-differences-from-node-elasticdump) and
   [`NODE-DIFFERENCES.md`](../NODE-DIFFERENCES.md).
@@ -275,7 +275,7 @@ reported record count differs).
 
 Where this tool differs from Node because Node is incomplete or buggy, see [NODE-DIFFERENCES.md](../NODE-DIFFERENCES.md);
 for every place the tool changes what is loaded, and for the tested versions, see
-[TESTING-MATRIX.md](../TESTING-MATRIX.md). Security scanning: [SECURITY-CVE.md](../SECURITY-CVE.md).
+[TESTING-MATRIX.md](internal/TESTING-MATRIX.md). Security scanning: [SECURITY-CVE.md](../SECURITY-CVE.md).
 
 ## Intentional differences from Node elasticdump
 
@@ -742,7 +742,7 @@ and pre-seed `known_hosts` (the image has no `~/.ssh`); `known_hosts = accept` w
 
 Tests: unit tests in `src/remote.rs`, fs round trips in the lib tests, and container scripts in
 `scripts/opendal-tests/` (`run-all.sh`; S3 on MinIO and RustFS with SSE-C, SFTP on OpenSSH and Dropbear, cross-store
-and OpenSearch runs; see TESTING-COMPLETED.md). B2 is only unit tested (no mock exists); `b2-real.sh` is for a real
+and OpenSearch runs; see docs/internal/TESTING-COMPLETED.md). B2 is only unit tested (no mock exists); `b2-real.sh` is for a real
 account.
 
 ## Renaming indices
@@ -1281,7 +1281,7 @@ tiebreaker, default settings keys, typeless APIs) are asserted per engine rather
 
 `scripts/it/run.sh matrix` runs the four older/extra versions (plain and secure, one container at a time);
 `run.sh es717` etc. run one version. Exact images, digests and the latest counts are in
-[TESTING-MATRIX.md](../TESTING-MATRIX.md). Minimum supported: Elasticsearch 7.x, OpenSearch 1.x (ES 6.8 is out of
+[TESTING-MATRIX.md](internal/TESTING-MATRIX.md). Minimum supported: Elasticsearch 7.x, OpenSearch 1.x (ES 6.8 is out of
 scope; its typed paths remain unit- and mock-tested only).
 
 The secured Elasticsearch profile uses basic auth over HTTPS and verifies client certificates

@@ -12,6 +12,6 @@ Dockerfile              @OWNER
 Makefile                @OWNER
 images.lock             @OWNER
 tools/                  @OWNER
-# Upstream-origin code (hostile-code review record in REVIEW.md, SUP-012): any change re-opens review.
+# Upstream-origin code (hostile-code review record in docs/internal/REVIEW.md, SUP-012): any change re-opens review.
 src/                    @OWNER
 tests/                  @OWNER

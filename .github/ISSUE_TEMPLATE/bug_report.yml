@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in searchdump or searchdump-multi does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Security problems:** please do not file them here; see SECURITY.md.
+        Remove passwords, API keys and other credentials from everything you paste.
+  - type: input
+    id: version
+    attributes:
+      label: searchdump-rs version
+      description: Output of `searchdump --version`, and how you installed it (release archive, image tag, cargo install, binstall).
+      placeholder: "searchdump 1.5.2, ghcr.io/robertgoley/searchdump-rs:1.5.2"
+    validations:
+      required: true
+  - type: input
+    id: cluster
+    attributes:
+      label: Cluster(s)
+      description: Engine, version and security (plain or TLS/auth) of the source and target.
+      placeholder: "OpenSearch 2.19 (TLS, basic auth) -> Elasticsearch 8.19 (plain)"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command line
+      description: The full command, with credentials removed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the error output (`--debug` helps) and, if relevant, what Node elasticdump does with the same input.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: A minimal dataset, mapping or file that shows the problem, if you can share one.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and architecture, container runtime if any.
+      placeholder: "Ubuntu 24.04 x86_64, podman 5"

@@ -14,7 +14,7 @@ checklist category:
 - cancellation;
 - logging.
 
-REVIEW.md records the result. Any later diff that touches these lines needs re-review (CODEOWNERS on src/).
+docs/internal/REVIEW.md records the result. Any later diff that touches these lines needs re-review (CODEOWNERS on src/).
 """
 import re, subprocess, sys
 from collections import defaultdict

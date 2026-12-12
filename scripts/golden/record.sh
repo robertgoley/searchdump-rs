@@ -28,4 +28,4 @@ if [[ "$mode" == --check ]]; then
   exit $rc
 fi
 scripts/it/matrix-md.py >/dev/null
-echo "golden: recorded; review with git diff tests/golden TESTING-MATRIX.md"
+echo "golden: recorded; review with git diff tests/golden docs/internal/TESTING-MATRIX.md"

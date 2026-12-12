@@ -117,7 +117,7 @@ Legend:
 
 ### 3.6a Engines and versions tested
 
-See [TESTING-MATRIX.md](../TESTING-MATRIX.md) for the exact images, digests, counts and per-version gaps:
+See [TESTING-MATRIX.md](internal/TESTING-MATRIX.md) for the exact images, digests, counts and per-version gaps:
 OpenSearch 1.3.20 / 2.x / 3.x, Elasticsearch 7.10.2 (OSS and default builds), 7.17.29, 8.6.1, 8.19.23 and 9.1.2,
 each plain and secured, plus ES ↔ OpenSearch file and cluster-to-cluster legs. Minimum supported: ES 7.x,
 OpenSearch 1.x.

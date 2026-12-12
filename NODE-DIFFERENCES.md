@@ -5,7 +5,7 @@ This file lists only the places where searchdump behaves differently **because N
 
 * intentional design choices (zstd, staged split files, `--filterManaged`, …): README,
   "Intentional differences from Node elasticdump";
-* every change to what gets loaded (stripped settings, conversions, renames): TESTING-MATRIX.md §3.
+* every change to what gets loaded (stripped settings, conversions, renames): docs/internal/TESTING-MATRIX.md §3.
 
 "File-compatible" means a file written by one tool restores with the other.
 

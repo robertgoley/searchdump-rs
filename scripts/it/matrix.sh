@@ -2,7 +2,7 @@
 # Engine matrix shared by scripts/it/run.sh and scripts/load/run.sh (sourced).
 ES8_TAG="${ES8_TAG:-8.6.1-debian-11-r0}"
 # Regression matrix (exact tags verified against the registries 2026-10-29;
-# see TESTING-MATRIX.md for sources and digests):
+# see docs/internal/TESTING-MATRIX.md for sources and digests):
 OFFICIAL_ES=docker.elastic.co/elasticsearch/elasticsearch
 ES717_IMAGE="${ES717_IMAGE:-$OFFICIAL_ES:7.17.29}"      # bitnamilegacy stops at 7.17.26
 ES710_PLAIN_IMAGE="${ES710_PLAIN_IMAGE:-docker.io/bitnamilegacy/elasticsearch:7.10.2}"  # OSS build

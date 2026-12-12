@@ -42,6 +42,10 @@ you rely on it. See [Disclaimer](README.md#disclaimer).
   line is the supported interface), docs.rs builds default features on Linux only, and the
   rustdoc link warnings are fixed.
 - The published crate no longer includes `rust-toolchain.toml` (MSRV stays `rust-version = "1.91"`).
+- Repository layout: internal test logs and notes moved to [`docs/internal/`](docs/internal/)
+  (`TESTING-*.md`, `FEATURES-TODO.md`, `REVIEW.md`), `start-local-testing.sh` to `scripts/dev/`,
+  old agent hand-off and planning files removed from `project/`; added [`SECURITY.md`](SECURITY.md),
+  [`CONTRIBUTING.md`](CONTRIBUTING.md) and issue templates.
 
 ### Tests
 

@@ -269,5 +269,5 @@ default cap to ES 7.10. Compression-thread and multi changes still had no clear 
 - [`CHANGELOG.md`](../../CHANGELOG.md) — 1.1.0
 - [`README.md`](../../README.md) — flags, intentional differences, `searchdump-multi`
 - [`NODE-DIFFERENCES.md`](../../NODE-DIFFERENCES.md) — #25 refresh targets, #26 cadence, #27 `_doc` sort
-- [`project/plan/ROADMAP-1.1-PLAN.md`](../plan/ROADMAP-1.1-PLAN.md) — implementation order and the
+- `project/plan/ROADMAP-1.1-PLAN.md` (archived; not in the public repo) — implementation order and the
   point-in-time test plan

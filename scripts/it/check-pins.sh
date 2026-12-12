@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # INF-012 / F-14: every image CI can run is pinned by digest, and the digests
-# recorded in TESTING-MATRIX.md match scripts/it/images.lock. A re-pushed tag
+# recorded in docs/internal/TESTING-MATRIX.md match scripts/it/images.lock. A re-pushed tag
 # therefore cannot change what runs without a diff to images.lock.
 # Exit 0 = all pinned and consistent; 1 = drift (each problem printed).
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 lock="$root/scripts/it/images.lock"
-matrix_md="$root/TESTING-MATRIX.md"
+matrix_md="$root/docs/internal/TESTING-MATRIX.md"
 # shellcheck source=matrix.sh
 source "$root/scripts/it/matrix.sh"
 fail=0
@@ -26,11 +26,11 @@ for img in "${images[@]}"; do
   [[ -n "$(digest_of "$img")" ]] || bad "$img is not pinned in scripts/it/images.lock"
 done
 
-# 2. lock entries are well formed and recorded in TESTING-MATRIX.md
+# 2. lock entries are well formed and recorded in docs/internal/TESTING-MATRIX.md
 while read -r img d; do
   [[ -z "$img" || "$img" == \#* ]] && continue
   [[ "$d" =~ ^sha256:[0-9a-f]{64}$ ]] || { bad "malformed digest for $img: $d"; continue; }
-  grep -qF "$d" "$matrix_md" || bad "$img digest $d is not recorded in TESTING-MATRIX.md"
+  grep -qF "$d" "$matrix_md" || bad "$img digest $d is not recorded in docs/internal/TESTING-MATRIX.md"
 done < "$lock"
 
 # 3. Dockerfile bases and compose images carry a digest
@@ -38,5 +38,5 @@ grep -E '^ARG (BUILDER|BASE)_TAG=' "$root/Dockerfile" | grep -vq '@sha256:' && b
 while read -r line; do bad "docker-compose.yaml: unpinned $line"; done \
   < <(grep -E '^\s*image:' "$root/docker-compose.yaml" | grep -v '@sha256:' || true)
 
-[[ $fail == 0 ]] && echo "check-pins: ${#images[@]} profile images pinned; images.lock consistent with TESTING-MATRIX.md"
+[[ $fail == 0 ]] && echo "check-pins: ${#images[@]} profile images pinned; images.lock consistent with docs/internal/TESTING-MATRIX.md"
 exit $fail

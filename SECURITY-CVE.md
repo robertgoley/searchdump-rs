@@ -9,7 +9,7 @@ its status. Status values:
 
 Code and supply-chain findings (F-01…F-14, INJ-F1…F4) are mapped to their fixes and regression tests in [Code and supply-chain findings](#code-and-supply-chain-findings-sup-018).
 
-Related docs: [TESTING-MATRIX.md](TESTING-MATRIX.md) and [NODE-DIFFERENCES.md](NODE-DIFFERENCES.md).
+Related docs: [TESTING-MATRIX.md](docs/internal/TESTING-MATRIX.md) and [NODE-DIFFERENCES.md](NODE-DIFFERENCES.md).
 
 ## Status summary
 

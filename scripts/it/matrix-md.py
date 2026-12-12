@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""INF-011: regenerate the generated blocks of TESTING-MATRIX.md.
+"""INF-011: regenerate the generated blocks of docs/internal/TESTING-MATRIX.md.
 
   matrix-md.py [--summary FILE ...] [--check]
 
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MD = ROOT / "TESTING-MATRIX.md"
+MD = ROOT / "docs" / "internal" / "TESTING-MATRIX.md"
 LOCK = ROOT / "scripts/it/images.lock"
 GOLDEN = ROOT / "tests/golden"
 SUMMARY = re.compile(r"IT-SUMMARY profile=(\S+) (?:image=(\S*))?(?: os=(\S+))?\s*(.*)$")
@@ -176,12 +176,12 @@ def main(a):
     new = render(new, "contract", block_contract())
     if "--check" in a:
         if new != old:
-            print("matrix-md: TESTING-MATRIX.md is stale; run scripts/it/matrix-md.py", file=sys.stderr)
+            print("matrix-md: docs/internal/TESTING-MATRIX.md is stale; run scripts/it/matrix-md.py", file=sys.stderr)
             return 1
         print("matrix-md: up to date")
         return 0
     MD.write_text(new)
-    print("matrix-md: TESTING-MATRIX.md regenerated")
+    print("matrix-md: docs/internal/TESTING-MATRIX.md regenerated")
     return 0
 
 
