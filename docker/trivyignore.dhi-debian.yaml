@@ -165,3 +165,17 @@ vulnerabilities:
       - pkg:deb/debian/openssl@3.5.9-1~deb13u1%2Bdhi2
       - pkg:deb/debian/openssl-provider-legacy@3.5.9-1~deb13u1%2Bdhi2
     statement: "no fixed openssl yet (upstream 3.5.10); accepted by Robert 2026-11-25 (L-824 addendum), see SECURITY-CVE.md (L-831)"
+  - id: CVE-2026-148636
+    purls:
+      - pkg:deb/debian/perl-base
+    statement: "not fixed in Debian 13 yet; not reachable from searchdump, accepted by Robert 2026-12-12 (t146u), see SECURITY-CVE.md (L5-028)"
+  - id: CVE-2026-146837
+    purls:
+      - pkg:deb/debian/libc6
+      - pkg:deb/debian/libc-bin
+    statement: "won't-fix in Debian; not reachable from searchdump, accepted by Robert 2026-12-12 (t146u), see SECURITY-CVE.md (L5-028)"
+  - id: CVE-2026-146838
+    purls:
+      - pkg:deb/debian/libc6
+      - pkg:deb/debian/libc-bin
+    statement: "won't-fix in Debian; not reachable from searchdump, accepted by Robert 2026-12-12 (t146u), see SECURITY-CVE.md (L5-028)"

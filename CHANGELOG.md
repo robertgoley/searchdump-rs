@@ -30,6 +30,11 @@ you rely on it. See [Disclaimer](README.md#disclaimer).
   fuzz failure since 2026-12-01. Release builds were not affected (the assertion is compiled
   out and the parsed values were correct). Regression test
   `extract_batch_metadata_survives_escaped_keys_before_nested_lookups`.
+- Container images: refreshed dhi.io runtime bases (`dhi.io/debian-base:trixie-debian13-dev`
+  `88e81eeb…`, `dhi.io/alpine-base:3.24-alpine3.24-dev` `bddc9927…`). Three High CVEs in the
+  `dhi-debian` image have no Debian fix yet and are accepted with scoped scanner rules until one is
+  published: CVE-2026-148636 (perl-base), CVE-2026-146837 and CVE-2026-146838 (glibc); none is
+  reachable from searchdump. See [`SECURITY-CVE.md`](SECURITY-CVE.md).
 
 ### Changed
 

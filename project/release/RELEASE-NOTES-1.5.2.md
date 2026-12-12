@@ -25,6 +25,9 @@ and verify every backup independently (restore it, compare counts) before relyin
 - **JSON parser:** `sonic-rs` 0.5.12. 0.5.10 hit a debug assertion on search responses with an
   escaped object key before a nested lookup (the nightly fuzz failure since 2026-12-01). Release
   builds of 1.5.1 and earlier were not affected; a regression test now covers the case.
+- **Images:** refreshed dhi.io runtime bases. Three `dhi-debian` High CVEs with no Debian fix yet
+  (CVE-2026-148636 in perl-base, CVE-2026-146837 and CVE-2026-146838 in glibc) are accepted and
+  documented in [`SECURITY-CVE.md`](../../SECURITY-CVE.md); none is reachable from searchdump.
 - **docs.rs:** crate-level documentation and Linux-only docs.rs builds. The library target is an
   implementation detail; the command line is the supported interface.
 - The toolchain stays at Rust 1.91.1.

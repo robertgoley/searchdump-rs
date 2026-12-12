@@ -674,3 +674,32 @@ ignore:
       name: '^openssl-provider-legacy$'
       version: '3.5.9-1~deb13u1+dhi2'
       type: deb
+  # 1.5.2 (L5-028), accepted by Robert 2026-12-12 (t146u): unfixed in Debian 13 at the base refresh
+  # CVE-2026-148636 (perl-base, CPAN::Meta::YAML; Debian: not-fixed, no fixed version yet)
+  - vulnerability: CVE-2026-148636
+    fix-state: not-fixed
+    package:
+      name: '^perl-base$'
+      type: deb
+  # CVE-2026-146837 (glibc catopen LANG path; Debian: wont-fix)
+  - vulnerability: CVE-2026-146837
+    fix-state: wont-fix
+    package:
+      name: '^libc6$'
+      type: deb
+  - vulnerability: CVE-2026-146837
+    fix-state: wont-fix
+    package:
+      name: '^libc-bin$'
+      type: deb
+  # CVE-2026-146838 (glibc CP1255 MB_CUR_MAX; Debian: wont-fix)
+  - vulnerability: CVE-2026-146838
+    fix-state: wont-fix
+    package:
+      name: '^libc6$'
+      type: deb
+  - vulnerability: CVE-2026-146838
+    fix-state: wont-fix
+    package:
+      name: '^libc-bin$'
+      type: deb
