@@ -18,6 +18,11 @@ Not released; work in progress on the local `release/1.6.0` branch.
 - OpenDAL 0.60.0 (from 0.59.5). Every storage operator gets an explicit Tokio executor (0.60 has no implicit one).
 - `sftp://` now uses OpenDAL's built-in pure-Rust SSH client (`russh`, `russh-sftp`) instead of the system OpenSSH
   `ssh` binary; the `openssh` / `openssh-sftp-*` crates are gone, and `sftp://` no longer needs `ssh` on `PATH`.
+- Container images no longer install the OpenSSH client (`openssh-client` on Debian-based images,
+  `openssh-client-default` on Alpine-based ones; owner decision 2026-12-12, t161u). `sftp://` works in every image
+  type, including the shell-less `dhi-static`. The OpenSSH and Kerberos CVE ignore rules for the Debian images
+  (`docker/grype-ignore.yaml`, `docker/grype-ignore.dhi-debian.yaml`, `docker/trivyignore.dhi-debian.yaml`) are
+  removed, and `scripts/test-image.sh` now checks that no image ships `ssh`.
 - Dependency refresh: `rustls` 0.23.49, `tokio` 1.54.2, `http` 1.6.0, `hyper` 1.13.1, `env_logger` 0.11.13,
   `console` 0.16.8, `bytesize` 2.7.1, `memchr` 2.8.4, `tikv-jemallocator` 0.8 (feature `jemalloc`), and the rest of
   `cargo update`. `edgen` keeps `rand` 0.8 / `rand_chacha` 0.3 so seeded output stays byte-identical.

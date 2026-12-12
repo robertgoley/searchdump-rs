@@ -5,7 +5,7 @@
 # Default (L-810c, owner decision 2026-11-11): dhi.io Debian 13, target `runtime-shell`, amd64,
 # tags <ver> and latest; glibc + mimalloc (the default for *-linux-gnu builds, see Cargo.toml)
 #   builder: dhi.io/rust:1.99.1-debian13-dev
-#   runtime: dhi.io/debian-base:trixie-debian13-dev (shell, apt; uid 65532; OpenSSH client for sftp://)
+#   runtime: dhi.io/debian-base:trixie-debian13-dev (shell, apt; uid 65532; no ssh client, sftp:// uses the built-in russh since 1.6.0)
 # A plain `podman build .` builds this default (runtime-shell is the last stage).
 #
 # Other build types, same Dockerfile through the ARGs below (pins in the Makefile):
@@ -121,27 +121,22 @@ COPY --from=builder /out/root/usr/share/doc/searchdump-rs/ /usr/share/doc/search
 #   for amd64 and arm64; libc-bin is Multi-Arch: foreign, no suffix). Likewise a DHI
 #   per-package record in /var/lib/dpkg/status.d/ whose package apt has since upgraded is removed (it still names the
 #   old version, so SBOMs and scanners would report both versions).
-# - OpenSSH client (L-810i, owner decision 2026-11-14): OpenDAL's sftp:// backend runs the system
-#   `ssh` binary (Dropbear's client is not compatible). Alpine: openssh-client-default (ssh only,
-#   no keysign); Debian: openssh-client without recommends, apt lists removed, and the setuid bit
-#   dropped from ssh-keysign (host-based auth only; the image runs as 65532 with no setuid files).
-#   L-810j (owner decision 2026-11-14): the account and service tools its dependencies pull in
-#   (passwd: useradd/usermod/chpasswd/vipw/...; init-system-helpers: service, update-rc.d,
-#   invoke-rc.d, deb-systemd-*; adduser's example hook; their dpkg maintainer scripts) are
-#   deleted. A non-root image never runs them, and test-image keeps its executable allowlist
-#   unchanged. The packages stay in the dpkg database, so SBOMs and CVE scans still see them.
-#   The COPY-only dhi-static type has no package manager and stays without SFTP.
+# - No SSH client (1.6.0, owner decision 2026-12-12, t161u): from 1.6.0 (OpenDAL 0.60) sftp:// uses
+#   the built-in pure-Rust SSH client (russh), so no image installs openssh-client /
+#   openssh-client-default any more (installed from L-810i to 1.5.x), and sftp:// works in every
+#   type, dhi-static included. The Debian upgrade still drops stale DHI records and the maintainer
+#   scripts of upgraded packages; the L-810j deletions of user-admin / init-script tools are kept
+#   as harmless no-ops.
 # - compatibility symlinks: elasticdump, elasticdump-rs -> searchdump; multielasticdump -> searchdump-multi
 # - CA bundle only when the base image has none
 # - /data: writable working directory for dumps (mount a volume here)
 RUN --mount=type=bind,from=builder,source=/out/ca-certificates.crt,target=/tmp/ca.crt \
     if command -v apk >/dev/null 2>&1; then \
-      apk upgrade --no-cache && apk add --no-cache bash ca-certificates libgcc openssh-client-default; \
+      apk upgrade --no-cache && apk add --no-cache bash ca-certificates libgcc; \
     elif command -v apt-get >/dev/null 2>&1; then \
       export DEBIAN_FRONTEND=noninteractive \
       && apt-get update \
       && apt-get -y --no-install-recommends upgrade \
-      && apt-get install -y --no-install-recommends openssh-client \
       && for f in /var/lib/dpkg/status.d/*; do \
            case "$f" in *.md5sums) continue ;; esac; [ -f "$f" ] || continue; \
            p=$(sed -n 's/^Package: //p' "$f" | head -n 1); v=$(sed -n 's/^Version: //p' "$f" | head -n 1); \
@@ -150,7 +145,6 @@ RUN --mount=type=bind,from=builder,source=/out/ca-certificates.crt,target=/tmp/c
          done \
       && apt-get clean \
       && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb /var/log/apt /var/log/dpkg.log \
-      && if [ -e /usr/lib/openssh/ssh-keysign ]; then chmod u-s /usr/lib/openssh/ssh-keysign; fi \
       && rm -f /usr/bin/chage /usr/bin/expiry /usr/bin/deb-systemd-helper /usr/bin/deb-systemd-invoke \
            /usr/sbin/chgpasswd /usr/sbin/chpasswd /usr/sbin/groupadd /usr/sbin/groupdel /usr/sbin/groupmod \
            /usr/sbin/grpck /usr/sbin/grpconv /usr/sbin/grpunconv /usr/sbin/newusers /usr/sbin/pwck \
@@ -164,7 +158,6 @@ RUN --mount=type=bind,from=builder,source=/out/ca-certificates.crt,target=/tmp/c
            /var/lib/dpkg/info/libc-bin.postinst /var/lib/dpkg/info/libc6:*.preinst \
            /var/lib/dpkg/info/libc6:*.postinst /var/lib/dpkg/info/libc6:*.postrm; \
     fi \
- && ssh -V \
  && ln -s searchdump /usr/local/bin/elasticdump \
  && ln -s searchdump /usr/local/bin/elasticdump-rs \
  && ln -s searchdump-multi /usr/local/bin/multielasticdump \

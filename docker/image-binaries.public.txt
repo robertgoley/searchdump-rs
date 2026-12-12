@@ -163,7 +163,6 @@
 /usr/bin/run-parts
 /usr/bin/runcon
 /usr/bin/savelog
-/usr/bin/scp
 /usr/bin/script
 /usr/bin/scriptlive
 /usr/bin/scriptreplay
@@ -174,7 +173,6 @@
 /usr/bin/setpriv
 /usr/bin/setsid
 /usr/bin/setterm
-/usr/bin/sftp
 /usr/bin/sha1sum
 /usr/bin/sha224sum
 /usr/bin/sha256sum
@@ -186,13 +184,6 @@
 /usr/bin/sort
 /usr/bin/split
 /usr/bin/sqv
-/usr/bin/ssh
-/usr/bin/ssh-add
-/usr/bin/ssh-agent
-/usr/bin/ssh-argv0
-/usr/bin/ssh-copy-id
-/usr/bin/ssh-keygen
-/usr/bin/ssh-keyscan
 /usr/bin/stat
 /usr/bin/stdbuf
 /usr/bin/stty
@@ -266,9 +257,6 @@
 /usr/lib/dpkg/methods/apt/setup
 /usr/lib/dpkg/methods/apt/update
 /usr/lib/init/init-d-script
-/usr/lib/openssh/ssh-keysign
-/usr/lib/openssh/ssh-pkcs11-helper
-/usr/lib/openssh/ssh-sk-helper
 /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
 /usr/lib/x86_64-linux-gnu/libc.so.6
 /usr/libexec/coreutils/libstdbuf.so
@@ -410,10 +398,6 @@
 /var/lib/dpkg/info/login.prerm
 /var/lib/dpkg/info/mawk.postinst
 /var/lib/dpkg/info/mawk.prerm
-/var/lib/dpkg/info/openssh-client.postinst
-/var/lib/dpkg/info/openssh-client.postrm
-/var/lib/dpkg/info/openssh-client.preinst
-/var/lib/dpkg/info/openssh-client.prerm
 /var/lib/dpkg/info/passwd.postinst
 /var/lib/dpkg/info/passwd.postrm
 /var/lib/dpkg/info/passwd.preinst

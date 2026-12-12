@@ -120,7 +120,7 @@ Other published tags of the same release, all under `ghcr.io/robertgoley/searchd
 | `1.5.2`, `latest`, `1.5.2-dhi-debian` | Default. Debian-based, glibc + mimalloc, includes a shell |
 | `1.5.2-public` | Debian public bases, glibc + mimalloc, includes a shell |
 | `1.5.2-alpine` | Alpine public bases, musl, includes a shell |
-| `1.5.2-dhi-static` | Smallest; no shell and no `ssh` client (`sftp://` needs a shell image) |
+| `1.5.2-dhi-static` | Smallest; no shell (from 1.6.0 `sftp://` works here too, via the built-in SSH client) |
 | `1.5.2-dhi-alpine` | Alpine-based, musl, includes a shell |
 
 Pulling these tags from GHCR does **not** require a dhi.io account. Building the
@@ -142,8 +142,8 @@ cargo build --release
 cargo build --profile it    # lighter optimised build (no LTO), used by the test harness
 ```
 
-Default features include object storage (`opendal`) and SFTP (`opendal-sftp`; the
-OpenSSH `ssh` client is needed at run time for `sftp://`). glibc Linux builds use
+Default features include object storage (`opendal`) and SFTP (`opendal-sftp`; since 1.6.0
+`sftp://` uses a built-in SSH client, so no `ssh` binary is needed at run time). glibc Linux builds use
 mimalloc as the global allocator; musl builds use musl's allocator. Details and
 allocator feature flags are in [`docs/REFERENCE.md`](docs/REFERENCE.md#install-and-build).
 
@@ -238,8 +238,10 @@ Checked against Node elasticdump **6.125.1** for CLI and file-format interop
 `--input` and `--output` accept `s3://`, `b2://`, `sftp://` and `fs://` URLs in
 addition to cluster URLs, file paths and `$` (stdout/stdin). Pass settings and
 credentials with `--inputStorageConfig` / `--outputStorageConfig` (INI files).
-`sftp://` needs the OpenSSH `ssh` client on the host (or a container image that
-includes it; the shell-less `dhi-static` image does not). Full examples and INI
+Since 1.6.0 `sftp://` uses a built-in, pure-Rust SSH client, so no OpenSSH `ssh` client is
+needed on the host or in the container images (all image types, `dhi-static` included,
+support it; the images no longer install `openssh-client`). It does not read `~/.ssh/config`
+(`ProxyJump`) or use SSH certificates; see the reference. Full examples and INI
 keys: [Object storage and SFTP](docs/REFERENCE.md#object-storage-and-sftp-opendal).
 
 ## Performance

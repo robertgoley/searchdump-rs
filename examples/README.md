@@ -36,7 +36,9 @@ here, because several examples run a short `sh` loop (settings, then mapping, th
 `sftp://` does not work inside the published 1.0.0 images (no `ssh` client); use `s3://`,
 `b2://`, `fs://`, or the host binaries for SFTP. 1.1.0 images
 (`make image`, `make image-public`, `make image-alpine`, `make image-dhi-alpine`) include the
-OpenSSH client, so `sftp://` works there; `dhi-static` still has none. Give the key with
+OpenSSH client, so `sftp://` works there; `dhi-static` still has none. From 1.6.0 every
+image type uses the built-in SSH client and no longer installs one, so `sftp://` works in
+`dhi-static` too. Give the key with
 `key_file` in a storage-config INI mounted read-only and readable by uid 65532, and pre-seed
 `known_hosts` (`known_hosts = accept` trusts any host key). See the
 [container image](../README.md#container-image) section of the README.
@@ -241,7 +243,8 @@ In 1.1.0 binaries, release archives and images; not in 1.0.0 (see
 - **`--restartOnContextLoss N`** for scroll dumps into a file (opt-in in the examples through
   `RESTART_ON_CONTEXT_LOSS`).
 - **OpenSSH client in the images** (not `dhi-static`), so `sftp://` works inside them; the
-  Debian images carry no user-admin or init-script tools.
+  Debian images carry no user-admin or init-script tools. (Removed again in 1.6.0: the
+  built-in SSH client makes it unnecessary.)
 - **Small-heap-safe `searchdump-multi` data defaults** (1.1-10, see
   [Minimum resources](#minimum-resources)).
 - **Refresh at most every 5 s** (`--refreshInterval`), **`--sliceCap`** on Elasticsearch 7.10,

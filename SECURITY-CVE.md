@@ -18,7 +18,7 @@ Counts below are taken from the sections in this file (High+Critical image findi
 | Artifact | Open | Resolved | Won't-fix (accepted) | Not-affected |
 |---|---:|---:|---:|---:|
 | Cargo.lock (Rust dependencies) | 0 | 41 | 0 | 0 |
-| `dhi-debian` (default `make image` since L-810c) | 0 | 1 (CVE-2026-109518, apt, L-810e) + 2 glibc + 15 Kerberos ids (1.3.1 base refresh, L-831) + 8 OpenSSL ids (DHI backport in openssl +dhi2, L-831; the scanners still list them, see [OpenSSL 3.5.9 (L-831)](#openssl-359-l-831)) | 17 base-OS ids (L-810e, incl. trivy-only CVE-2026-16742) + 3 base-OS ids (1.5.2, L5-028: CVE-2026-148636 perl-base, CVE-2026-146837 and CVE-2026-146838 glibc) + 7 OpenSSH/Kerberos ids (L-810i) + 1 OpenSSL id, CVE-2026-84786 (L-831, accepted 2026-11-25) | 0 |
+| `dhi-debian` (default `make image` since L-810c) | 0 | 1 (CVE-2026-109518, apt, L-810e) + 2 glibc + 15 Kerberos ids (1.3.1 base refresh, L-831) + 8 OpenSSL ids (DHI backport in openssl +dhi2, L-831; the scanners still list them, see [OpenSSL 3.5.9 (L-831)](#openssl-359-l-831)) | 17 base-OS ids (L-810e, incl. trivy-only CVE-2026-16742) + 3 base-OS ids (1.5.2, L5-028: CVE-2026-148636 perl-base, CVE-2026-146837 and CVE-2026-146838 glibc) + 7 OpenSSH/Kerberos ids (L-810i; rules removed in 1.6.0, no ssh client in the image) + 1 OpenSSL id, CVE-2026-84786 (L-831, accepted 2026-11-25) | 0 |
 | `dhi-static` (default from L-808b to L-810c) | 0 | 0 | 5 | 0 |
 | `dhi-alpine` | 0 | 0 | 5 OpenSSL ids in libssl3/libcrypto3 3.5.9-r3 (L-831, accepted 2026-11-25; grype High, trivy not High) | 0 |
 | Public Alpine (`make image-alpine`, `:<ver>-alpine`) | 0 | 0 | 5 OpenSSL ids in libssl3/libcrypto3 3.5.9-r1 (L4-031, accepted 2026-11-27, Robert t273u, same ids and rationale as dhi-alpine; grype High, trivy not High), see [OpenSSL 3.5.9 (L-831)](#openssl-359-l-831) | 1 (CVE-2025-60876, Medium, busybox `wget`) |
@@ -281,6 +281,13 @@ on `sha256:94571f3d…` passed (run 42998300960 and the later `main` runs listed
 new base adds a High CVE or changes a fix state, that scan fails and the new finding needs an entry here first.
 
 ### OpenSSH client (L-810i)
+
+**1.6.0 (owner decision 2026-12-12, t161u):** the images no longer install `openssh-client` /
+`openssh-client-default`, because `sftp://` uses the built-in pure-Rust SSH client (OpenDAL 0.60, `russh`). The
+L-810i ignore rules are removed: 140 grype rules in `docker/grype-ignore.yaml` (12 `openssh-client`, 128 Kerberos),
+20 grype rules in `docker/grype-ignore.dhi-debian.yaml` (12 `openssh-client`, 8 Kerberos) and 7 trivy rules in
+`docker/trivyignore.dhi-debian.yaml` (6 `openssh-client`, 1 Kerberos). If a Kerberos library stayed in a base image
+without ssh, its findings would show up in `make scan` again and be reviewed then. The history below is kept.
 
 Owner decision 2026-11-14 (t85u): the High/Critical findings that `openssh-client` and the Kerberos libraries it
 depends on (`libgssapi-krb5-2`, `libk5crypto3`, `libkrb5-3`, `libkrb5support0`) add to the Debian-based images

@@ -2,7 +2,7 @@
 # (IMAGE_VARIANT=dhi-alpine; `make scan` uses this file instead of docker/grype-ignore.yaml for that variant only).
 # OpenSSL 3.5.9 High ids in libssl3/libcrypto3 3.5.9-r3, the newest build in dhi.io/apk/alpine/v3.24 and in the Alpine
 # 3.24 secdb on 2026-11-25 (no fixed package yet; upstream fix is OpenSSL 3.5.10). searchdump does not link OpenSSL
-# (rustls); libcrypto3 is in the image for the OpenSSH client (sftp://) and apk. Scoped to this exact package version
+# (rustls); libcrypto3 is in the image for the base OS tools and apk (for the OpenSSH client until 1.5.x; no ssh client since 1.6.0). Scoped to this exact package version
 # and to the fix states grype reports while no fix exists (unknown / not-fixed / wont-fix): a newer openssl build no
 # longer matches. Remove once Alpine/DHI ship a fixed openssl; see SECURITY-CVE.md "OpenSSL 3.5.9 (L-831)".
 ignore:

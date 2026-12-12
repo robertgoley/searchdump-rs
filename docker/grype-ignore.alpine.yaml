@@ -2,7 +2,7 @@
 # (IMAGE_VARIANT=alpine, `make image-alpine`, tag <ver>-alpine; `make scan` uses this file instead of
 # docker/grype-ignore.yaml for that variant only). Same 5 OpenSSL 3.5.9 High ids and the same rationale as
 # docker/grype-ignore.dhi-alpine.yaml (L-831): no fixed Alpine openssl yet (upstream fix is OpenSSL 3.5.10).
-# searchdump does not link OpenSSL (rustls); libcrypto3 is in the image for the OpenSSH client (sftp://) and apk.
+# searchdump does not link OpenSSL (rustls); libcrypto3 is in the image for the base OS tools and apk (for the OpenSSH client until 1.5.x; no ssh client since 1.6.0).
 # Scoped to libssl3/libcrypto3 at 3.5.9-r1 (what alpine:3.24 + `apk upgrade` shipped in the 1.4.0 image,
 # sha256:ab761016...) and 3.5.9-r3 (the build accepted for dhi-alpine, in case a rebuild picks it up), and to the
 # fix states grype reports while no fix exists (unknown / not-fixed / wont-fix): a fixed openssl build no longer

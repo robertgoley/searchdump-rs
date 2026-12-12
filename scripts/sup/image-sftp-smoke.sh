@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# L-831 (1.3.1): sftp:// smoke test of a built image (the OpenSSH client inside the image, not the host's).
+# L-831 (1.3.1): sftp:// smoke test of a built image (1.6.0: through the built-in russh client; no ssh binary in the image).
 #   scripts/sup/image-sftp-smoke.sh <image> [port]
 # Starts the L-809a test sshd (scripts/opendal-tests/containers/openssh.Containerfile) on 127.0.0.1,
 # then runs the image as its own non-root user with --network=host: local -> sftp, sftp -> local,
@@ -41,5 +41,5 @@ if [ $rc = 0 ] && cmp -s <(sort "$W/data/in.json") <(sort "$W/data/back.json"); 
 mkdir -p "$W/data/tree"; cp "$W/data/in.json" "$W/data/tree/odt.data.json"; echo '{"version":1}' >"$W/data/tree/multielasticdump.json"; chmod -R a+rwX "$W/data/tree"
 if run --entrypoint /usr/local/bin/searchdump-multi "$IMAGE" --direction copy --outputStorageConfig /data/sftp.ini --input /data/tree --output "$URL/tree" \
    && $CONTAINER exec "$NAME" test -s /home/odt/tree/odt.data.json; then echo "ok: $IMAGE searchdump-multi copy to sftp"; else echo "FAIL: $IMAGE searchdump-multi copy to sftp"; rc=1; fi
-run --entrypoint /usr/bin/ssh "$IMAGE" -V 2>&1 | sed "s|^|ssh in $IMAGE: |"
+if $CONTAINER run --rm --entrypoint /usr/bin/ssh "$IMAGE" -V >/dev/null 2>&1; then echo "FAIL: $IMAGE ships /usr/bin/ssh"; rc=1; else echo "ok: $IMAGE has no ssh binary (built-in russh)"; fi
 exit $rc

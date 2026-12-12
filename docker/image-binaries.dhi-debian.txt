@@ -151,7 +151,6 @@
 /usr/bin/run-parts
 /usr/bin/runcon
 /usr/bin/savelog
-/usr/bin/scp
 /usr/bin/sdiff
 /usr/bin/sed
 /usr/bin/seq
@@ -159,7 +158,6 @@
 /usr/bin/setpriv
 /usr/bin/setsid
 /usr/bin/setterm
-/usr/bin/sftp
 /usr/bin/sha1sum
 /usr/bin/sha224sum
 /usr/bin/sha256sum
@@ -170,13 +168,6 @@
 /usr/bin/sleep
 /usr/bin/sort
 /usr/bin/split
-/usr/bin/ssh
-/usr/bin/ssh-add
-/usr/bin/ssh-agent
-/usr/bin/ssh-argv0
-/usr/bin/ssh-copy-id
-/usr/bin/ssh-keygen
-/usr/bin/ssh-keyscan
 /usr/bin/stat
 /usr/bin/stdbuf
 /usr/bin/stty
@@ -247,9 +238,6 @@
 /usr/lib/dpkg/methods/apt/install
 /usr/lib/dpkg/methods/apt/setup
 /usr/lib/dpkg/methods/apt/update
-/usr/lib/openssh/ssh-keysign
-/usr/lib/openssh/ssh-pkcs11-helper
-/usr/lib/openssh/ssh-sk-helper
 /usr/lib/ssl/misc/CA.pl
 /usr/lib/ssl/misc/tsget.pl
 /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
@@ -319,7 +307,3 @@
 /var/lib/dpkg/info/gzip.preinst
 /var/lib/dpkg/info/libgssapi-krb5-2:amd64.postinst
 /var/lib/dpkg/info/libgssapi-krb5-2:amd64.postrm
-/var/lib/dpkg/info/openssh-client.postinst
-/var/lib/dpkg/info/openssh-client.postrm
-/var/lib/dpkg/info/openssh-client.preinst
-/var/lib/dpkg/info/openssh-client.prerm

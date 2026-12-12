@@ -208,7 +208,7 @@ jobs:
           for v in dhi-debian dhi-alpine; do
             img=$(make -s print CONTAINER=podman IMAGE_VARIANT="$v" | sed -n 's/.*VARIANT_IMAGE=\([^ ]*\).*/\1/p')
             make test-image CONTAINER=podman IMAGE_VARIANT="$v"
-            # sftp:// through the image's own OpenSSH client (L-831)
+            # sftp:// through the image's built-in russh client (L-831; no ssh binary since 1.6.0)
             scripts/sup/image-sftp-smoke.sh "$img" 2>&1 | tee "base-refresh/sftp-$v.txt"
             make save CONTAINER=podman IMAGE_VARIANT="$v"
             podman run --rm --entrypoint /bin/sh "$img" \
