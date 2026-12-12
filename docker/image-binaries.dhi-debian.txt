@@ -315,6 +315,8 @@
 /usr/share/libgcrypt20/clean-up-unmanaged-libraries
 /var/lib/dpkg/info/adduser.postrm
 /var/lib/dpkg/info/adduser.preinst
+/var/lib/dpkg/info/gzip.postinst
+/var/lib/dpkg/info/gzip.preinst
 /var/lib/dpkg/info/libgssapi-krb5-2:amd64.postinst
 /var/lib/dpkg/info/libgssapi-krb5-2:amd64.postrm
 /var/lib/dpkg/info/openssh-client.postinst
