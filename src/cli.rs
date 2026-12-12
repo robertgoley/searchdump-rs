@@ -144,10 +144,14 @@ fn parse_type(value: &str) -> Result<DumpType, String> {
 )]
 pub struct Cli {
     // ---------------------------------------------------------------- core
+    // The doc comment is the --help text, so the brackets stay unescaped for rustdoc.
+    #[allow(rustdoc::broken_intra_doc_links)]
     /// Source: http(s)://[user:pass@]host:port[/base]/index, a file path, or $ for stdin
     #[arg(long, required = true)]
     pub input: String,
 
+    // The doc comment is the --help text, so the brackets stay unescaped for rustdoc.
+    #[allow(rustdoc::broken_intra_doc_links)]
     /// Destination: http(s)://[user:pass@]host:port[/base]/index, a file path, or $ for stdout
     #[arg(long, required = true)]
     pub output: String,

@@ -1020,24 +1020,24 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.serde]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5.2 2026-12-12: yanked 1.0.229 (cargo deny yanked=deny); patch bump from the exemption at 1.0.229; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.serde_core]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5.2 2026-12-12: yanked 1.0.229 (cargo deny yanked=deny); patch bump from the exemption at 1.0.229; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.serde_derive]]
-version = "1.0.229"
+version = "1.0.230"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5.2 2026-12-12: yanked 1.0.229 (cargo deny yanked=deny); patch bump from the exemption at 1.0.229; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.serde_json]]
-version = "1.0.154"
+version = "1.0.157"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5.2 2026-12-12: RUSTSEC-2026-0649, -0650, -0659 on 1.0.154; patch bump from the exemption at 1.0.154; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.serde_urlencoded]]
 version = "0.7.1"
@@ -1095,9 +1095,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.sonic-rs]]
-version = "0.5.10"
+version = "0.5.12"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.5.2 2026-12-12: fixes the get_many debug_assert behind the nightly extract_batch fuzz crash; sonic_vs_serde differential re-run (TST-SUP-022); patch bump from the exemption at 0.5.10; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.sonic-simd]]
 version = "0.1.4"

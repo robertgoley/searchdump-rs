@@ -4,7 +4,7 @@
 //! succeeded, so a failed run leaves no partial split set behind.
 //!
 //! 1.1-9: a compressed part runs its encoder on a dedicated thread
-//! ([`EncoderThread`]), so gzip/zstd no longer stalls the writer task between
+//! (`EncoderThread`), so gzip/zstd no longer stalls the writer task between
 //! batches. The thread sees the same input in the same order as the inline
 //! encoder did, so the compressed bytes are identical.
 

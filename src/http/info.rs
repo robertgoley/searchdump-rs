@@ -246,7 +246,7 @@ impl ClusterInfo {
     }
 
     /// The ISM `shrink` action (OpenSearch >= 2.0; 1.3 answers "Invalid field:
-    /// [shrink] found in Actions", found by the L-507 oracle).
+    /// \[shrink\] found in Actions", found by the L-507 oracle).
     pub fn has_ism_shrink(&self) -> bool {
         self.flavor == Flavor::OpenSearch && self.version >= Version::new(2, 0, 0)
     }

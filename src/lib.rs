@@ -1,3 +1,26 @@
+//! searchdump-rs: a fast Elasticsearch and OpenSearch dump, restore and copy tool with a
+//! command line compatible with Node [elasticdump](https://github.com/elasticsearch-dump/elasticsearch-dump).
+//!
+//! This crate is published for its two binaries:
+//!
+//! - **`searchdump`** copies one index (data, mappings, settings, templates, policies
+//!   and more) between a cluster, a file (optionally gzip or zstd, split into parts), stdin/stdout,
+//!   S3-compatible object storage or SFTP.
+//! - **`searchdump-multi`** dumps or restores many indices in parallel to or from a dump
+//!   directory (the counterpart of Node `multielasticdump`).
+//!
+//! Install with `cargo install searchdump-rs --locked` or `cargo binstall searchdump-rs`,
+//! or use the Linux release archives and container images; see the
+//! [README](https://github.com/robertgoley/searchdump-rs#readme) and the full
+//! [reference](https://github.com/robertgoley/searchdump-rs/blob/main/docs/REFERENCE.md).
+//!
+//! # Library API
+//!
+//! The library target exists so the two binaries, the integration tests and the fuzz targets
+//! share one implementation. Its modules are an implementation detail: they are documented
+//! for contributors, are not a stable API, and may change in any release, including patch
+//! releases. The supported interface is the command line.
+
 // SUP-006: no unsafe Rust in this crate; all unsafe comes from audited deps.
 #![forbid(unsafe_code)]
 

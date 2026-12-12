@@ -19,7 +19,7 @@ Two binaries ship in every release:
 - **`searchdump`** — one index or one item type per run (the counterpart of Node `elasticdump`)
 - **`searchdump-multi`** — many indices at once, in parallel, to or from a dump directory (the counterpart of Node `multielasticdump`), plus whole-directory copies between stores
 
-The latest release is **[v1.5.1](https://github.com/robertgoley/searchdump-rs/releases/tag/v1.5.1)** (2026-12-05).
+The latest release is **[v1.5.2](https://github.com/robertgoley/searchdump-rs/releases/tag/v1.5.2)** (2026-12-12).
 Release binaries are **Linux only** (x86_64 and aarch64). Worked scripts and Kubernetes
 Jobs are in [`examples/`](examples/). The full flag, type, storage and operations
 reference is in [`docs/REFERENCE.md`](docs/REFERENCE.md).
@@ -47,7 +47,7 @@ you rely on it:
 ### Linux release archives
 
 Download a `.tar.gz` from the
-[v1.5.1 release](https://github.com/robertgoley/searchdump-rs/releases/tag/v1.5.1)
+[v1.5.2 release](https://github.com/robertgoley/searchdump-rs/releases/tag/v1.5.2)
 (or the [latest release](https://github.com/robertgoley/searchdump-rs/releases/latest)).
 Each archive unpacks to a directory of the same name, containing `searchdump`,
 `searchdump-multi`, compatibility symlinks (`elasticdump`, `elasticdump-rs`,
@@ -60,17 +60,17 @@ no macOS or Windows archives.
 
 | Asset | Platform |
 |---|---|
-| [`searchdump-rs-1.5.1-x86_64-unknown-linux-gnu.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.1/searchdump-rs-1.5.1-x86_64-unknown-linux-gnu.tar.gz) | Linux x86_64, glibc 2.28+ |
-| [`searchdump-rs-1.5.1-aarch64-unknown-linux-gnu.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.1/searchdump-rs-1.5.1-aarch64-unknown-linux-gnu.tar.gz) | Linux aarch64, glibc 2.28+ |
-| [`searchdump-rs-1.5.1-x86_64-unknown-linux-musl.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.1/searchdump-rs-1.5.1-x86_64-unknown-linux-musl.tar.gz) | Linux x86_64, static musl |
-| [`searchdump-rs-1.5.1-aarch64-unknown-linux-musl.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.1/searchdump-rs-1.5.1-aarch64-unknown-linux-musl.tar.gz) | Linux aarch64, static musl |
+| [`searchdump-rs-1.5.2-x86_64-unknown-linux-gnu.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.2/searchdump-rs-1.5.2-x86_64-unknown-linux-gnu.tar.gz) | Linux x86_64, glibc 2.28+ |
+| [`searchdump-rs-1.5.2-aarch64-unknown-linux-gnu.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.2/searchdump-rs-1.5.2-aarch64-unknown-linux-gnu.tar.gz) | Linux aarch64, glibc 2.28+ |
+| [`searchdump-rs-1.5.2-x86_64-unknown-linux-musl.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.2/searchdump-rs-1.5.2-x86_64-unknown-linux-musl.tar.gz) | Linux x86_64, static musl |
+| [`searchdump-rs-1.5.2-aarch64-unknown-linux-musl.tar.gz`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.2/searchdump-rs-1.5.2-aarch64-unknown-linux-musl.tar.gz) | Linux aarch64, static musl |
 
 Checksums: a `.sha256` file next to each archive, and a combined
-[`SHA256SUMS`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.1/SHA256SUMS).
+[`SHA256SUMS`](https://github.com/robertgoley/searchdump-rs/releases/download/v1.5.2/SHA256SUMS).
 Every archive has a GitHub build-provenance attestation:
 
 ```bash
-VER=1.5.1
+VER=1.5.2
 ARCH=x86_64-unknown-linux-gnu   # or aarch64-unknown-linux-gnu, or the musl targets
 curl -fsSL -O "https://github.com/robertgoley/searchdump-rs/releases/download/v${VER}/searchdump-rs-${VER}-${ARCH}.tar.gz"
 curl -fsSL -O "https://github.com/robertgoley/searchdump-rs/releases/download/v${VER}/searchdump-rs-${VER}-${ARCH}.tar.gz.sha256"
@@ -101,27 +101,27 @@ checkout is described below.
 Published images need no extra registry login:
 
 ```bash
-docker pull ghcr.io/robertgoley/searchdump-rs:1.5.1
-# or: podman pull ghcr.io/robertgoley/searchdump-rs:1.5.1
-docker run --rm ghcr.io/robertgoley/searchdump-rs:1.5.1 --help
-docker run --rm -v "$PWD:/data" ghcr.io/robertgoley/searchdump-rs:1.5.1 \
+docker pull ghcr.io/robertgoley/searchdump-rs:1.5.2
+# or: podman pull ghcr.io/robertgoley/searchdump-rs:1.5.2
+docker run --rm ghcr.io/robertgoley/searchdump-rs:1.5.2 --help
+docker run --rm -v "$PWD:/data" ghcr.io/robertgoley/searchdump-rs:1.5.2 \
   --input=https://es:9200/logs --output=/data/logs.data.json
 ```
 
-`:1.5.1` and `:latest` are the default image (linux/amd64). The image entrypoint is
+`:1.5.2` and `:latest` are the default image (linux/amd64). The image entrypoint is
 `searchdump`; `searchdump-multi` is next to it. Compatibility names `elasticdump`,
 `elasticdump-rs` and `multielasticdump` are also on `PATH` (for example
-`docker run --rm --entrypoint searchdump-multi ghcr.io/robertgoley/searchdump-rs:1.5.1 …`).
+`docker run --rm --entrypoint searchdump-multi ghcr.io/robertgoley/searchdump-rs:1.5.2 …`).
 
 Other published tags of the same release, all under `ghcr.io/robertgoley/searchdump-rs`:
 
 | Tag | Notes |
 |---|---|
-| `1.5.1`, `latest`, `1.5.1-dhi-debian` | Default. Debian-based, glibc + mimalloc, includes a shell |
-| `1.5.1-public` | Debian public bases, glibc + mimalloc, includes a shell |
-| `1.5.1-alpine` | Alpine public bases, musl, includes a shell |
-| `1.5.1-dhi-static` | Smallest; no shell and no `ssh` client (`sftp://` needs a shell image) |
-| `1.5.1-dhi-alpine` | Alpine-based, musl, includes a shell |
+| `1.5.2`, `latest`, `1.5.2-dhi-debian` | Default. Debian-based, glibc + mimalloc, includes a shell |
+| `1.5.2-public` | Debian public bases, glibc + mimalloc, includes a shell |
+| `1.5.2-alpine` | Alpine public bases, musl, includes a shell |
+| `1.5.2-dhi-static` | Smallest; no shell and no `ssh` client (`sftp://` needs a shell image) |
+| `1.5.2-dhi-alpine` | Alpine-based, musl, includes a shell |
 
 Pulling these tags from GHCR does **not** require a dhi.io account. Building the
 default image types from this repository does; see

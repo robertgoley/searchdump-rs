@@ -5,6 +5,45 @@ a version with a hyphen (`1.0.0-beta1`) is a pre-release. The release workflow
 (`.github/workflows/release.yml`) uses the section for a version as the release notes of its draft
 GitHub release.
 
+## 1.5.2
+
+Release date: 2026-12-12 (tag `v1.5.2`, to be released). Patch on top of 1.5.1: dependency security fixes;
+command-line behaviour, sizing and output formats are unchanged. User-facing notes:
+[`project/release/RELEASE-NOTES-1.5.2.md`](project/release/RELEASE-NOTES-1.5.2.md).
+
+### Disclaimer
+
+searchdump-rs is provided "as is", without warranty of any kind, as stated in the MIT license
+(the same warranty disclaimer as the elasticdump-rs code it derives from; Node elasticdump,
+whose behaviour it follows, has the equivalent disclaimer in Apache-2.0, sections 7 and 8).
+The authors are not liable for any damage from its use, including data loss, corruption,
+downtime or service disruption, in production or elsewhere. Test in a non-production environment
+first, and verify every backup and restore yourself (restore it, compare document counts) before
+you rely on it. See [Disclaimer](README.md#disclaimer).
+
+### Security
+
+- `serde_json` 1.0.157 (from 1.0.154: RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659).
+- `serde`, `serde_core`, `serde_derive` 1.0.230; 1.0.229 was yanked.
+- `sonic-rs` 0.5.12 (from 0.5.10). 0.5.10's `get_many` tripped a debug assertion when a
+  response had an escaped object key before a nested lookup; this was the nightly `extract_batch`
+  fuzz failure since 2026-12-01. Release builds were not affected (the assertion is compiled
+  out and the parsed values were correct). Regression test
+  `extract_batch_metadata_survives_escaped_keys_before_nested_lookups`.
+
+### Changed
+
+- docs.rs: crate-level documentation (the library is an implementation detail; the command
+  line is the supported interface), docs.rs builds default features on Linux only, and the
+  rustdoc link warnings are fixed.
+- The published crate no longer includes `rust-toolchain.toml` (MSRV stays `rust-version = "1.91"`).
+
+### Tests
+
+- `l4_003_page_bytes_caps_dump_pages` waits until index stats report a realistic store size
+  (>= 2 KB per document) before sizing, after a CI run on OpenSearch (secure) saw ~1 KB per
+  document right after the flush and took the adaptive downshift path instead.
+
 ## 1.5.1
 
 Release date: 2026-12-05 (tag `v1.5.1`). Patch release for crates.io readiness; no behaviour
@@ -27,7 +66,8 @@ you rely on it. See [Disclaimer](README.md#disclaimer).
   `ghcr.io` image first; the previous long reference is in [`docs/REFERENCE.md`](docs/REFERENCE.md)).
 - crates.io package metadata: authors (Robert Goley and TenYears), keywords, categories, a
   docs.rs URL, an `include` list so the published crate stays under the crates.io size limit,
-  and cargo-binstall hints. The crate is not published in this commit.
+  and cargo-binstall hints. 1.5.1 is the first release published on crates.io
+  (`cargo install searchdump-rs --locked`).
 
 ### Security
 

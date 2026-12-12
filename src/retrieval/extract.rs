@@ -659,6 +659,34 @@ mod tests {
         assert_eq!(metadata.next_scroll_id.as_deref(), Some("s"));
     }
 
+    // L5-026: nightly fuzz crash (extract_batch, every night from 2026-12-01). sonic-rs 0.5.10's
+    // `get_many` reuses one key buffer: an escaped key that is not looked up (here `\u00e9`)
+    // left its bytes behind, and the next nested lookup (`hits`, `_shards`) tripped
+    // `debug_assert!(strbuf.is_empty())` in `get_many_keys`. Release builds were not
+    // affected (the buffer is cleared before every escaped copy); 0.5.12 clears it on
+    // entry. Escaped keys that *are* looked up must still match.
+    #[test]
+    fn extract_batch_metadata_survives_escaped_keys_before_nested_lookups() {
+        let response = Bytes::from_static(
+            br#"{"\u00e9":0,"_scroll_id":"s","_shards":{"x\u00e9":1,"f\u0061iled":0},"hits":{"total":{"value":1,"relation":"eq"},"hits":[{"_index":"i","_id":"1","_source":{"a":1}}]},"t\u0069med_out":false}"#,
+        );
+        let metadata = extract_batch_metadata(&response, &SearchType::Scroll).unwrap();
+        assert_eq!(metadata.total_hits.value, 1);
+        assert!(metadata.total_hits.is_exact);
+        assert_eq!(metadata.next_scroll_id.as_deref(), Some("s"));
+        let batch = extract_batch(&response, &SearchType::Scroll).unwrap();
+        assert_eq!(batch.output.doc_count, 1);
+        // an escaped "timed_out" that is true is still found and refused
+        let timed_out = Bytes::from_static(
+            br#"{"\u00e9":0,"_scroll_id":"s","hits":{"hits":[]},"t\u0069med_out":true}"#,
+        );
+        assert!(extract_batch_metadata(&timed_out, &SearchType::Scroll).is_err());
+        // the minimised nightly input (crash-bbd9c3b3...: escaped key inside _shards, then hits)
+        super::super::fuzz_extract_batch(
+            br#"{"_shards":{"failode-\u2713-\u6f22\u5bed":0},"hits":{"total":{"value":1,"relation":"eq"},"hits":[{"_index":"g","_id":"g00","_source":{"k":"key0"}}]}}"#,
+        );
+    }
+
     #[test]
     fn extract_batch_metadata_falls_back_to_hits_len_when_total_missing() {
         let response = Bytes::from_static(

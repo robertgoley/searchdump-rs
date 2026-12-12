@@ -1,5 +1,5 @@
 {
- "total_used_unsafe": 35239,
+ "total_used_unsafe": 35244,
  "crates_with_unsafe": 138,
  "searchdump_rs_forbids_unsafe": true,
  "per_crate": {
@@ -201,7 +201,7 @@
   "smallvec": 634,
   "socket2": 674,
   "sonic-number": 484,
-  "sonic-rs": 1422,
+  "sonic-rs": 1427,
   "sonic-simd": 116,
   "spin": 226,
   "spki": 0,

@@ -177,7 +177,7 @@ pub struct WriteReport {
 }
 
 /// L4-002: the single target index of a restore and its `index.uuid`, noted mid-run (after
-/// [`UUID_CAPTURE_AFTER`]) and looked up again at the end, for the `--statsFile`. A
+/// `UUID_CAPTURE_AFTER`) and looked up again at the end, for the `--statsFile`. A
 /// searchdump-multi child ([`crate::child_id`]) always records the final uuid, so the parent's
 /// report shows which index instance each child wrote to (TST-BRK-SRV-008 tracing).
 #[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
@@ -683,7 +683,7 @@ impl BulkSink {
         &self.opts.info
     }
 
-    /// The single target index (see [`Self::single_target`]) when it does not exist yet,
+    /// The single target index (see `Self::single_target`) when it does not exist yet,
     /// so the first bulk request would create it with dynamic mappings (L-655).
     pub async fn missing_target(&self) -> Option<String> {
         let name = self.single_target()?;
