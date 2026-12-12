@@ -92,7 +92,7 @@ cargo install searchdump-rs --locked
 cargo binstall searchdump-rs
 ```
 
-`cargo install` compiles from source (Rust 1.91 or newer; a release build needs a few GB of RAM).
+`cargo install` compiles from source (Rust 1.99 or newer; a release build needs a few GB of RAM).
 `cargo binstall` downloads the Linux release archive for your architecture. Building from a git
 checkout is described below.
 
@@ -132,7 +132,7 @@ are cut, attested and tagged is in the
 
 ### Build from source
 
-Rust 1.91 or newer is required (`rust-toolchain.toml` pins 1.91.1, the CI toolchain).
+Rust 1.99 or newer is required (`rust-toolchain.toml` pins 1.100.1, the CI toolchain).
 A `--release` build uses fat LTO and needs a few GB of RAM.
 
 ```bash

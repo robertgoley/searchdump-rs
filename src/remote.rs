@@ -668,7 +668,15 @@ mod op {
         );
         Ok(Operator::new(b)
             .map_err(|e| anyhow!("{e}"))?
-            .with_context(opendal::OperationContext::new().with_http_transport(transport))
+            .with_context(
+                opendal::OperationContext::new()
+                    .with_http_transport(transport)
+                    // opendal 0.60: no fallback executor without the facade's auto-registration;
+                    // concurrent I/O and RetryLayer need one ("no executor is configured").
+                    .with_executor(opendal::Executor::with(
+                        opendal_executor_tokio::TokioExecutor::default(),
+                    )),
+            )
             .layer(TimeoutLayer::new().with_io_timeout(std::time::Duration::from_secs(300)))
             .layer(
                 RetryLayer::new()

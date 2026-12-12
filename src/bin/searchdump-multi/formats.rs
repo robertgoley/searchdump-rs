@@ -90,10 +90,8 @@ pub(crate) fn parse_data_file(name: &str) -> Option<(String, Compression, Option
         (s, Compression::Gzip)
     } else if let Some(s) = name.strip_suffix(".json.zst") {
         (s, Compression::Zstd3)
-    } else if let Some(s) = name.strip_suffix(".json") {
-        (s, Compression::None)
     } else {
-        return None;
+        (name.strip_suffix(".json")?, Compression::None)
     };
     if let Some(index) = stem.strip_suffix(".data") {
         return (!index.is_empty()).then(|| (index.to_string(), c, None));

@@ -1,7 +1,8 @@
-# Minimum and pinned build toolchain (owner decision 2026-11-11, L-809d): rust-version 1.91,
-# the same 1.91.1 as CI. Only the channel is pinned (no components), so offline/minimal
-# installs never need to download extra components. Explicit `cargo +nightly ...` (fuzz,
-# udeps, geiger) still overrides it. Container builds do not copy this file; their builder
-# images (rust 1.99) are newer than the minimum.
+# Pinned build toolchain: 1.100.1, the same as CI (1.6.0; was 1.91.1 per L-809d). rust-version
+# (the MSRV) is 1.99: opendal 0.60 needs >= 1.95, and 1.99 is the oldest Rust in the container
+# builders (dhi.io/rust 1.99.0-alpine3.23-dev / 1.99.1-debian13-dev), which must still build the
+# crate. Only the channel is pinned (no components), so offline/minimal installs never need to
+# download extra components. Explicit cargo +nightly ... (fuzz, udeps, geiger) still overrides it.
+# Container builds do not copy this file; they use their builder image's Rust (>= the MSRV).
 [toolchain]
-channel = "1.91.1"
+channel = "1.100.1"

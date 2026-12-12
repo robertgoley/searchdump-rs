@@ -41,9 +41,14 @@ impl std::fmt::Debug for TlsOptions {
 /// L-809a: the OpenDAL storage path builds its own (reqwest 0.13) TLS client, which takes
 /// the process-wide default provider; make that the same ring provider used here.
 pub fn install_default_provider() {
+    #[allow(deprecated)] // see provider()
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
 
+// rustls 0.23.48 deprecated the ring provider ("no support for post-quantum algorithms"). ring
+// stays the intentional provider (L-004, SUP-023): the cluster client and --no-default-features
+// builds carry no aws-lc C library. Switching to aws-lc-rs (X25519MLKEM768) is a separate decision.
+#[allow(deprecated)]
 fn provider() -> Arc<rustls::crypto::CryptoProvider> {
     Arc::new(rustls::crypto::ring::default_provider())
 }

@@ -1,9 +1,15 @@
 {
  "all": {
-  "ahash@0.8.15": [
+  "ahash@0.8.17": [
    "build.rs"
   ],
   "anyhow@1.0.105": [
+   "build.rs"
+  ],
+  "aws-lc-rs@1.20.0": [
+   "build.rs"
+  ],
+  "aws-lc-sys@0.48.0": [
    "build.rs"
   ],
   "clap_derive@4.6.9": [
@@ -12,16 +18,31 @@
   "const-random-macro@0.1.18": [
    "proc-macro"
   ],
+  "cpufeatures@0.3.2": [
+   "build.rs"
+  ],
   "crc32fast@1.5.6": [
+   "build.rs"
+  ],
+  "crossbeam-utils@0.8.23": [
    "build.rs"
   ],
   "crunchy@0.2.4": [
    "build.rs"
   ],
-  "derive_destructure2@0.1.3": [
+  "curve25519-dalek-derive@0.1.1": [
+   "proc-macro"
+  ],
+  "curve25519-dalek@5.1.0": [
+   "build.rs"
+  ],
+  "delegate@0.13.5": [
    "proc-macro"
   ],
   "displaydoc@0.2.7": [
+   "proc-macro"
+  ],
+  "enum_dispatch@0.3.13": [
    "proc-macro"
   ],
   "futures-macro@0.3.34": [
@@ -30,10 +51,13 @@
   "generic-array@0.14.7": [
    "build.rs"
   ],
-  "getrandom@0.4.3": [
+  "getrandom@0.4.4": [
    "build.rs"
   ],
   "httparse@1.10.1": [
+   "build.rs"
+  ],
+  "iana-time-zone-haiku@0.1.2": [
    "build.rs"
   ],
   "icu_normalizer_data@2.4.0": [
@@ -42,7 +66,7 @@
   "icu_properties_data@2.4.0": [
    "build.rs"
   ],
-  "jiff-static@0.2.46": [
+  "jiff-static@1.1.1": [
    "proc-macro"
   ],
   "jni-macros@0.22.4": [
@@ -64,17 +88,14 @@
   "munge_macro@0.4.7": [
    "proc-macro"
   ],
-  "num-derive@0.5.1": [
-   "proc-macro"
+  "nix@0.31.4": [
+   "build.rs"
   ],
   "num-traits@0.2.19": [
    "build.rs"
   ],
   "parking_lot_core@0.9.12": [
    "build.rs"
-  ],
-  "pin-project-internal@1.2.0": [
-   "proc-macro"
   ],
   "portable-atomic-util@0.2.8": [
    "build.rs"
@@ -106,7 +127,7 @@
   "rustix@1.1.6": [
    "build.rs"
   ],
-  "rustls@0.23.46": [
+  "rustls@0.23.49": [
    "build.rs"
   ],
   "rustversion@1.0.23": [
@@ -137,9 +158,6 @@
   "tokio-macros@2.7.2": [
    "proc-macro"
   ],
-  "tracing-attributes@0.1.31": [
-   "proc-macro"
-  ],
   "wasm-bindgen-macro@0.2.130": [
    "proc-macro"
   ],
@@ -148,6 +166,12 @@
   ],
   "wasm-bindgen@0.2.130": [
    "build.rs"
+  ],
+  "windows-implement@0.60.2": [
+   "proc-macro"
+  ],
+  "windows-interface@0.59.3": [
+   "proc-macro"
   ],
   "windows_aarch64_gnullvm@0.52.6": [
    "build.rs"
@@ -200,19 +224,25 @@
  },
  "counts": {
   "all": {
-   "build.rs": 43,
-   "proc-macro": 24
+   "build.rs": 50,
+   "proc-macro": 25
   },
   "linux": {
-   "build.rs": 30,
-   "proc-macro": 16
+   "build.rs": 35,
+   "proc-macro": 14
   }
  },
  "linux": {
-  "ahash@0.8.15": [
+  "ahash@0.8.17": [
    "build.rs"
   ],
   "anyhow@1.0.105": [
+   "build.rs"
+  ],
+  "aws-lc-rs@1.20.0": [
+   "build.rs"
+  ],
+  "aws-lc-sys@0.48.0": [
    "build.rs"
   ],
   "clap_derive@4.6.9": [
@@ -221,16 +251,31 @@
   "const-random-macro@0.1.18": [
    "proc-macro"
   ],
+  "cpufeatures@0.3.2": [
+   "build.rs"
+  ],
   "crc32fast@1.5.6": [
+   "build.rs"
+  ],
+  "crossbeam-utils@0.8.23": [
    "build.rs"
   ],
   "crunchy@0.2.4": [
    "build.rs"
   ],
-  "derive_destructure2@0.1.3": [
+  "curve25519-dalek-derive@0.1.1": [
+   "proc-macro"
+  ],
+  "curve25519-dalek@5.1.0": [
+   "build.rs"
+  ],
+  "delegate@0.13.5": [
    "proc-macro"
   ],
   "displaydoc@0.2.7": [
+   "proc-macro"
+  ],
+  "enum_dispatch@0.3.13": [
    "proc-macro"
   ],
   "futures-macro@0.3.34": [
@@ -239,7 +284,7 @@
   "generic-array@0.14.7": [
    "build.rs"
   ],
-  "getrandom@0.4.3": [
+  "getrandom@0.4.4": [
    "build.rs"
   ],
   "httparse@1.10.1": [
@@ -257,17 +302,14 @@
   "libmimalloc-sys@0.1.49": [
    "build.rs"
   ],
-  "num-derive@0.5.1": [
-   "proc-macro"
+  "nix@0.31.4": [
+   "build.rs"
   ],
   "num-traits@0.2.19": [
    "build.rs"
   ],
   "parking_lot_core@0.9.12": [
    "build.rs"
-  ],
-  "pin-project-internal@1.2.0": [
-   "proc-macro"
   ],
   "portable-atomic@1.15.0": [
    "build.rs"
@@ -290,12 +332,8 @@
   "rustix@1.1.6": [
    "build.rs"
   ],
-  "rustls@0.23.46": [
+  "rustls@0.23.49": [
    "build.rs"
-  ],
-  "rustversion@1.0.23": [
-   "build.rs",
-   "proc-macro"
   ],
   "serde@1.0.230": [
    "build.rs"
@@ -321,9 +359,6 @@
   "tokio-macros@2.7.2": [
    "proc-macro"
   ],
-  "tracing-attributes@0.1.31": [
-   "proc-macro"
-  ],
   "yoke-derive@0.8.4": [
    "proc-macro"
   ],
@@ -347,26 +382,32 @@
   ]
  },
  "reviewed": {
-  "ahash@0.8.15": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "ahash@0.8.17": "1.6.0 2026-12-12: reviewed build.rs (53 lines): target arch/feature + miri cfg probe, no Command, no fs/net",
   "anyhow@1.0.105": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "aws-lc-rs@1.20.0": "1.6.0 2026-12-12: reviewed build.rs (126 lines): env/cfg probe and links metadata passthrough from aws-lc-sys; no Command, no net. Via russh default features (opendal-sftp)",
+  "aws-lc-sys@0.48.0": "1.6.0 2026-12-12: reviewed builder/ (~9k lines): NATIVE, compiles vendored AWS-LC C/asm with cc on Linux (pregenerated bindings, no bindgen); cmake only if AWS_LC_SYS_CMAKE_BUILDER / FIPS / no-asm / sanitizer; runs $RUSTC -vV and the C compiler; no network. Via russh default features (opendal-sftp)",
   "clap_derive@4.6.9": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "const-random-macro@0.1.18": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "cpufeatures@0.3.2": "1.6.0 2026-12-12: reviewed build.rs (80 lines): runs $RUSTC --print cfg for target features, writes feature_cfg.rs to OUT_DIR only",
   "crc32fast@1.5.6": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "crossbeam-utils@0.8.23": "1.6.0 2026-12-12: reviewed build.rs (51 lines): TARGET / sanitize cfg probe only (dashmap via russh-sftp)",
   "crunchy@0.2.4": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
-  "derive_destructure2@0.1.3": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "curve25519-dalek-derive@0.1.1": "1.6.0 2026-12-12: proc-macro (unsafe_target_feature attribute for SIMD backends), syn/quote only, no I/O (ed25519-dalek via russh)",
+  "curve25519-dalek@5.1.0": "1.6.0 2026-12-12: reviewed build.rs (162 lines): backend/bits cfg selection from CARGO_CFG_* only, no Command, no I/O",
+  "delegate@0.13.5": "1.6.0 2026-12-12: proc-macro (method delegation), syn/quote only, no I/O (russh)",
   "displaydoc@0.2.7": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "enum_dispatch@0.3.13": "1.6.0 2026-12-12: proc-macro (enum trait dispatch), syn/quote, process-local registry only, no I/O (russh)",
   "futures-macro@0.3.34": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "generic-array@0.14.7": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
-  "getrandom@0.4.3": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "getrandom@0.4.4": "1.6.0 2026-12-12: reviewed build.rs (11 lines): sanitizer cfg probe only",
   "httparse@1.10.1": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "icu_normalizer_data@2.4.0": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "icu_properties_data@2.4.0": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "libc@0.2.191": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "libmimalloc-sys@0.1.49": "L-808b 2026-11-01: reviewed (build.rs compiles the vendored mimalloc C with cc; default allocator on glibc Linux, see docs/SUPPLY-CHAIN.md)",
-  "num-derive@0.5.1": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "nix@0.31.4": "1.6.0 2026-12-12: reviewed build.rs (35 lines): cfg_aliases! only (russh-cryptovec)",
   "num-traits@0.2.19": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "parking_lot_core@0.9.12": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
-  "pin-project-internal@1.2.0": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "portable-atomic@1.15.0": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "proc-macro2@1.0.107": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "quote@1.0.47": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
@@ -374,8 +415,7 @@
   "ref-cast@1.0.27": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "ring@0.17.14": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "rustix@1.1.6": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
-  "rustls@0.23.46": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
-  "rustversion@1.0.23": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
+  "rustls@0.23.49": "1.6.0 2026-12-12: reviewed build.rs (13 lines): cfg probe only, unchanged in kind from 0.23.46",
   "serde@1.0.230": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "serde_core@1.0.230": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "serde_derive@1.0.230": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
@@ -384,7 +424,6 @@
   "thiserror@2.0.21": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "tiny-keccak@2.0.2": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "tokio-macros@2.7.2": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
-  "tracing-attributes@0.1.31": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "yoke-derive@0.8.4": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "zerocopy@0.8.66": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",
   "zerofrom-derive@0.1.8": "L-206 baseline 2026-10-29: reviewed at this version (see docs/SUPPLY-CHAIN.md)",

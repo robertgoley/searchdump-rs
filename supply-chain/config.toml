@@ -45,49 +45,54 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.ahash]]
-version = "0.8.15"
+version = "0.8.17"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.12); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.8.15; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.aho-corasick]]
 version = "1.1.5"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.anstream]]
-version = "1.0.0"
+[[exemptions.android_system_properties]]
+version = "0.1.7"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.anstream]]
+version = "1.0.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.0.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.anstyle]]
-version = "1.0.14"
+version = "1.0.15"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.0.14; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.anstyle-parse]]
-version = "1.0.0"
+version = "1.0.1"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.0.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.anstyle-query]]
-version = "1.1.5"
+version = "1.1.6"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.1.5; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.anstyle-wincon]]
-version = "3.0.11"
+version = "3.0.12"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 3.0.11; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.anyhow]]
 version = "1.0.105"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.0.104); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
-[[exemptions.arc-swap]]
-version = "1.9.5"
+[[exemptions.argon2]]
+version = "0.6.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.async-compression]]
 version = "0.4.54"
@@ -95,29 +100,34 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.4.51); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
 
 [[exemptions.asyncband]]
-version = "0.7.4"
+version = "0.8.1"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.7.4; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.autocfg]]
 version = "1.5.1"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
-[[exemptions.awaitable]]
-version = "0.4.1"
+[[exemptions.aws-lc-rs]]
+version = "1.20.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
-[[exemptions.awaitable-error]]
-version = "0.1.0"
+[[exemptions.aws-lc-sys]]
+version = "0.48.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.backon]]
-version = "1.6.0"
+version = "1.7.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.6.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.base16ct]]
+version = "1.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.base64]]
 version = "0.23.1"
@@ -129,20 +139,40 @@ version = "1.8.3"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.bcrypt-pbkdf]]
+version = "0.11.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.bitflags]]
 version = "2.13.2"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.block-buffer]]
-version = "0.12.1"
+[[exemptions.blake2]]
+version = "0.11.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.block-buffer]]
+version = "0.12.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.12.1; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.block-padding]]
 version = "0.4.2"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
+
+[[exemptions.blowfish]]
+version = "0.10.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.byteorder]]
+version = "1.5.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.bytes]]
 version = "1.12.2"
@@ -150,9 +180,9 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.12.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.bytesize]]
-version = "2.7.0"
+version = "2.7.1"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 2.7.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.cbc]]
 version = "0.2.1"
@@ -160,14 +190,24 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.cc]]
-version = "1.12.0"
+version = "1.14.0"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.10.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.12.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.cfg-if]]
 version = "1.0.5"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.cfg_aliases]]
+version = "0.2.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.chrono]]
+version = "0.4.46"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.cipher]]
 version = "0.5.2"
@@ -194,20 +234,25 @@ version = "1.1.2"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
+[[exemptions.cmake]]
+version = "0.1.58"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.cmov]]
 version = "0.5.4"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.colorchoice]]
-version = "1.0.5"
+version = "1.0.6"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.0.5; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.combine]]
-version = "4.6.9"
+version = "4.6.10"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 4.6.9; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.compression-codecs]]
 version = "0.4.49"
@@ -219,15 +264,10 @@ version = "0.4.34"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.concurrent_arena]]
-version = "0.1.11"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
 [[exemptions.console]]
-version = "0.16.6"
+version = "0.16.8"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.16.6; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.const-oid]]
 version = "0.10.3"
@@ -254,6 +294,11 @@ version = "0.1.1"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
+[[exemptions.cpufeatures]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.3.1; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
 [[exemptions.crc-fast]]
 version = "1.10.0"
 criteria = "safe-to-deploy"
@@ -263,6 +308,16 @@ notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/
 version = "1.5.6"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.5.3); not audited here; covered by cargo test, cargo audit, fuzzed (zstd_in/gzip_in/codec_decode); replace with an imported audit when one exists"
+
+[[exemptions.crossbeam-utils]]
+version = "0.8.23"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.crypto-bigint]]
+version = "0.7.12"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.crypto-common]]
 version = "0.1.7"
@@ -274,25 +329,55 @@ version = "0.2.2"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
+[[exemptions.crypto-primes]]
+version = "0.7.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.ctr]]
 version = "0.10.1"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.ctutils]]
-version = "0.4.8"
+version = "0.4.9"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.4.8; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.curve25519-dalek]]
+version = "5.1.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.curve25519-dalek-derive]]
+version = "0.1.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.dashmap]]
+version = "6.2.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.data-encoding]]
+version = "2.11.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.delegate]]
+version = "0.13.5"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.der]]
 version = "0.8.3"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
-[[exemptions.derive_destructure2]]
-version = "0.1.3"
+[[exemptions.des]]
+version = "0.9.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.digest]]
 version = "0.10.7"
@@ -314,10 +399,40 @@ version = "0.5.2"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.dunce]]
+version = "1.0.5"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.ecdsa]]
+version = "0.17.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.ed25519]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.ed25519-dalek]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.elliptic-curve]]
+version = "0.14.3"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.encode_unicode]]
 version = "1.0.0"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.enum_dispatch]]
+version = "0.3.13"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.env_filter]]
 version = "2.1.0"
@@ -325,9 +440,9 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.0.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.env_logger]]
-version = "0.11.11"
+version = "0.11.13"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.11.11; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.equivalent]]
 version = "1.0.3"
@@ -349,10 +464,20 @@ version = "0.2.34"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.find-msvc-tools]]
-version = "0.1.16"
+[[exemptions.ff]]
+version = "0.14.0"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.15); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.fiat-crypto]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.find-msvc-tools]]
+version = "0.1.18"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.1.16; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.flate2]]
 version = "1.1.11"
@@ -364,10 +489,20 @@ version = "1.2.3"
 criteria = "safe-to-deploy"
 notes = "1.3.1 (L-834) 2026-11-25: patch bump from 1.2.2 (covered by an imported audit) with url 2.5.9; same publisher (Manishearth), whom mozilla's imported audits trust; delta not audited here"
 
+[[exemptions.futures-executor]]
+version = "0.3.34"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 (reqsign-aws-core 4 -> futures-timer -> futures-executor); not audited here, review before release"
+
 [[exemptions.futures-task]]
 version = "0.3.34"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.futures-timer]]
+version = "3.0.4"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 (reqsign-aws-core 4 -> futures-timer -> futures-executor); not audited here, review before release"
 
 [[exemptions.futures-util]]
 version = "0.3.34"
@@ -385,9 +520,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.getrandom]]
-version = "0.3.4"
+version = "0.4.4"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.4.3; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.ghash]]
 version = "0.6.0"
@@ -395,9 +530,14 @@ criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
 [[exemptions.gloo-timers]]
-version = "0.3.0"
+version = "0.4.1"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 0.3.0; non-Linux target only, not in the shipped Linux graph; not audited here"
+
+[[exemptions.group]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.hashbrown]]
 version = "0.14.5"
@@ -409,15 +549,25 @@ version = "0.17.2"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.14.5/0.17.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
+[[exemptions.hex-literal]]
+version = "1.1.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.hkdf]]
+version = "0.13.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.hmac]]
 version = "0.13.0"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.http]]
-version = "1.5.0"
+version = "1.6.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.5.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.http-body]]
 version = "1.1.0"
@@ -435,14 +585,14 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.hybrid-array]]
-version = "0.4.15"
+version = "0.4.16"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.4.15; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.hyper]]
-version = "1.13.0"
+version = "1.13.1"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.12.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.13.0; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.hyper-rustls]]
 version = "0.27.10"
@@ -450,9 +600,19 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.hyper-util]]
-version = "0.1.21"
+version = "0.1.22"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.1.21; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.iana-time-zone]]
+version = "0.1.65"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.iana-time-zone-haiku]]
+version = "0.1.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
 
 [[exemptions.icu_collections]]
 version = "2.4.0"
@@ -495,9 +655,9 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.2.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.indexmap]]
-version = "2.14.2"
+version = "2.15.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 2.14.2; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.indicatif]]
 version = "0.18.6"
@@ -525,29 +685,29 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.0.18); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff]]
-version = "0.2.46"
+version = "1.1.1"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.38); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.2.46; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-core]]
-version = "0.1.8"
+version = "1.1.1"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.1.8; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-static]]
-version = "0.2.46"
+version = "1.1.1"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.2.38); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.2.46; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.jiff-tzdb]]
-version = "0.1.10"
+version = "1.0.0"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.1.9); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 0.1.10; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.jiff-tzdb-platform]]
-version = "0.1.3"
+version = "1.0.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 0.1.3; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.jni]]
 version = "0.22.4"
@@ -578,6 +738,16 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.3.107"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.3.106); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.keccak]]
+version = "0.2.3"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.kem]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.libc]]
 version = "0.2.191"
@@ -619,10 +789,15 @@ version = "0.11.0"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
-[[exemptions.memchr]]
-version = "2.8.3"
+[[exemptions.md5]]
+version = "0.8.1"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.memchr]]
+version = "2.8.4"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 2.8.3; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.mimalloc]]
 version = "0.1.52"
@@ -635,9 +810,19 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.mio]]
-version = "1.2.5"
+version = "1.2.6"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.2.4); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.2.5; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.ml-kem]]
+version = "0.3.7"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.module-lattice]]
+version = "0.2.6"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.munge]]
 version = "0.4.7"
@@ -649,10 +834,20 @@ version = "0.4.7"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.num-derive]]
+[[exemptions.nix]]
+version = "0.31.4"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.num-bigint]]
 version = "0.5.1"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.num-integer]]
+version = "0.1.47"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.once_cell]]
 version = "1.21.4"
@@ -665,79 +860,54 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.opendal]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-core]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
+
+[[exemptions.opendal-executor-tokio]]
+version = "0.60.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.opendal-http-transport-reqwest]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-layer-retry]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-layer-timeout]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-service-b2]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-service-fs]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-service-s3]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.opendal-service-sftp]]
-version = "0.59.5"
+version = "0.60.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.openssh]]
-version = "0.11.6"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.openssh-sftp-client]]
-version = "0.15.12"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.openssh-sftp-client-lowlevel]]
-version = "0.7.4"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.openssh-sftp-error]]
-version = "0.5.1"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.openssh-sftp-protocol]]
-version = "0.26.1"
-criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.26.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
-
-[[exemptions.openssh-sftp-protocol-error]]
-version = "0.1.1"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 0.59.5; not audited here, review before release"
 
 [[exemptions.openssl-probe]]
 version = "0.2.2"
@@ -749,6 +919,26 @@ version = "0.7.3"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.p256]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.p384]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.p521]]
+version = "0.14.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.pageant]]
+version = "0.2.5"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
 [[exemptions.parking_lot]]
 version = "0.12.5"
 criteria = "safe-to-deploy"
@@ -758,6 +948,11 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.9.12"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.password-hash]]
+version = "0.6.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.pbkdf2]]
 version = "0.13.0"
@@ -769,20 +964,20 @@ version = "1.0.0"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
-[[exemptions.pin-project]]
-version = "1.2.0"
+[[exemptions.phc]]
+version = "0.6.1"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.13); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
-
-[[exemptions.pin-project-internal]]
-version = "1.2.0"
-criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.1.13); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.pin-project-lite]]
 version = "0.2.19"
 criteria = "safe-to-deploy"
 notes = "1.5.1 2026-12-05: 0.2.18 was yanked 2026-12-02 (cargo deny yanked=deny); patch bump from the 1.5 exemption at 0.2.18; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.pkcs1]]
+version = "0.8.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.pkcs5]]
 version = "0.8.1"
@@ -793,6 +988,11 @@ notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption
 version = "0.11.0"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
+
+[[exemptions.poly1305]]
+version = "0.9.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.polyval]]
 version = "0.7.3"
@@ -808,6 +1008,16 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.1.6"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.primefield]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.primeorder]]
+version = "0.14.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.proc-macro2]]
 version = "1.0.107"
@@ -835,9 +1045,9 @@ criteria = "safe-to-deploy"
 notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.r-efi]]
-version = "6.0.0"
+version = "7.2.0"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 6.0.0; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.rancor]]
 version = "0.1.3"
@@ -850,9 +1060,9 @@ criteria = "safe-to-run"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.rand]]
-version = "0.10.4"
-criteria = "safe-to-run"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.8.8/0.9.5); not audited here; covered by cargo test, cargo audit, proptests; replace with an imported audit when one exists"
+version = "0.10.5"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.10.4; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.rand_xorshift]]
 version = "0.5.0"
@@ -894,30 +1104,50 @@ version = "0.5.4"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.reqsign-aws-core]]
-version = "3.2.0"
+[[exemptions.reqsign]]
+version = "0.21.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.reqsign-aws-core]]
+version = "4.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 3.2.0; not audited here, review before release"
 
 [[exemptions.reqsign-aws-v4]]
-version = "3.3.1"
+version = "4.0.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 3.3.1; not audited here, review before release"
+
+[[exemptions.reqsign-b2]]
+version = "1.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.reqsign-command-execute-tokio]]
+version = "4.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.reqsign-core]]
-version = "3.3.2"
+version = "4.0.0"
 criteria = "safe-to-deploy"
-notes = "L-809d 2026-11-11: OpenDAL storage path (opendal 0.59, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 3.3.2; not audited here, review before release"
 
 [[exemptions.reqsign-file-read-tokio]]
-version = "3.0.7"
+version = "4.0.0"
 criteria = "safe-to-deploy"
-notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 3.0.6); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+notes = "1.6.0 2026-12-12: opendal 0.59.5 -> 0.60.0 (owner request t154u; feature opendal/opendal-sftp, on by default), from 3.0.7; not audited here, review before release"
 
 [[exemptions.reqwest]]
 version = "0.13.5"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+
+[[exemptions.rfc6979]]
+version = "0.6.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.ring]]
 version = "0.17.14"
@@ -934,6 +1164,31 @@ version = "0.8.18"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.rsa]]
+version = "0.10.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.russh]]
+version = "0.65.4"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.russh-cryptovec]]
+version = "0.62.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.russh-sftp]]
+version = "4.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.russh-util]]
+version = "0.52.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.rust-ini]]
 version = "0.21.3"
 criteria = "safe-to-deploy"
@@ -945,9 +1200,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.rustls]]
-version = "0.23.46"
+version = "0.23.49"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.23.46; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.rustls-native-certs]]
 version = "0.8.5"
@@ -995,9 +1250,9 @@ criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.schannel]]
-version = "0.1.30"
+version = "0.1.31"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 0.1.30; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.scopeguard]]
 version = "1.2.0"
@@ -1009,6 +1264,11 @@ version = "0.12.0"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
+[[exemptions.sec1]]
+version = "0.8.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.security-framework]]
 version = "3.7.0"
 criteria = "safe-to-deploy"
@@ -1019,10 +1279,20 @@ version = "2.17.0"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.send_wrapper]]
+version = "0.6.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60); non-Linux target only, not in the shipped Linux graph; not audited here"
+
 [[exemptions.serde]]
 version = "1.0.230"
 criteria = "safe-to-deploy"
 notes = "1.5.2 2026-12-12: yanked 1.0.229 (cargo deny yanked=deny); patch bump from the exemption at 1.0.229; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.serde_bytes]]
+version = "0.11.19"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.serde_core]]
 version = "1.0.230"
@@ -1044,6 +1314,11 @@ version = "0.7.1"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.serdect]]
+version = "0.4.3"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
 [[exemptions.sha1]]
 version = "0.11.0"
 criteria = "safe-to-deploy"
@@ -1054,15 +1329,25 @@ version = "0.11.3"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 0.11.0); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
-[[exemptions.shell-escape]]
-version = "0.1.5"
+[[exemptions.sha3]]
+version = "0.12.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.shake]]
+version = "0.1.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.signal-hook-registry]]
-version = "1.4.8"
+version = "1.4.9"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.4.8; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
+[[exemptions.signature]]
+version = "3.0.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.simd-adler32]]
 version = "0.3.10"
@@ -1070,9 +1355,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.simd_cesu8]]
-version = "1.2.0"
+version = "1.2.1"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60), from 1.2.0; non-Linux target only, not in the shipped Linux graph; not audited here"
 
 [[exemptions.slab]]
 version = "0.4.12"
@@ -1085,9 +1370,9 @@ criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.16.4); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.socket2]]
-version = "0.6.5"
+version = "0.6.7"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.6.5; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.sonic-number]]
 version = "0.1.3"
@@ -1114,15 +1399,25 @@ version = "0.8.1"
 criteria = "safe-to-deploy"
 notes = "1.4 (L4-004) 2026-11-25: pkcs8 0.10 -> 0.11 (encrypted --key decryption; feature encrypted-keys) moves the RustCrypto stack to the 0.11 generation shared with reqsign; same RustCrypto publishers as the 0.10-generation exemptions it replaces; not audited here, review before release"
 
-[[exemptions.ssh_format]]
-version = "0.14.2"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.ssh_format_error]]
+[[exemptions.sponge-cursor]]
 version = "0.1.0"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.ssh-cipher]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.ssh-encoding]]
+version = "0.3.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
+
+[[exemptions.ssh-key]]
+version = "0.7.0-rc.12"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.stable_deref_trait]]
 version = "1.2.1"
@@ -1139,6 +1434,11 @@ version = "3.0.10"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 2.0.119/3.0.9); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
+[[exemptions.sync_wrapper]]
+version = "1.0.3"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.0.2; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
+
 [[exemptions.synstructure]]
 version = "0.14.0"
 criteria = "safe-to-deploy"
@@ -1154,11 +1454,6 @@ version = "0.4.4"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.thin-vec]]
-version = "0.2.21"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
 [[exemptions.thiserror]]
 version = "2.0.21"
 criteria = "safe-to-deploy"
@@ -1170,14 +1465,14 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.tikv-jemalloc-sys]]
-version = "0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8"
+version = "0.8.0+5.4.0-1-g27ab18cd0c6e61b78bd38b900d106509f257fd72"
 criteria = "safe-to-deploy"
-notes = "L-802a 2026-11-01: optional global allocator (feature jemalloc/mimalloc, off by default; not in the shipped binary); audit before turning it on by default"
+notes = "1.6.0 2026-12-12: tikv-jemallocator 0.7 -> 0.8 (optional feature jemalloc only), from 0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8; not audited here, review before release"
 
 [[exemptions.tikv-jemallocator]]
-version = "0.7.0"
+version = "0.8.0"
 criteria = "safe-to-deploy"
-notes = "L-802a 2026-11-01: optional global allocator (feature jemalloc/mimalloc, off by default; not in the shipped binary); audit before turning it on by default"
+notes = "1.6.0 2026-12-12: tikv-jemallocator 0.7 -> 0.8 (optional feature jemalloc only), from 0.7.0; not audited here, review before release"
 
 [[exemptions.tiny-keccak]]
 version = "2.0.2"
@@ -1190,14 +1485,9 @@ criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
 [[exemptions.tokio]]
-version = "1.54.1"
+version = "1.54.2"
 criteria = "safe-to-deploy"
-notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
-
-[[exemptions.tokio-io-utility]]
-version = "0.7.6"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 1.54.1; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.tokio-macros]]
 version = "2.7.2"
@@ -1239,15 +1529,10 @@ version = "0.1.44"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
-[[exemptions.tracing-attributes]]
-version = "0.1.31"
+[[exemptions.tracing-core]]
+version = "0.1.37"
 criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
-
-[[exemptions.triomphe]]
-version = "0.1.17"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
+notes = "1.6.0 2026-12-12: semver lock refresh (cargo update), from 0.1.36; not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
 
 [[exemptions.typenum]]
 version = "1.20.1"
@@ -1283,11 +1568,6 @@ notes = "1.3.1 (L-834) 2026-11-25: patch bump from 2.5.8 (url: RUSTSEC-2026-0592
 version = "1.29.3"
 criteria = "safe-to-deploy"
 notes = "1.5 (N14) 2026-11-30: semver lock refresh (cargo update, from 1.26.1); not audited here; covered by cargo test, cargo audit; replace with an imported audit when one exists"
-
-[[exemptions.vec-strings]]
-version = "0.4.8"
-criteria = "safe-to-deploy"
-notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
 [[exemptions.version_check]]
 version = "0.9.5"
@@ -1354,6 +1634,56 @@ version = "0.1.11"
 criteria = "safe-to-deploy"
 notes = "L-809a 2026-11-11: OpenDAL storage path (opendal 0.57, feature opendal/opendal-sftp, on by default); not audited, review before release"
 
+[[exemptions.windows]]
+version = "0.62.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-collections]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-core]]
+version = "0.62.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-future]]
+version = "0.3.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-implement]]
+version = "0.60.2"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-interface]]
+version = "0.59.3"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-link]]
+version = "0.101.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60); non-Linux target only, not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-numerics]]
+version = "0.3.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-result]]
+version = "0.4.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
+[[exemptions.windows-strings]]
+version = "0.5.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
+
 [[exemptions.windows-sys]]
 version = "0.52.0"
 criteria = "safe-to-deploy"
@@ -1364,10 +1694,20 @@ version = "0.61.2"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
 
+[[exemptions.windows-sys]]
+version = "0.101.0"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: lock refresh (cargo update / opendal 0.60); non-Linux target only, not in the shipped Linux graph; not audited here"
+
 [[exemptions.windows-targets]]
 version = "0.52.6"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.windows-threading]]
+version = "0.2.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp -> russh replaces openssh); Windows/Android/Haiku-only target dependency of russh (pageant, chrono -> iana-time-zone), not in the shipped Linux graph; not audited here"
 
 [[exemptions.windows_aarch64_gnullvm]]
 version = "0.52.6"
@@ -1408,6 +1748,11 @@ notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (o
 version = "0.52.6"
 criteria = "safe-to-deploy"
 notes = "L-201 baseline 2026-10-29: in the lock graph before cargo-vet; audit (or import an audit) before the next version bump"
+
+[[exemptions.wnaf]]
+version = "0.14.1"
+criteria = "safe-to-deploy"
+notes = "1.6.0 2026-12-12: opendal 0.60 SFTP (opendal-service-sftp 0.60 -> russh/russh-sftp, pure-Rust SSH replacing the openssh crates; feature opendal-sftp, on by default); not audited here, review before release"
 
 [[exemptions.writeable]]
 version = "0.6.4"

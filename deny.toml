@@ -54,8 +54,7 @@ skip = [
     # cpufeatures/block-buffer duplicates are gone. What is left:
     { crate = "digest@0.10.7", reason = "crc-fast (opendal-service-s3 checksums); everything else is on digest 0.11" },
     { crate = "crypto-common@0.1.7", reason = "digest 0.10 via crc-fast (opendal-service-s3)" },
-    { crate = "getrandom@0.4.3", reason = "uuid (opendal-core); tempfile/ahash use 0.3" },
-    { crate = "syn@2.0.119", reason = "derive_destructure2 (openssh-sftp-client, L-809a); clap_derive uses syn 3" },
+    { crate = "syn@2.0.119", reason = "1.6.0: curve25519-dalek-derive, delegate, enum_dispatch (russh via opendal-service-sftp 0.60); clap_derive uses syn 3" },
 ]
 # Crates we never want in the graph: OpenSSL / native TLS, libgit2, other HTTP
 # clients (reqwest/hyper is the only one), libcurl.
@@ -85,9 +84,14 @@ include-archives = true
 interpreted = "deny"
 allow-build-scripts = [
     { crate = "ahash" }, # cfg probe (rustc version / target features)
+    { crate = "aws-lc-rs" }, # 1.6.0: cfg/env probe only (russh default crypto, via opendal-service-sftp 0.60)
+    { crate = "aws-lc-sys" }, # NATIVE: 1.6.0, compiles bundled AWS-LC C/asm via cc (pregenerated bindings, no bindgen, no network; cmake only for FIPS/no-asm/sanitizer builds). russh default feature, via opendal-service-sftp 0.60 (feature opendal-sftp)
     { crate = "anyhow" }, # rustc feature probe (backtrace)
+    { crate = "cpufeatures" }, # 1.6.0 (0.3.2): runs $RUSTC --print cfg, writes feature_cfg.rs to OUT_DIR
+    { crate = "crossbeam-utils" }, # 1.6.0: target cfg probe (dashmap, via russh-sftp)
     { crate = "crc32fast" }, # cfg probe
     { crate = "crunchy" }, # generates unrolling macros (OUT_DIR only)
+    { crate = "curve25519-dalek" }, # 1.6.0: backend/bits cfg probe (ed25519-dalek, via russh)
     { crate = "generic-array" }, # rustc version probe
     { crate = "getrandom" }, # cfg probe
     { crate = "httparse" }, # SIMD cfg probe
@@ -95,6 +99,7 @@ allow-build-scripts = [
     { crate = "icu_properties_data" }, # cfg probe for baked data
     { crate = "libc" }, # rustc version / target cfg probe
     { crate = "libmimalloc-sys" }, # NATIVE: compiles bundled mimalloc C via cc; optional feature `mimalloc` only (L-802a)
+    { crate = "nix" }, # 1.6.0: cfg_aliases probe only (russh-cryptovec)
     { crate = "num-traits" }, # autocfg rustc probe only (dev-only, via proptest; L-501)
     { crate = "parking_lot_core" }, # cfg probe
     { crate = "portable-atomic" }, # target-feature cfg probe
@@ -131,8 +136,12 @@ allow-build-scripts = [
 bypass = [
     { crate = "untrusted@0.9.0", allow-globs = ["mk/*"] },
     { crate = "ring@0.17.14", allow-globs = ["crypto/**/*.pl"] },
+    { crate = "aws-lc-rs@1.20.0", allow-globs = ["scripts/*.sh", "util/*.rs"] }, # 1.6.0: upstream CI/test helpers, never run by the build
+    { crate = "aws-lc-sys@0.48.0", allow-globs = ["aws-lc/crypto/**/*.pl", "builder/prebuilt-nasm.sh"] }, # 1.6.0: perlasm generators (the cc builder uses the pregenerated asm) and the Windows-only NASM shim
+    { crate = "curve25519-dalek@5.1.0", allow-globs = ["tests/build_tests.sh"] }, # 1.6.0: upstream test helper
+    { crate = "enum_dispatch@0.3.13", allow-globs = ["tests/build-no_std.sh"] }, # 1.6.0: test helper, never run by the build
     { crate = "zerocopy@0.8.66", allow-globs = ["cargo.sh", "ci/*.sh"] },
-    { crate = "tikv-jemalloc-sys@0.7.1+5.3.1-0-g81034ce1f1373e37dc865038e1bc8eeecf559ce8", allow-globs = ["configure/configure", "jemalloc/autogen.sh", "jemalloc/bin/*.in", "jemalloc/build-aux/*", "jemalloc/include/jemalloc/*.sh", "jemalloc/include/jemalloc/internal/*.sh", "jemalloc/scripts/**", "jemalloc/src/ticker.py", "jemalloc/test/**"] },
+    { crate = "tikv-jemalloc-sys@0.8.0+5.4.0-1-g27ab18cd0c6e61b78bd38b900d106509f257fd72", allow-globs = ["configure/configure", "jemalloc/autogen.sh", "jemalloc/bin/*.in", "jemalloc/build-aux/*", "jemalloc/include/jemalloc/*.sh", "jemalloc/include/jemalloc/internal/*.sh", "jemalloc/scripts/**", "jemalloc/src/ticker.py", "jemalloc/test/**"] },
 ]
 
 [sources]

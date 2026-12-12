@@ -183,7 +183,9 @@ fn percent_decode(s: &str) -> String {
 }
 
 fn client(c: &Common) -> Result<reqwest::Client> {
-    // reqwest is built without a default crypto provider (L-004): use ring, like searchdump.
+    // reqwest is built without a default crypto provider (L-004): use ring, like searchdump
+    // (deprecated in rustls 0.23.48 for lacking post-quantum key exchange; still intentional).
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let mut b = reqwest::Client::builder()
         .no_proxy()

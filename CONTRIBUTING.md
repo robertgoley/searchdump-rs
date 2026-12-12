@@ -13,7 +13,7 @@ behaviour we get wrong), documentation fixes and pull requests are all welcome.
 
 ## Building and testing
 
-The toolchain is pinned in `rust-toolchain.toml` (Rust 1.91.1; the MSRV is 1.91).
+The toolchain is pinned in `rust-toolchain.toml` (Rust 1.100.1; the MSRV is 1.99).
 
 ```sh
 cargo build --release              # target/release/searchdump and searchdump-multi

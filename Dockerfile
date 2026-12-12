@@ -15,8 +15,8 @@
 #   dhi-alpine  dhi.io/rust:1.99.0-alpine3.23-dev -> dhi.io/alpine-base:3.24-alpine3.24-dev, target
 #               `runtime-shell` (bash, ca-certificates and libgcc added, packages upgraded at build
 #               time; musl's own allocator). Tag <ver>-alpine.
-#   alpine      rust:1.99.1-alpine3.24 -> alpine:3.24.4 (public, musl, not default). Tag <ver>-alpine-public.
-#   public      rust:1.99-trixie -> debian:trixie-slim (public, glibc, not default). Tag <ver>-debian-public.
+#   alpine      rust:1.100.1-alpine3.24 -> alpine:3.24.4 (public, musl, not default). Tag <ver>-alpine-public.
+#   public      rust:1.100.1-trixie -> debian:trixie-slim (public, glibc, not default). Tag <ver>-debian-public.
 # Base comparison (size, CVEs, arch): results/local/L-808b.md, SECURITY-CVE.md.
 #
 # Every type ships the compatibility symlinks in /usr/local/bin (L-810c): `elasticdump` and

@@ -5,6 +5,32 @@ a version with a hyphen (`1.0.0-beta1`) is a pre-release. The release workflow
 (`.github/workflows/release.yml`) uses the section for a version as the release notes of its draft
 GitHub release.
 
+## Unreleased (1.6.0)
+
+Not released; work in progress on the local `release/1.6.0` branch.
+
+### Changed
+
+- Rust toolchain 1.100.1 (`rust-toolchain.toml`, CI; was 1.91.1). Minimum supported Rust (`rust-version`) 1.99
+  (was 1.91): OpenDAL 0.60 needs 1.95, and 1.99 is the oldest Rust in the container builders.
+- Public container builders `rust:1.100.1-trixie` and `rust:1.100.1-alpine3.24` (the dhi.io builders stay on
+  1.99.x until their 1.100.1 digests are resolved).
+- OpenDAL 0.60.0 (from 0.59.5). Every storage operator gets an explicit Tokio executor (0.60 has no implicit one).
+- `sftp://` now uses OpenDAL's built-in pure-Rust SSH client (`russh`, `russh-sftp`) instead of the system OpenSSH
+  `ssh` binary; the `openssh` / `openssh-sftp-*` crates are gone, and `sftp://` no longer needs `ssh` on `PATH`.
+- Dependency refresh: `rustls` 0.23.49, `tokio` 1.54.2, `http` 1.6.0, `hyper` 1.13.1, `env_logger` 0.11.13,
+  `console` 0.16.8, `bytesize` 2.7.1, `memchr` 2.8.4, `tikv-jemallocator` 0.8 (feature `jemalloc`), and the rest of
+  `cargo update`. `edgen` keeps `rand` 0.8 / `rand_chacha` 0.3 so seeded output stays byte-identical.
+- Supply chain: `aws-lc-sys` (AWS-LC, C/asm) joins the native-code allow-list; it comes with `russh`'s default
+  crypto backend and only with the `opendal-sftp` feature (on by default). The cluster TLS client stays on ring.
+
+### Regression (SFTP)
+
+- The built-in SSH client does not read `~/.ssh/config` (`Host` aliases, `ProxyJump` / `ProxyCommand`,
+  `IdentityFile`) and does not support SSH certificates. Workaround for jump hosts: a local port forward
+  (`ssh -N -L 2222:sftp.internal:22 jump.example.com`, then `sftp://USER@127.0.0.1:2222/PATH`). Passphrase-protected
+  keys must be loaded into ssh-agent. See docs/REFERENCE.md, "Object storage and SFTP".
+
 ## 1.5.2
 
 Release date: 2026-12-12 (tag `v1.5.2`, to be released). Patch on top of 1.5.1: dependency security fixes;

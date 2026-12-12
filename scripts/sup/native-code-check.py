@@ -7,7 +7,7 @@ aarch64 gnu) brings native code and is not on the allow-list. Native code is any
   * a build dependency on cc / cmake / bindgen / pkg-config / autotools,
   * C/C++/assembly sources in the package (.c .cc .cpp .h .S .s .asm).
     Perl/asm generators are counted through ring's pregenerated files.
-Allow-list (TEST-REQUIREMENTS SUP-021): zstd-sys, ring.
+Allow-list (TEST-REQUIREMENTS SUP-021): zstd-sys, ring (+ libmimalloc-sys, crc-fast, and from 1.6.0 aws-lc-sys/aws-lc-rs via russh, nix).
 The graph is the feature-resolved one from `cargo tree -e normal,build --target <linux>`.
 """
 import json, os, subprocess, sys
@@ -18,7 +18,15 @@ ALLOW = {"zstd-sys": "libzstd (vendored C), reviewed L-213", "ring": "BoringSSL-
          "libmimalloc-sys": "mimalloc (vendored C, MIT), default allocator on glibc Linux, added L-808b",
          # L-809d: opendal S3 checksums. Pure Rust (SIMD intrinsics); the only C file is
          # libcrc_fast.h, the header of its optional C ABI. No build script, nothing compiled.
-         "crc-fast": "pure Rust; ships only libcrc_fast.h (C ABI header, not compiled), reviewed L-809d"}
+         "crc-fast": "pure Rust; ships only libcrc_fast.h (C ABI header, not compiled), reviewed L-809d",
+         # 1.6.0 (owner request t154u: opendal 0.60): opendal-service-sftp 0.60 replaced the openssh
+         # client with pure-Rust russh, whose default crypto backend is aws-lc-rs. Only with feature
+         # opendal-sftp (on by default); the cluster TLS client stays on ring.
+         "aws-lc-sys": "AWS-LC (vendored C/asm, ISC/Apache-2.0) via russh default features (opendal-sftp), cc builder, pregenerated bindings, added 1.6.0",
+         "aws-lc-rs": "Rust bindings over aws-lc-sys: only a links key, no C of its own, added 1.6.0",
+         # nix: the only C file is test/test_kmod/hello_mod/hello.c (a kernel-module test fixture,
+         # never compiled); its build.rs is cfg_aliases only.
+         "nix": "pure Rust; ships one C test fixture (test/test_kmod), not compiled, added 1.6.0"}
 NATIVE_BUILD = {"cc", "cmake", "bindgen", "pkg-config", "autotools", "vcpkg"}
 EXT = (".c", ".cc", ".cpp", ".cxx", ".h", ".hpp", ".S", ".s", ".asm")
 

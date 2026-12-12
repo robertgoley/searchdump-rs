@@ -72,7 +72,7 @@ elasticdump 6.125.1 for file-format interop ([`TESTING-MATRIX.md`](internal/TEST
 
 ## Install and build
 
-From source (Rust 1.91 or newer; `rust-toolchain.toml` pins 1.91.1, the CI toolchain):
+From source (Rust 1.99 or newer; `rust-toolchain.toml` pins 1.100.1, the CI toolchain):
 
 ```bash
 git clone https://github.com/robertgoley/searchdump-rs.git && cd searchdump-rs
@@ -641,7 +641,7 @@ through [OpenDAL](https://opendal.apache.org) 0.59; plain paths keep the native 
 |---|---|
 | `s3://BUCKET/KEY` | S3 and S3-compatible servers (MinIO, RustFS, ...) |
 | `b2://BUCKET/KEY` | Backblaze B2 (native API) |
-| `sftp://USER@HOST:PORT/ABSOLUTE/PATH` | SFTP over the system `ssh` client |
+| `sftp://USER@HOST:PORT/ABSOLUTE/PATH` | SFTP (built-in SSH client since 1.6.0; the system `ssh` client before) |
 | `fs:///PATH` or `file:///PATH` | local files through OpenDAL (mostly for testing) |
 
 `http(s)://` is still a cluster and a bare path is still a native file. Compression (`--compressionType`, `.gz`/`.zst`
@@ -711,8 +711,17 @@ Other behaviour:
 
 - `--overwrite` is needed to replace an existing object, as for files. A split set on a store is not atomic: parts
   appear one by one, and a failed run deletes the parts it wrote (an interrupted one may leave some).
-- `sftp://` needs the `ssh` client on `PATH` (OpenSSH; the server side can be any SFTP server, tested with OpenSSH
-  and Dropbear + OpenSSH's `sftp-server`). A connection failure hints at the usual causes (host key, user, key).
+- Since 1.6.0 (OpenDAL 0.60) `sftp://` uses a built-in, pure-Rust SSH client (`russh`); no `ssh` binary is needed
+  on `PATH`. Before 1.6.0 it ran the system OpenSSH `ssh` client. The server side can be any SFTP server (tested
+  with OpenSSH and Dropbear + OpenSSH's `sftp-server` before 1.6.0). A connection failure hints at the usual causes
+  (host key, user, key).
+- **Regression in 1.6.0 (SFTP):** the built-in client does not read `~/.ssh/config`, so `Host` aliases,
+  `ProxyJump` / `ProxyCommand` and `IdentityFile` entries there are ignored, and SSH certificates
+  (`@cert-authority` host keys, `*-cert.pub` user certificates) are not supported. Give `HOST:PORT`, `user` and
+  `key` explicitly. Without `key` it tries ssh-agent (Unix), then `~/.ssh/id_rsa`, `id_ecdsa`, `id_ed25519`; a
+  passphrase-protected key must be loaded into ssh-agent. For a jump host, forward a local port first
+  (`ssh -N -L 2222:sftp.internal:22 jump.example.com`) and use `sftp://USER@127.0.0.1:2222/PATH` (the host key is
+  then checked as `[127.0.0.1]:2222` in `known_hosts`).
 - Requests time out after 300 s of no progress and are retried 5 times with jittered backoff. TLS uses the same
   rustls setup as cluster connections (`ca_file`, `insecure` per store).
 - Cargo features `opendal` (S3, B2, fs) and `opendal-sftp` are on by default; a build without them refuses storage
@@ -781,8 +790,8 @@ build args and a `--target` (bases are pinned by multi-arch index digest in the 
 | `make image` (`dhi-debian`, **default**, L-810c) | `:<ver>`, `:latest` | `dhi.io/rust:1.99.1-debian13-dev` | `dhi.io/debian-base:trixie-debian13-dev` (`runtime-shell`) | glibc 2.41 / mimalloc | 90 MB | 19 won't-fix High CVEs (18 grype High, 1 trivy-only) accepted for this image (L-810e, [SECURITY-CVE.md](../SECURITY-CVE.md#dhiio-debian-13--dev-make-image-the-default-since-l-810c)); apt CVE-2026-109518 fixed by the 2026-11-08 base |
 | `make image-dhi-static` (`dhi-static`; default until L-810c) | `:<ver>-static` | `dhi.io/rust:1.99.1-debian13-dev` | `dhi.io/static:20250419-glibc-debian13` (`runtime`, COPY-only, no shell) | glibc 2.41 / mimalloc | 24 MB | grype 5 High (glibc, libgcc-s; won't-fix / not-fixed upstream), trivy 0 |
 | `make image-dhi-alpine` (`dhi-alpine`) | `:<ver>-alpine` | `dhi.io/rust:1.99.0-alpine3.23-dev` | `dhi.io/alpine-base:3.24-alpine3.24-dev` + apk `bash ca-certificates libgcc` (`runtime-shell`) | musl / musl | 21 MB | **0** (0 at any severity) |
-| `make image-alpine` (`alpine`, public bases, not default) | `:<ver>-alpine-public` | `docker.io/library/rust:1.99.1-alpine3.24` | `docker.io/library/alpine:3.24.3` + apk `bash ca-certificates libgcc` (`runtime-shell`) | musl / musl | 20 MB | 0 (2026-10-29) |
-| `make image-public` (`public`, public bases, not default) | `:<ver>-debian-public` | `docker.io/library/rust:1.99-trixie` | `docker.io/library/debian:trixie-slim` (`runtime-shell`) | glibc 2.41 / mimalloc | 90 MB | 54 High matches (grype) / 43 (trivy), none fixable (2026-10-29) |
+| `make image-alpine` (`alpine`, public bases, not default) | `:<ver>-alpine-public` | `docker.io/library/rust:1.100.1-alpine3.24` | `docker.io/library/alpine:3.24.3` + apk `bash ca-certificates libgcc` (`runtime-shell`) | musl / musl | 20 MB | 0 (2026-10-29) |
+| `make image-public` (`public`, public bases, not default) | `:<ver>-debian-public` | `docker.io/library/rust:1.100.1-trixie` | `docker.io/library/debian:trixie-slim` (`runtime-shell`) | glibc 2.41 / mimalloc | 90 MB | 54 High matches (grype) / 43 (trivy), none fixable (2026-10-29) |
 
 Since L-810c (owner decision 2026-11-11) the default is the dhi.io Debian 13 image with a shell (`debian-base -dev`),
 glibc + mimalloc, built for linux/amd64: every default build uses dhi.io bases for both the builder and the runtime.
@@ -798,7 +807,7 @@ dynamically.
 
 **Image name:** set the full repository and tag of the built image with `scripts/build-image.sh --imagename registry.example.com/team/searchdump-rs:1.2.3`, or with the `SEARCHDUMP_IMAGE` environment variable, which also works for every `make image*` target (`SEARCHDUMP_IMAGE=registry.example.com/team/searchdump-rs:1.2.3 make image-dhi-debian`). It replaces the default tags; the script adds `:<version>` to a bare repository name.
 
-**Prerequisites:** podman (or docker with the buildx plugin). No Rust is needed on the host: crates are vendored inside a container from the pinned builder image (`VENDOR_ON_HOST=1` uses host cargo >= 1.91 instead). `scripts/build-image.sh` checks these and the dhi.io login up front and stops with a clear message. `dhi.io` (Docker Hardened Images) needs a pull login: `podman login dhi.io` or `docker login dhi.io` with a Docker
+**Prerequisites:** podman (or docker with the buildx plugin). No Rust is needed on the host: crates are vendored inside a container from the pinned builder image (`VENDOR_ON_HOST=1` uses host cargo >= 1.99 instead). `scripts/build-image.sh` checks these and the dhi.io login up front and stops with a clear message. `dhi.io` (Docker Hardened Images) needs a pull login: `podman login dhi.io` or `docker login dhi.io` with a Docker
 account. Anonymous pulls return `authentication required`. The login stays in the container tool's auth file and
 never enters a build layer.
 

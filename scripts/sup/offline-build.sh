@@ -7,7 +7,7 @@
 #   3. a probe inside the same sandbox shows that DNS and TCP really fail.
 #   scripts/sup/offline-build.sh [builder-image]   (default: the public rust:1.99-trixie builder, see Makefile)
 # The image's default toolchain is used (RUSTUP_TOOLCHAIN), not the rust-toolchain.toml pin: rustup cannot
-# download without network, and any toolchain >= the rust-version (1.91) builds the crate.
+# download without network, and any toolchain >= the rust-version (1.99) builds the crate.
 # CI: the `offline-build` job in security.yml. Memory: one LTO link, about 2 GB (CARGO_BUILD_JOBS=2).
 set -euo pipefail
 cd "$(dirname "$0")/../.."

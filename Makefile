@@ -57,12 +57,12 @@ DHI_ALPINE_BASE_IMAGE    ?= dhi.io/alpine-base
 DHI_ALPINE_BASE_TAG      ?= 3.24-alpine3.24-dev@sha256:bddc9927bca43868e2e22f8e459f98d8bd3bd5ba8320d2975681f17985efaa9a
 # Public fallback, not default (same Debian release, so the same glibc)
 PUBLIC_BUILDER_IMAGE ?= docker.io/library/rust
-PUBLIC_BUILDER_TAG   ?= 1.99-trixie@sha256:8a4e90c7946b74626488b1446f712c0fe0ed1a596cbd3d871684bc9c5433ae07
+PUBLIC_BUILDER_TAG   ?= 1.100.1-trixie@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2
 PUBLIC_BASE_IMAGE    ?= docker.io/library/debian
 PUBLIC_BASE_TAG      ?= trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 # Public musl fallback, not default (Alpine builder + Alpine runtime with bash)
 ALPINE_BUILDER_IMAGE ?= docker.io/library/rust
-ALPINE_BUILDER_TAG   ?= 1.99.1-alpine3.24@sha256:44819b27be4c97b0e4d7203bd2e02c4820f97700211b6a37fb4c246a2de59383
+ALPINE_BUILDER_TAG   ?= 1.100.1-alpine3.24@sha256:18f976945a72e7862f00f6aa3b3c96e4abb0db4316dbb098498b0eb1b936c915
 ALPINE_BASE_IMAGE    ?= docker.io/library/alpine
 ALPINE_BASE_TAG      ?= 3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
 CARGO_BUILD_JOBS ?= 2

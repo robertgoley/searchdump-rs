@@ -2,7 +2,7 @@
 name = "searchdump-rs"
 version = "1.5.2"
 edition = "2024"
-rust-version = "1.91"
+rust-version = "1.99"
 description = "Fast Elasticsearch/OpenSearch dump, restore and copy tool with an elasticdump-compatible CLI (derived from elasticdump-rs)"
 authors = [
     "Robert Goley <robertgoley@users.noreply.github.com>",
@@ -10,7 +10,6 @@ authors = [
 ]
 license = "MIT"
 repository = "https://github.com/robertgoley/searchdump-rs"
-homepage = "https://github.com/robertgoley/searchdump-rs"
 documentation = "https://docs.rs/searchdump-rs"
 readme = "README.md"
 keywords = ["elasticsearch", "opensearch", "elasticdump", "backup", "cli"]
@@ -120,15 +119,19 @@ uuid = { version = "1", default-features = false, features = ["std", "v4"] }
 # Global allocators (L-802a, L-808b; benchmarks: results/local/L-802a.md). glibc Linux builds
 # use mimalloc by default (target table below; opt out with `--features system-allocator`);
 # musl builds keep musl's own allocator unless a feature asks for one.
-tikv-jemallocator = { version = "0.7", optional = true }
+tikv-jemallocator = { version = "0.8", optional = true }
 mimalloc = { version = "0.1", default-features = false, optional = true }
 # Second, separate write/read path for s3://, b2://, sftp://, fs:// URLs (feature `opendal`).
-# Pinned exactly (L-809d: 0.59.5, rust-version 1.91); upgrades go through the supply-chain gates.
+# Pinned exactly (L-809d: 0.59.5, rust-version 1.91; 1.6.0: 0.60.0, needs Rust >= 1.95); upgrades go
+# through the supply-chain gates.
 futures = { version = "0.3", default-features = false, features = ["std"], optional = true }
 # The reqwest transport, constructed per operator with our client (default features would also
 # pull rustls' aws-lc provider; the no-provider feature keeps ring only).
-opendal-http-transport-reqwest = { version = "=0.59.5", default-features = false, optional = true }
-opendal = { version = "=0.59.5", default-features = false, features = ["http-transport-reqwest-rustls-no-provider", "executors-tokio", "layers-retry", "layers-timeout"], optional = true }
+opendal-http-transport-reqwest = { version = "=0.60.0", default-features = false, optional = true }
+# opendal 0.60 has no implicit executor when auto-registration is off: every operator gets this
+# Tokio executor in its OperationContext (src/remote.rs). Same crate opendal's executors-tokio pulls.
+opendal-executor-tokio = { version = "=0.60.0", default-features = false, optional = true }
+opendal = { version = "=0.60.0", default-features = false, features = ["http-transport-reqwest-rustls-no-provider", "executors-tokio", "layers-retry", "layers-timeout"], optional = true }
 
 [target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
 mimalloc = { version = "0.1", default-features = false }
@@ -151,8 +154,9 @@ proptest = { version = "1", default-features = false, features = ["std"] }
 [features]
 default = ["encrypted-keys", "opendal", "opendal-sftp"]
 # OpenDAL storage path (L-809a): s3:// (incl. MinIO/RustFS, SSE-C), b2://, fs:// / file:// for
-# --input/--output. `opendal-sftp` adds sftp:// (needs the OpenSSH `ssh` client at run time).
-opendal = ["dep:opendal", "dep:opendal-http-transport-reqwest", "dep:futures", "opendal/services-s3", "opendal/services-b2", "opendal/services-fs"]
+# --input/--output. `opendal-sftp` adds sftp:// (1.6.0, opendal 0.60: built-in russh client, no `ssh` binary
+# needed; ~/.ssh/config, ProxyJump and SSH certificates are not supported, see docs/REFERENCE.md).
+opendal = ["dep:opendal", "dep:opendal-http-transport-reqwest", "dep:opendal-executor-tokio", "dep:futures", "opendal/services-s3", "opendal/services-b2", "opendal/services-fs"]
 opendal-sftp = ["opendal", "opendal/services-sftp"]
 # Decrypt encrypted PKCS#8 client keys (`--key` + `--pass`). Pulls in the RustCrypto
 # aes/scrypt/pbkdf2/sha2 stack; `--no-default-features` builds leave it out (SUP-023).

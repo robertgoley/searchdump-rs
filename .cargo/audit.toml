@@ -1,0 +1,10 @@
+# cargo audit configuration (security.yml runs `cargo audit --deny warnings`).
+#
+# 1.6.0 (opendal 0.60, owner request t154u): RUSTSEC-2026-0543 "chrono is unmaintained"
+# (informational, no patched version). chrono reaches Cargo.lock only through
+# russh-util 0.52 (russh, via opendal-service-sftp 0.60) as a cfg(target_arch = "wasm32")
+# dependency: it is never compiled for any shipped target (cargo deny, which checks the
+# Linux graph, does not report it); cargo audit scans the whole lockfile. Remove this
+# ignore when russh-util drops chrono or the advisory no longer matches.
+[advisories]
+ignore = ["RUSTSEC-2026-0543"]

@@ -927,7 +927,7 @@ def build_harness_tools(dest: Path, names: list[str]) -> dict:
             "Build them from this checkout (cargo build --release -p edgen -p edverify) or put "
             "them in --bin, and rerun."
         )
-    toolchain = "1.91.1"
+    toolchain = "1.100.1"
     rust_toolchain = ROOT / "rust-toolchain.toml"
     # rust-toolchain.toml, if present, already selects the toolchain; still pin for consistency.
     pkgs = []
