@@ -1084,7 +1084,7 @@ async fn test_sliced_scroll_with_query() -> Result<()> {
         "3",                // Use 3 slices for parallel processing
         "--sliceCap=false", // 1.1-4: exercise the slices as given
         "--searchBody",
-        &format!("@{}", &query_file),
+        &format!("@{}", query_file),
         "--quiet", // Suppress progress output
     ])?;
 
