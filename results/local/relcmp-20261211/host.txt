@@ -1,0 +1,18 @@
+checkout=/work/build/elasticdump-rs-main
+git=91da110fad10946642c0b7c7fe746bb233f2e8c9
+origin_main=91da110fad10946642c0b7c7fe746bb233f2e8c9
+local_l5020_checkout=/work/build/elasticdump-rs-fork
+local_l5020=e04ccb56b3b8851eafcbc3e02362bbc7e178d726
+hostname=kvmsvr1
+date=2026-12-11T12:42:54-05:00
+tz=EST
+nproc=56
+MemTotal:       127444168 kB
+MemAvailable:   61949312 kB
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1p2  3.6T  942G  2.5T  28% /
+podman=podman version 5.7.0
+podman_graphroot=/var/tmp/relcmp-20261211/podman-root
+python=Python 3.14.4
+load=5.92 5.08 5.47
+running_vms=triad62-test-vm chaos.dev.eti.software nfs-dummy chaos70-local.dev.eti.software  

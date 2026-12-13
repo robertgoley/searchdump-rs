@@ -1,0 +1,205 @@
+2026-12-11T12:48:33-05:00 ===== relcmp-20261211 partial redo start =====
+2026-12-11T12:48:33-05:00 host=kvmsvr1 nproc=56 mem_avail_mb=60868 load=7.58 8.07 6.87
+2026-12-11T12:48:37-05:00 podman_store=/var/tmp/relcmp-20261211/podman-root rootless=false python=Python 3.14.4
+2026-12-11T12:48:37-05:00 vms=triad62-test-vm chaos.dev.eti.software nfs-dummy chaos70-local.dev.eti.software  
+2026-12-11T12:48:40-05:00 START A es710-plain 14 mem_avail_mb=60457
+2026-12-11T13:47:54-05:00 DONE A es710-plain 14 rc=0 3554s log=/var/tmp/relcmp-20261211/logs/A-es710-plain-14.log
+2026-12-11T13:47:54-05:00 copied es710-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-plain/14
+2026-12-11T13:47:54-05:00 START A es710-plain 15 mem_avail_mb=60650
+2026-12-11T14:17:28-05:00 DONE A es710-plain 15 rc=0 1774s log=/var/tmp/relcmp-20261211/logs/A-es710-plain-15.log
+2026-12-11T14:17:28-05:00 copied es710-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-plain/15
+2026-12-11T14:17:28-05:00 SMOKE Suite A es710-plain clean (Node walls present, both release columns rc=0, rs_server_limits_off set)
+2026-12-11T14:17:28-05:00 START B 1.4.0-es710 engines=es710
+2026-12-11T14:22:24-05:00 DONE B 1.4.0-es710 rc=0 296s
+2026-12-11T14:22:24-05:00 copied lowheap 1.4.0-es710
+2026-12-11T14:22:24-05:00 START B 1.5.0-es710 engines=es710
+2026-12-11T14:26:59-05:00 DONE B 1.5.0-es710 rc=0 275s
+2026-12-11T14:26:59-05:00 copied lowheap 1.5.0-es710
+2026-12-11T14:26:59-05:00 SMOKE Suite B es710 both releases rc=0
+2026-12-11T14:26:59-05:00 START B node es710 (existing /work/relcmp/lowheap-node.py; seed is 1.4.0, not timed)
+2026-12-11T14:29:27-05:00 DONE B node es710 rc=0 148s
+2026-12-11T14:29:27-05:00 START A es710-secure 14 mem_avail_mb=60642
+2026-12-11T15:48:49-05:00 DONE A es710-secure 14 rc=0 4762s log=/var/tmp/relcmp-20261211/logs/A-es710-secure-14.log
+2026-12-11T15:48:49-05:00 copied es710-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-secure/14
+2026-12-11T15:48:49-05:00 START A es710-secure 15 mem_avail_mb=60581
+2026-12-11T16:33:00-05:00 DONE A es710-secure 15 rc=0 2651s log=/var/tmp/relcmp-20261211/logs/A-es710-secure-15.log
+2026-12-11T16:33:00-05:00 copied es710-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-secure/15
+2026-12-11T16:33:00-05:00 START A es717-plain 14 mem_avail_mb=60465
+2026-12-11T17:27:55-05:00 DONE A es717-plain 14 rc=0 3295s log=/var/tmp/relcmp-20261211/logs/A-es717-plain-14.log
+2026-12-11T17:27:55-05:00 copied es717-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-plain/14
+2026-12-11T17:27:55-05:00 START A es717-plain 15 mem_avail_mb=60400
+2026-12-11T17:56:55-05:00 DONE A es717-plain 15 rc=0 1740s log=/var/tmp/relcmp-20261211/logs/A-es717-plain-15.log
+2026-12-11T17:56:55-05:00 copied es717-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-plain/15
+2026-12-11T17:56:55-05:00 START A es717-secure 14 mem_avail_mb=60313
+2026-12-11T18:58:57-05:00 DONE A es717-secure 14 rc=0 3722s log=/var/tmp/relcmp-20261211/logs/A-es717-secure-14.log
+2026-12-11T18:58:57-05:00 copied es717-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-secure/14
+2026-12-11T18:58:57-05:00 START A es717-secure 15 mem_avail_mb=60343
+2026-12-11T19:31:16-05:00 DONE A es717-secure 15 rc=0 1939s log=/var/tmp/relcmp-20261211/logs/A-es717-secure-15.log
+2026-12-11T19:31:16-05:00 copied es717-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-secure/15
+2026-12-11T19:31:16-05:00 ===== relcmp-20261211 partial redo done next=elasticsearch8-plain =====
+2026-12-11T22:01:40-05:00 ===== relcmp-20261211 rest start (skip already-rerun es710/es717) =====
+2026-12-11T22:01:40-05:00 host=kvmsvr1 mem_avail_mb=119285 load=0.96 2.93 4.99
+2026-12-11T22:01:41-05:00 podman_store=/var/tmp/relcmp-20261211/podman-root sha=91da110fad10946642c0b7c7fe746bb233f2e8c9 origin_main=91da110fad10946642c0b7c7fe746bb233f2e8c9
+2026-12-11T22:01:41-05:00 vms_running= 
+2026-12-11T22:01:43-05:00 START A elasticsearch8-plain 14 mem_avail_mb=118634
+2026-12-11T22:09:06-05:00 ===== relcmp-20261211 quiet-host rerun of guest-era es710/es717, then remaining engines =====
+2026-12-11T22:09:06-05:00 host=kvmsvr1 mem_avail_mb=119129 load=2.48 3.17 4.39
+2026-12-11T22:09:08-05:00 podman_store=/var/tmp/relcmp-20261211/podman-root sha=91da110fad10946642c0b7c7fe746bb233f2e8c9 origin_main=91da110fad10946642c0b7c7fe746bb233f2e8c9
+2026-12-11T22:09:08-05:00 vms_running= 
+2026-12-11T22:09:09-05:00 START A es710-plain 14 mem_avail_mb=118502
+2026-12-11T22:58:35-05:00 DONE A es710-plain 14 rc=0 2966s log=/var/tmp/relcmp-20261211/logs/A-es710-plain-14.log
+2026-12-11T22:58:35-05:00 copied es710-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-plain/14
+2026-12-11T22:58:35-05:00 START A es710-plain 15 mem_avail_mb=119015
+2026-12-11T23:22:39-05:00 DONE A es710-plain 15 rc=0 1444s log=/var/tmp/relcmp-20261211/logs/A-es710-plain-15.log
+2026-12-11T23:22:39-05:00 copied es710-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-plain/15
+2026-12-11T23:22:39-05:00 START A es710-secure 14 mem_avail_mb=119190
+2026-12-12T00:32:21-05:00 DONE A es710-secure 14 rc=0 4182s log=/var/tmp/relcmp-20261211/logs/A-es710-secure-14.log
+2026-12-12T00:32:21-05:00 copied es710-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-secure/14
+2026-12-12T00:32:21-05:00 START A es710-secure 15 mem_avail_mb=119108
+2026-12-12T01:05:40-05:00 DONE A es710-secure 15 rc=0 1999s log=/var/tmp/relcmp-20261211/logs/A-es710-secure-15.log
+2026-12-12T01:05:40-05:00 copied es710-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es710-secure/15
+2026-12-12T01:05:40-05:00 START A es717-plain 14 mem_avail_mb=119160
+2026-12-12T01:54:33-05:00 DONE A es717-plain 14 rc=0 2933s log=/var/tmp/relcmp-20261211/logs/A-es717-plain-14.log
+2026-12-12T01:54:33-05:00 copied es717-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-plain/14
+2026-12-12T01:54:33-05:00 START A es717-plain 15 mem_avail_mb=119028
+2026-12-12T02:18:35-05:00 DONE A es717-plain 15 rc=0 1442s log=/var/tmp/relcmp-20261211/logs/A-es717-plain-15.log
+2026-12-12T02:18:35-05:00 copied es717-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-plain/15
+2026-12-12T02:18:35-05:00 START A es717-secure 14 mem_avail_mb=119168
+2026-12-12T03:11:16-05:00 DONE A es717-secure 14 rc=0 3161s log=/var/tmp/relcmp-20261211/logs/A-es717-secure-14.log
+2026-12-12T03:11:16-05:00 copied es717-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-secure/14
+2026-12-12T03:11:16-05:00 START A es717-secure 15 mem_avail_mb=119042
+2026-12-12T03:39:59-05:00 DONE A es717-secure 15 rc=0 1723s log=/var/tmp/relcmp-20261211/logs/A-es717-secure-15.log
+2026-12-12T03:39:59-05:00 copied es717-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es717-secure/15
+2026-12-12T03:39:59-05:00 START A elasticsearch8-plain 14 mem_avail_mb=119156
+2026-12-12T04:25:38-05:00 DONE A elasticsearch8-plain 14 rc=0 2739s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch8-plain-14.log
+2026-12-12T04:25:38-05:00 copied elasticsearch8-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch8-plain/14
+2026-12-12T04:25:38-05:00 START A elasticsearch8-plain 15 mem_avail_mb=119050
+2026-12-12T04:48:27-05:00 DONE A elasticsearch8-plain 15 rc=0 1369s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch8-plain-15.log
+2026-12-12T04:48:27-05:00 copied elasticsearch8-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch8-plain/15
+2026-12-12T04:48:27-05:00 START A elasticsearch8-secure 14 mem_avail_mb=119165
+2026-12-12T05:39:18-05:00 DONE A elasticsearch8-secure 14 rc=0 3051s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch8-secure-14.log
+2026-12-12T05:39:18-05:00 copied elasticsearch8-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch8-secure/14
+2026-12-12T05:39:18-05:00 START A elasticsearch8-secure 15 mem_avail_mb=119135
+2026-12-12T06:05:27-05:00 DONE A elasticsearch8-secure 15 rc=0 1569s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch8-secure-15.log
+2026-12-12T06:05:27-05:00 copied elasticsearch8-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch8-secure/15
+2026-12-12T06:05:27-05:00 START A es819-plain 14 mem_avail_mb=119181
+2026-12-12T06:53:42-05:00 DONE A es819-plain 14 rc=0 2895s log=/var/tmp/relcmp-20261211/logs/A-es819-plain-14.log
+2026-12-12T06:53:43-05:00 copied es819-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es819-plain/14
+2026-12-12T06:53:43-05:00 START A es819-plain 15 mem_avail_mb=119144
+2026-12-12T07:17:09-05:00 DONE A es819-plain 15 rc=0 1406s log=/var/tmp/relcmp-20261211/logs/A-es819-plain-15.log
+2026-12-12T07:17:09-05:00 copied es819-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es819-plain/15
+2026-12-12T07:17:09-05:00 START A es819-secure 14 mem_avail_mb=119230
+2026-12-12T08:10:17-05:00 DONE A es819-secure 14 rc=0 3188s log=/var/tmp/relcmp-20261211/logs/A-es819-secure-14.log
+2026-12-12T08:10:17-05:00 copied es819-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es819-secure/14
+2026-12-12T08:10:17-05:00 START A es819-secure 15 mem_avail_mb=119129
+2026-12-12T08:37:36-05:00 DONE A es819-secure 15 rc=0 1639s log=/var/tmp/relcmp-20261211/logs/A-es819-secure-15.log
+2026-12-12T08:37:36-05:00 copied es819-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/es819-secure/15
+2026-12-12T08:37:37-05:00 START A elasticsearch-plain 14 mem_avail_mb=119247
+2026-12-12T09:26:20-05:00 DONE A elasticsearch-plain 14 rc=0 2923s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch-plain-14.log
+2026-12-12T09:26:20-05:00 copied elasticsearch-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch-plain/14
+2026-12-12T09:26:20-05:00 START A elasticsearch-plain 15 mem_avail_mb=119077
+2026-12-12T09:50:01-05:00 DONE A elasticsearch-plain 15 rc=0 1421s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch-plain-15.log
+2026-12-12T09:50:01-05:00 copied elasticsearch-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch-plain/15
+2026-12-12T09:50:01-05:00 START A elasticsearch-secure 14 mem_avail_mb=119278
+2026-12-12T10:44:15-05:00 DONE A elasticsearch-secure 14 rc=0 3254s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch-secure-14.log
+2026-12-12T10:44:15-05:00 copied elasticsearch-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch-secure/14
+2026-12-12T10:44:15-05:00 START A elasticsearch-secure 15 mem_avail_mb=119128
+2026-12-12T11:12:29-05:00 DONE A elasticsearch-secure 15 rc=0 1694s log=/var/tmp/relcmp-20261211/logs/A-elasticsearch-secure-15.log
+2026-12-12T11:12:29-05:00 copied elasticsearch-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/elasticsearch-secure/15
+2026-12-12T11:12:29-05:00 START A os13-plain 14 mem_avail_mb=119212
+2026-12-12T11:57:44-05:00 DONE A os13-plain 14 rc=0 2715s log=/var/tmp/relcmp-20261211/logs/A-os13-plain-14.log
+2026-12-12T11:57:44-05:00 copied os13-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os13-plain/14
+2026-12-12T11:57:44-05:00 START A os13-plain 15 mem_avail_mb=118950
+2026-12-12T12:20:23-05:00 DONE A os13-plain 15 rc=0 1359s log=/var/tmp/relcmp-20261211/logs/A-os13-plain-15.log
+2026-12-12T12:20:23-05:00 copied os13-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os13-plain/15
+2026-12-12T12:20:23-05:00 START A os13-secure 14 mem_avail_mb=119164
+2026-12-12T13:15:56-05:00 DONE A os13-secure 14 rc=0 3333s log=/var/tmp/relcmp-20261211/logs/A-os13-secure-14.log
+2026-12-12T13:15:56-05:00 copied os13-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os13-secure/14
+2026-12-12T13:15:56-05:00 START A os13-secure 15 mem_avail_mb=119015
+2026-12-12T13:44:07-05:00 DONE A os13-secure 15 rc=0 1691s log=/var/tmp/relcmp-20261211/logs/A-os13-secure-15.log
+2026-12-12T13:44:07-05:00 copied os13-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os13-secure/15
+2026-12-12T13:44:07-05:00 RAM ok for os2-plain avail_mb=119151 need_mb=12000
+2026-12-12T13:44:07-05:00 START A os2-plain 14 mem_avail_mb=119151
+2026-12-12T14:32:41-05:00 DONE A os2-plain 14 rc=0 2914s log=/var/tmp/relcmp-20261211/logs/A-os2-plain-14.log
+2026-12-12T14:32:41-05:00 copied os2-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os2-plain/14
+2026-12-12T14:32:41-05:00 START A os2-plain 15 mem_avail_mb=118923
+2026-12-12T14:57:29-05:00 DONE A os2-plain 15 rc=0 1488s log=/var/tmp/relcmp-20261211/logs/A-os2-plain-15.log
+2026-12-12T14:57:29-05:00 copied os2-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os2-plain/15
+2026-12-12T14:57:30-05:00 RAM ok for os2-secure avail_mb=119144 need_mb=12000
+2026-12-12T14:57:30-05:00 START A os2-secure 14 mem_avail_mb=119145
+2026-12-12T15:54:40-05:00 DONE A os2-secure 14 rc=0 3430s log=/var/tmp/relcmp-20261211/logs/A-os2-secure-14.log
+2026-12-12T15:54:40-05:00 copied os2-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os2-secure/14
+2026-12-12T15:54:40-05:00 START A os2-secure 15 mem_avail_mb=119020
+2026-12-12T16:23:34-05:00 DONE A os2-secure 15 rc=0 1734s log=/var/tmp/relcmp-20261211/logs/A-os2-secure-15.log
+2026-12-12T16:23:34-05:00 copied os2-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os2-secure/15
+2026-12-12T16:23:34-05:00 RAM ok for os3-plain avail_mb=119202 need_mb=12000
+2026-12-12T16:23:34-05:00 START A os3-plain 14 mem_avail_mb=119201
+2026-12-12T17:15:39-05:00 DONE A os3-plain 14 rc=0 3124s log=/var/tmp/relcmp-20261211/logs/A-os3-plain-14.log
+2026-12-12T17:15:39-05:00 copied os3-plain 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os3-plain/14
+2026-12-12T17:15:39-05:00 START A os3-plain 15 mem_avail_mb=118906
+2026-12-12T17:42:19-05:00 DONE A os3-plain 15 rc=0 1600s log=/var/tmp/relcmp-20261211/logs/A-os3-plain-15.log
+2026-12-12T17:42:19-05:00 copied os3-plain 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os3-plain/15
+2026-12-12T17:42:19-05:00 RAM ok for os3-secure avail_mb=119155 need_mb=12000
+2026-12-12T17:42:19-05:00 START A os3-secure 14 mem_avail_mb=119153
+2026-12-12T18:41:09-05:00 DONE A os3-secure 14 rc=0 3530s log=/var/tmp/relcmp-20261211/logs/A-os3-secure-14.log
+2026-12-12T18:41:09-05:00 copied os3-secure 14 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os3-secure/14
+2026-12-12T18:41:09-05:00 START A os3-secure 15 mem_avail_mb=118947
+2026-12-12T19:13:10-05:00 DONE A os3-secure 15 rc=0 1921s log=/var/tmp/relcmp-20261211/logs/A-os3-secure-15.log
+2026-12-12T19:13:10-05:00 copied os3-secure 15 -> /work/build/elasticdump-rs-main/results/local/relcmp-20261211/suite-a/os3-secure/15
+2026-12-12T19:13:10-05:00 START B 1.4.0-full engines=es710,es861,es819,es912,os13,os2,os3
+2026-12-12T19:45:32-05:00 DONE B 1.4.0-full rc=1 1942s
+2026-12-12T19:45:32-05:00 copied lowheap 1.4.0.json
+2026-12-12T19:45:32-05:00 Suite B 1.4.0 rc!=0 (cells may include OOM; json kept if written)
+2026-12-12T19:45:32-05:00 START B 1.5.0-full engines=es710,es861,es819,es912,os13,os2,os3
+2026-12-12T20:15:48-05:00 DONE B 1.5.0-full rc=0 1816s
+2026-12-12T20:15:48-05:00 copied lowheap 1.5.0.json
+2026-12-12T20:15:48-05:00 START B node full (wrapper /var/tmp/relcmp-20261211/lowheap-node.py; seed is 1.4.0, not timed)
+2026-12-12T20:43:26-05:00 DONE B node full rc=0 1658s
+2026-12-12T20:43:26-05:00 copied lowheap node.json
+2026-12-12T20:43:26-05:00 START C engine es717-plain heap=4g port=19242
+2026-12-12T20:43:39-05:00 Suite C engine up url=http://127.0.0.1:19242 heap=4g
+2026-12-12T20:43:39-05:00 START C seed index=searchdump-relcmp-2m docs=2000000
+2026-12-12T20:46:58-05:00 DONE C seed rc=0 heap=4g
+2026-12-12T20:46:58-05:00 START C node-unsliced rs=/var/tmp/relcmp-20261211/bin14 skip_node=0 skip_rs=1 slices=unsliced cpu=unlimited
+2026-12-12T20:50:51-05:00 DONE C node-unsliced rc=0 233s
+2026-12-12T20:50:51-05:00 copied suite-c node-unsliced.tsv
+2026-12-12T20:50:52-05:00 START C node-1core rs=/var/tmp/relcmp-20261211/bin14 skip_node=0 skip_rs=1 slices=unsliced cpu=1
+2026-12-12T20:55:03-05:00 DONE C node-1core rc=0 251s
+2026-12-12T20:55:03-05:00 copied suite-c node-1core.tsv
+2026-12-12T20:55:04-05:00 START C node-4core rs=/var/tmp/relcmp-20261211/bin14 skip_node=0 skip_rs=1 slices=unsliced cpu=4
+2026-12-12T20:59:10-05:00 DONE C node-4core rc=0 246s
+2026-12-12T20:59:10-05:00 copied suite-c node-4core.tsv
+2026-12-12T20:59:11-05:00 START C v14-unsliced rs=/var/tmp/relcmp-20261211/bin14 skip_node=1 skip_rs=0 slices=unsliced cpu=unlimited
+2026-12-12T21:01:25-05:00 DONE C v14-unsliced rc=0 134s
+2026-12-12T21:01:25-05:00 copied suite-c v14-unsliced.tsv
+2026-12-12T21:01:26-05:00 START C v14-1core rs=/var/tmp/relcmp-20261211/bin14 skip_node=1 skip_rs=0 slices=unsliced cpu=1
+2026-12-12T21:03:37-05:00 DONE C v14-1core rc=0 131s
+2026-12-12T21:03:37-05:00 copied suite-c v14-1core.tsv
+2026-12-12T21:03:37-05:00 START C v14-4core rs=/var/tmp/relcmp-20261211/bin14 skip_node=1 skip_rs=0 slices=unsliced cpu=4
+2026-12-12T21:05:52-05:00 DONE C v14-4core rc=0 135s
+2026-12-12T21:05:52-05:00 copied suite-c v14-4core.tsv
+2026-12-12T21:05:52-05:00 START C v14-scroll-s2 rs=/var/tmp/relcmp-20261211/bin14 skip_node=1 skip_rs=0 slices=2 cpu=unlimited
+2026-12-12T21:06:26-05:00 DONE C v14-scroll-s2 rc=0 33s
+2026-12-12T21:06:26-05:00 copied suite-c v14-scroll-s2.tsv
+2026-12-12T21:06:26-05:00 START C v14-pit-s16 rs=/var/tmp/relcmp-20261211/bin14 skip_node=1 skip_rs=0 slices=16 cpu=unlimited
+2026-12-12T21:06:35-05:00 DONE C v14-pit-s16 rc=0 9s
+2026-12-12T21:06:35-05:00 copied suite-c v14-pit-s16.tsv
+2026-12-12T21:06:35-05:00 START C v15-unsliced rs=/var/tmp/relcmp-20261211/bin15 skip_node=1 skip_rs=0 slices=unsliced cpu=unlimited
+2026-12-12T21:08:54-05:00 DONE C v15-unsliced rc=0 139s
+2026-12-12T21:08:54-05:00 copied suite-c v15-unsliced.tsv
+2026-12-12T21:08:54-05:00 START C v15-1core rs=/var/tmp/relcmp-20261211/bin15 skip_node=1 skip_rs=0 slices=unsliced cpu=1
+2026-12-12T21:11:12-05:00 DONE C v15-1core rc=0 138s
+2026-12-12T21:11:12-05:00 copied suite-c v15-1core.tsv
+2026-12-12T21:11:12-05:00 START C v15-4core rs=/var/tmp/relcmp-20261211/bin15 skip_node=1 skip_rs=0 slices=unsliced cpu=4
+2026-12-12T21:13:28-05:00 DONE C v15-4core rc=0 136s
+2026-12-12T21:13:28-05:00 copied suite-c v15-4core.tsv
+2026-12-12T21:13:28-05:00 START C v15-scroll-s2 rs=/var/tmp/relcmp-20261211/bin15 skip_node=1 skip_rs=0 slices=2 cpu=unlimited
+2026-12-12T21:14:01-05:00 DONE C v15-scroll-s2 rc=0 33s
+2026-12-12T21:14:01-05:00 copied suite-c v15-scroll-s2.tsv
+2026-12-12T21:14:01-05:00 START C v15-pit-s16 rs=/var/tmp/relcmp-20261211/bin15 skip_node=1 skip_rs=0 slices=16 cpu=unlimited
+2026-12-12T21:14:10-05:00 DONE C v15-pit-s16 rc=0 9s
+2026-12-12T21:14:10-05:00 copied suite-c v15-pit-s16.tsv
+2026-12-12T21:14:11-05:00 Suite C modes finished; index searchdump-relcmp-2m left in place
+2026-12-12T21:14:11-05:00 reap isolated searchdump-it containers: 926fc2fc4225
+926fc2fc4225
+2026-12-12T21:14:12-05:00 ===== relcmp-20261211 rest done =====

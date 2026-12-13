@@ -1,0 +1,5 @@
+tool	run	real_seconds	user_seconds	sys_seconds	cpu_seconds	lines	bytes
+searchdump-pit	1	23.32	8.17	1.92	10.09	2000000	1398672425
+searchdump-scroll	1	20.84	7.96	1.82	9.78	2000000	1360785713
+searchdump-scroll	2	22.76	8.16	1.87	10.03	2000000	1360785713
+searchdump-pit	2	20.96	8.28	1.84	10.12	2000000	1398672425

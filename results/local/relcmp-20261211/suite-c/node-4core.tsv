@@ -1,0 +1,5 @@
+tool	run	real_seconds	user_seconds	sys_seconds	cpu_seconds	lines	bytes
+elasticdump-pit	1	39.60	37.00	5.17	42.17	2000000	1356785713
+elasticdump-scroll	1	40.50	37.03	5.42	42.45	2000000	1356785713
+elasticdump-scroll	2	41.15	37.40	5.30	42.70	2000000	1356785713
+elasticdump-pit	2	40.97	37.49	5.61	43.10	2000000	1356785713

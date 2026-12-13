@@ -1,0 +1,5 @@
+campaign_checkout=/work/build/elasticdump-rs-main
+campaign_sha=91da110fad10946642c0b7c7fe746bb233f2e8c9
+origin_main=91da110fad10946642c0b7c7fe746bb233f2e8c9
+note=Campaign checkout is detached origin/main. Later results commit will fast-forward origin/main. Unpushed L5-020 remains only on /work/build/elasticdump-rs-fork and will not be pushed.
+vms_shutdown=2026-12-11 triad62-test-vm nfs-dummy graceful; chaos.dev.eti.software and chaos70-local.dev.eti.software required virsh destroy after ACPI shutdown did not finish.
