@@ -1,60 +1,61 @@
-A	es710-plain	14	0	3554
-A	es710-plain	15	0	1774
-B	1.4.0-es710	es710	0	296
-B	1.5.0-es710	es710	0	275
-B	node-es710	es710	0	148
-A	es710-secure	14	0	4762
-A	es710-secure	15	0	2651
-A	es717-plain	14	0	3295
-A	es717-plain	15	0	1740
-A	es717-secure	14	0	3722
-A	es717-secure	15	0	1939
-A	es710-plain	14	0	2966
-A	es710-plain	15	0	1444
-A	es710-secure	14	0	4182
-A	es710-secure	15	0	1999
-A	es717-plain	14	0	2933
-A	es717-plain	15	0	1442
-A	es717-secure	14	0	3161
-A	es717-secure	15	0	1723
-A	elasticsearch8-plain	14	0	2739
-A	elasticsearch8-plain	15	0	1369
-A	elasticsearch8-secure	14	0	3051
-A	elasticsearch8-secure	15	0	1569
-A	es819-plain	14	0	2895
-A	es819-plain	15	0	1406
-A	es819-secure	14	0	3188
-A	es819-secure	15	0	1639
-A	elasticsearch-plain	14	0	2923
-A	elasticsearch-plain	15	0	1421
-A	elasticsearch-secure	14	0	3254
-A	elasticsearch-secure	15	0	1694
-A	os13-plain	14	0	2715
-A	os13-plain	15	0	1359
-A	os13-secure	14	0	3333
-A	os13-secure	15	0	1691
-A	os2-plain	14	0	2914
-A	os2-plain	15	0	1488
-A	os2-secure	14	0	3430
-A	os2-secure	15	0	1734
-A	os3-plain	14	0	3124
-A	os3-plain	15	0	1600
-A	os3-secure	14	0	3530
-A	os3-secure	15	0	1921
-B	1.4.0-full	full	1	1942
-B	1.5.0-full	full	0	1816
-B	node-full	full	0	1658
-C	seed	4g	0	0
-C	node-unsliced	unsliced	0	233
-C	node-1core	unsliced	0	251
-C	node-4core	unsliced	0	246
-C	v14-unsliced	unsliced	0	134
-C	v14-1core	unsliced	0	131
-C	v14-4core	unsliced	0	135
-C	v14-scroll-s2	2	0	33
-C	v14-pit-s16	16	0	9
-C	v15-unsliced	unsliced	0	139
-C	v15-1core	unsliced	0	138
-C	v15-4core	unsliced	0	136
-C	v15-scroll-s2	2	0	33
-C	v15-pit-s16	16	0	9
+phase	suite	engine_or_unit	pass_or_mode	rc	seconds
+guest-era	A	es710-plain	14	0	3554
+guest-era	A	es710-plain	15	0	1774
+guest-era	B	1.4.0-es710	es710	0	296
+guest-era	B	1.5.0-es710	es710	0	275
+guest-era	B	node-es710	es710	0	148
+guest-era	A	es710-secure	14	0	4762
+guest-era	A	es710-secure	15	0	2651
+guest-era	A	es717-plain	14	0	3295
+guest-era	A	es717-plain	15	0	1740
+guest-era	A	es717-secure	14	0	3722
+quiet-host	A	es717-secure	15	0	1939
+quiet-host	A	es710-plain	14	0	2966
+quiet-host	A	es710-plain	15	0	1444
+quiet-host	A	es710-secure	14	0	4182
+quiet-host	A	es710-secure	15	0	1999
+quiet-host	A	es717-plain	14	0	2933
+quiet-host	A	es717-plain	15	0	1442
+quiet-host	A	es717-secure	14	0	3161
+quiet-host	A	es717-secure	15	0	1723
+quiet-host	A	elasticsearch8-plain	14	0	2739
+quiet-host	A	elasticsearch8-plain	15	0	1369
+quiet-host	A	elasticsearch8-secure	14	0	3051
+quiet-host	A	elasticsearch8-secure	15	0	1569
+quiet-host	A	es819-plain	14	0	2895
+quiet-host	A	es819-plain	15	0	1406
+quiet-host	A	es819-secure	14	0	3188
+quiet-host	A	es819-secure	15	0	1639
+quiet-host	A	elasticsearch-plain	14	0	2923
+quiet-host	A	elasticsearch-plain	15	0	1421
+quiet-host	A	elasticsearch-secure	14	0	3254
+quiet-host	A	elasticsearch-secure	15	0	1694
+quiet-host	A	os13-plain	14	0	2715
+quiet-host	A	os13-plain	15	0	1359
+quiet-host	A	os13-secure	14	0	3333
+quiet-host	A	os13-secure	15	0	1691
+quiet-host	A	os2-plain	14	0	2914
+quiet-host	A	os2-plain	15	0	1488
+quiet-host	A	os2-secure	14	0	3430
+quiet-host	A	os2-secure	15	0	1734
+quiet-host	A	os3-plain	14	0	3124
+quiet-host	A	os3-plain	15	0	1600
+quiet-host	A	os3-secure	14	0	3530
+quiet-host	A	os3-secure	15	0	1921
+quiet-host	B	1.4.0-full	full	1	1942
+quiet-host	B	1.5.0-full	full	0	1816
+quiet-host	B	node-full	full	0	1658
+quiet-host	C	seed	4g	0	0
+quiet-host	C	node-unsliced	unsliced	0	233
+quiet-host	C	node-1core	unsliced	0	251
+quiet-host	C	node-4core	unsliced	0	246
+quiet-host	C	v14-unsliced	unsliced	0	134
+quiet-host	C	v14-1core	unsliced	0	131
+quiet-host	C	v14-4core	unsliced	0	135
+quiet-host	C	v14-scroll-s2	2	0	33
+quiet-host	C	v14-pit-s16	16	0	9
+quiet-host	C	v15-unsliced	unsliced	0	139
+quiet-host	C	v15-1core	unsliced	0	138
+quiet-host	C	v15-4core	unsliced	0	136
+quiet-host	C	v15-scroll-s2	2	0	33
+quiet-host	C	v15-pit-s16	16	0	9

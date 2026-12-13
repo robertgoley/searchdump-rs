@@ -1075,6 +1075,11 @@ On the recorded runs below, searchdump was **1.30× to 6.69× faster** than Node
 Elasticsearch 7.17 (**6.69×**); on OpenSearch 2.19.7 at 100k documents the gzip dump is **5.4×**. Copy on the
 single-node ES 7.17 setup was **1.30×** — engine-bound there (searchdump used about half a core).
 
+A later 16-engine kvmsvr1 comparison of 1.4.0 and 1.5.0 with Node elasticdump 6.125.1 (2026-12-11/12,
+[`results/local/relcmp-20261211/`](../results/local/relcmp-20261211/)) found 1.5.0 a median **1.92×** faster than
+Node across the Suite A cases, PIT `--slices 16` about **15.4×** faster than unsliced Node on a 2M-document index
+(Suite C), and 56/56 low-memory operations passed (Suite B).
+
 **Legend:** "× faster" is Node wall time divided by searchdump wall time (higher means searchdump is faster).
 The same direction is used in every table.
 

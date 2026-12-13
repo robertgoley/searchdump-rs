@@ -5,6 +5,11 @@ Written 2026-12-04 (America/New_York) from `main` at `933cc9a`, and revised the 
 (t123u) so the campaign is **only v1.4.0 and v1.5.0**.
 Owner: Robert Goley. Repo: https://github.com/robertgoley/searchdump-rs.
 
+**Status: done.** The campaign ran on kvmsvr1 on 2026-12-11/12 and its results were committed to `main`
+as [`results/local/relcmp-20261211/`](../../results/local/relcmp-20261211/) in `7b674b6`
+(`L5-030: 1.4.0 and 1.5.0 kvmsvr1 Suite A/B/C results (1.5 vs 1.4, each vs Node)`, 2026-12-13).
+This document is kept as the record of the protocol.
+
 Robert (2026-12-04, t122u / t123u): the 1.4 and 1.5 releases did not get a full performance
 test on kvmsvr1. Write the handoff for just those two releases, in the same style as earlier
 kvmsvr1 runs.
@@ -34,20 +39,24 @@ tags.
 ## 2. What earlier kvmsvr1 runs actually exist
 
 These are the committed kvmsvr1 performance artifacts, found by searching `origin/main` and
-the release branches (no `v1.4` or `v1.5` kvmsvr1 result trees exist in the repository):
+the release branches (when this handoff was written, no `v1.4` or `v1.5` kvmsvr1 result trees existed in the repository;
+since 2026-12-13 see the last table row):
 
 | When | What | Where | Host notes |
 |---|---|---|---|
 | 2026-11-14 | 1.1 point-in-time batch (not the full 16-engine L0) | `scripts/perf/results/v1.1-pit-kvmsvr1.md` | 27/27 pass on three plain engines |
 | 2026-11-16/17 | **Full** Node / 1.0.0 / 1.1.0 / 1.2.0 comparison: Suites A, B and C | `results/local/relcmp-20261117/` (`README.md`, `REPORT.md`, `REPORT-EXTRA.md`, `driver.log`, `suite-a/`, `lowheap/`, `suite-c/`). Commit `53bb69a`, message `perf: Node, 1.0.0, 1.1.0, and 1.2.0 comparison on kvmsvr1` | Host recorded as **kvmsvr1, 56 cores, 121 GB RAM**. Published GNU release binaries, checksums verified. Harness / `edgen` / `edverify` from `main` at `5e2ee85`. Checkout path on the host was `/work/build/elasticdump-rs-fork` |
 | 2026-11-15/16 | 1.1.0 RC 16-engine L0 | `scripts/perf/results/v1.1.0-rc-L0.md`, `results/local/1.1-rc.md` | **grokbox**, not kvmsvr1. 575 PASS, 1 known FAIL (ES 8.6 plain `multi-restore-p8`, later closed as harness-caused 1.3-R1) |
+| 2026-12-11/12 | **Full** Node / 1.4.0 / 1.5.0 comparison: Suites A, B and C (this campaign) | `results/local/relcmp-20261211/` (`README.md`, `REPORT.md`, `REPORT-EXTRA.md`, `driver.log`, `suite-a/`, `lowheap/`, `suite-c/`). Commit `7b674b6`, message `L5-030: 1.4.0 and 1.5.0 kvmsvr1 Suite A/B/C results (1.5 vs 1.4, each vs Node)` | kvmsvr1, 56 cores, 121.5 GiB RAM, quiet host (guest-era runs discarded). Published v1.4.0 `99241a1` and v1.5.0 `9339ca4` binaries; harness from `91da110` |
 
 Protocol for the November full run: [`project/plan/PERF-PLAN-1.0-1.2.md`](PERF-PLAN-1.0-1.2.md).
 The exact driver script that wrote `driver.log` is **not in the repository**; only start/finish
 lines and result directories were committed. Reconstruct the run from section 4 of that plan
 and from the commands in section 6 below.
 
-**v1.4.0 and v1.5.0 have no committed full kvmsvr1 results.** That is confirmed against `main`,
+**Results of this campaign:** `results/local/relcmp-20261211/` on `main`, commit `7b674b6` (L5-030).
+
+*Before the campaign:* **v1.4.0 and v1.5.0 have no committed full kvmsvr1 results.** That is confirmed against `main`,
 `release/1.4` and `release/1.5`. (1.3.0 / 1.3.1 also have none in the repo; they are out of
 scope for this campaign and are not a prerequisite.)
 

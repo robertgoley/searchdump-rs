@@ -1,3 +1,7 @@
+> **Pre-run plan, superseded.** Written during the partial redo, before Suite C ran. Suite C was run
+> later with a recorded wrapper; the results are in [`README.md`](README.md) (headline) and
+> [`REPORT.md`](REPORT.md) (Suite C), with the measured TSVs in [`suite-c/`](suite-c/).
+
 # Suite C single-seed wrapper plan (not run)
 
 Checked on `origin/main` `91da110` in `scripts/benchmark/compare-with-elasticdump.sh`.

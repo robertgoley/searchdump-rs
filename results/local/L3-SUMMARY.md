@@ -82,6 +82,12 @@ REVIEW-1.3.md is set to "mitigated". The pause/memory-pressure variants were not
 ## Robert's decisions (2026-11-17) and follow-up work (L3-014..018)
 
 1. 1.3-G stays open; retest on kvmsvr1 after the 1.3 release (t226u).
+   - kvmsvr1 `relcmp-20261211` (2026-12-11/12, `relcmp-20261211/`), os3-plain, seconds, 1.4.0 / 1.5.0: multi-dump-p8
+     0.337 / 0.612, settings-restore 0.207 / 0.222, mapping-restore 0.079 / 0.081, multi-restore-p8 4.913 / 4.910
+     (Node 2.673 / 0.897 / 0.822 / 7.764). November 1.2.0 (`relcmp-20261117`): 1.369 / 0.874 / 0.278 / 16.989. So the
+     1.2.0 slowdown did not recur and multi-restore-p8 is no longer slower than Node. The planned alternating
+     1.1/1.2/1.3 retest plus `stall_loop.py` was not run; closing 1.3-G is Robert's decision.
+   - Note: 1.5.0 os3-plain multi-dump-p8 (0.612 s) is slower than 1.4.0 (0.337 s) on every run.
 2. `retryfirst` and `growback` stay opt-in (t229u). Grow-back matrix: `L3-017-growback.md`. A failed grow costs
    about 2 s; growback is 1.51x slower than the floor on OS3 256m load and +43 % under a sustained 429.
 3. The floor is the default (t221u, kept as tested in L3-017 by t229u). See L3-014, L3-015 and the L3-017 worker-share
@@ -101,4 +107,6 @@ The pickup document is `project/plan/HANDOFF-1.3.md`.
 - Per-child uuid logging.
 - Measure the auto probe cost in sliced dumps.
 - Stall root cause on kvmsvr1.
+  - `relcmp-20261211`: one 11.0 s run in 1.5.0 os3-secure `restore-edge` (rep 2; the other runs 4.1-4.2 s,
+    1.4.0 about 3.1 s), which pulls its median to 4.222 s (0.74× vs 1.4.0).
 - Before any default change: a growback info→warn log level and a lowheap counter for splits.

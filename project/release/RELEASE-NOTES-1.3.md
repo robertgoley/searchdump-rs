@@ -2,7 +2,11 @@
 
 Status: **released 2026-11-20** as tag `v1.3.0` (`release/1.3` merged into `main`). The kvmsvr1 performance runs
 (Suite A/B/C with the 1.3 build and the 1.3-G retest, decision 1) run after tagging; results go to
-`results/local/` and do not change this release. The same material is summarised in
+`results/local/` and do not change this release.
+The November Suite A/B/C comparison (Node / 1.0.0 / 1.1.0 / 1.2.0) is in
+[`results/local/relcmp-20261117/`](../../results/local/relcmp-20261117/). The later 1.4.0 / 1.5.0 kvmsvr1
+comparison ([`results/local/relcmp-20261211/`](../../results/local/relcmp-20261211/), 2026-12-11/12)
+re-observed the 1.3-G OpenSearch 3 plain cases as normal. The same material is summarised in
 [`CHANGELOG.md`](../../CHANGELOG.md) under **1.3.0**.
 
 ## Disclaimer

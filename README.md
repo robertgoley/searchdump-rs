@@ -257,6 +257,12 @@ documents, a gzip dump was **5.4×**. Figures are medians of 3 runs; dumps were
 digest-equal to Node's output. Absolute times depend on the cluster, network and
 disk.
 
+A later 16-engine kvmsvr1 comparison of 1.4.0 and 1.5.0 with Node elasticdump 6.125.1
+(2026-12-11/12, [results/local/relcmp-20261211](results/local/relcmp-20261211/)) found 1.5.0 a
+median **1.92×** faster than Node across the Suite A cases, PIT `--slices 16` about **15.4×**
+faster than unsliced Node on a 2M-document index (Suite C), and 56/56 low-memory operations
+passed (Suite B).
+
 | Scenario | Engine | Node s | searchdump s | × faster | Source |
 |---|---|---|---|---|---|
 | dump, defaults (`--limit 100`) | ES 7.17, 1M docs | 25.04 | 15.38 | 1.63× | [L-808](results/local/L-808.md) |

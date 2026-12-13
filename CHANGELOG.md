@@ -36,6 +36,15 @@ Not released; work in progress on the local `release/1.6.0` branch.
   (`ssh -N -L 2222:sftp.internal:22 jump.example.com`, then `sftp://USER@127.0.0.1:2222/PATH`). Passphrase-protected
   keys must be loaded into ssh-agent. See docs/REFERENCE.md, "Object storage and SFTP".
 
+### Performance / Testing
+
+- kvmsvr1 Suite A/B/C results for 1.4.0 and 1.5.0 against Node elasticdump 6.125.1
+  ([`results/local/relcmp-20261211/`](results/local/relcmp-20261211/), L5-030, 2026-12-11/12). Suite A, 16 engines:
+  median vs Node 1.89× (1.4.0) and 1.92× (1.5.0); 1.5.0 vs 1.4.0 median 1.00×; no case slower than Node; five cases
+  more than 25% slower than 1.4.0 (listed in `REPORT-EXTRA.md`). Suite B (low memory): Node 24/56, 1.4.0 54/56
+  (es861/384m dump fat, node down), 1.5.0 56/56. Suite C (ES 7.17.29, 2M docs), vs unsliced Node: scroll
+  `--slices 2` 3.60× / 3.73×, PIT `--slices 16` 15.01× / 15.39× (1.4.0 / 1.5.0).
+
 ## 1.5.2
 
 Release date: 2026-12-12 (tag `v1.5.2`, to be released). Patch on top of 1.5.1: dependency security fixes;
@@ -334,6 +343,8 @@ you rely on it. See [Disclaimer](README.md#disclaimer).
 
 Release date: 2026-11-20 (tag `v1.3.0`). User-facing notes: [`project/release/RELEASE-NOTES-1.3.md`](project/release/RELEASE-NOTES-1.3.md).
 The kvmsvr1 performance runs (Suite A/B/C and the 1.3-G retest) are run after tagging.
+The November Suite A/B/C comparison (Node / 1.0.0 / 1.1.0 / 1.2.0) is in [`results/local/relcmp-20261117/`](results/local/relcmp-20261117/).
+The later 1.4.0 / 1.5.0 kvmsvr1 comparison ([`results/local/relcmp-20261211/`](results/local/relcmp-20261211/), 2026-12-11/12) re-observed the 1.3-G OpenSearch 3 plain cases as normal.
 
 ### Disclaimer
 

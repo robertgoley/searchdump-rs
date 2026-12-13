@@ -1,3 +1,7 @@
+> **Superseded.** This is the status of the partial redo that stopped on 2026-12-11 at 19:31 ET.
+> The published campaign (quiet-host rerun of es710/es717 plus the remaining engines, full Suite B and
+> Suite C) finished on 2026-12-12 at 21:14 ET. See [`README.md`](README.md) and [`REPORT.md`](REPORT.md).
+
 # Partial redo: 1.4.0 and 1.5.0 kvmsvr1 (2026-12-11)
 
 Updated: 2026-12-11T19:31:16-05:00
